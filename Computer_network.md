@@ -80,7 +80,7 @@
 
   - 内容提供网络往往会绕过主干和区域ISP，直接将自己的数据中心介入到互联网
 
-<img src="./Computer_network_image/internet_structure.png" alt="internet_structure" style="zoom:50%;" />
+<img src="./Assets/Computer_network_assets/internet_structure.png" alt="internet_structure" style="zoom:50%;" />
 
 ### 性能指标
 
