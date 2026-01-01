@@ -145,17 +145,17 @@
 
 ## 互联网四层模型图示
 
-<img src="./Assets/Computer_network_assets/Internet_Layered_Architecture.png" alt="Internet_Layered_Architecture" style="zoom:50%;" />
+<img src="./Assets/Computer_network_assets/Internet_Layered_Architecture.png" alt="Internet_Layered_Architecture" width="75%;" />
 
 逻辑上，互联网采用**端到端原则（End-to-End Principle）**，同级之间进行通信。
 
-<img src="./Assets/Computer_network_assets/Logic_Communication.png" alt="Logic_Communication" style="zoom:50%;" />
+<img src="./Assets/Computer_network_assets/Logic_Communication.png" alt="Logic_Communication" width="75%;" />
 
 > 应用层和传输层是**逻辑端到端通信**，实际的数据传输必须**逐层向下、逐跳转发、再逐层向上**。
 
 数据流实际走向：
 
-<img src="./Assets/Computer_network_assets/Physical_Communication.png" alt="Physical_Communication" style="zoom:50%;" />
+<img src="./Assets/Computer_network_assets/Physical_Communication.png" alt="Physical_Communication" width="75%;" />
 
 ## 模型优势和问题
 
@@ -163,3 +163,70 @@ Pros: 如果没有层级结构，不同的网络协议需要根据彼此开发�
 
 Cons: 可能导致性能问题；头文件相当大；有些层级需要重复实现低层的功能；对于特定情况，需要跨越层级。
 	NAT需要重新映射IP地址，防火墙需要检查数据包
+
+# 应用层
+
+## 网络应用模型
+
+- **客户端服务器模型**
+  - 服务器
+    - 永远在线
+    - 固定IP地址
+    - 部署在数据中心、便于扩展
+  - 客户端
+    - 主动发起连接
+    - 间歇性连接
+    - 动态IP地址
+    - 不直接互相通信
+- **P2P**
+  - 没有中心服务器：所有节点地位平等
+  - 节点直接通信：每个节点既是客户端又是服务器
+  - 双向服务交换：既请求数据，又交换分发数据
+
+## 网络进程
+
+进程（processes)是网络通信的真正执行者。
+
+在同一台主机内，进程由操作系统定义的机制（如共享内存、消息队列、管道）通信
+
+不同主机的进程通过网络通信交换信息，其中：
+
+- 客户端进程发起通信
+- 服务器进程等待连接
+
+P2P应用内既存在客户端进程又存在服务器进程
+
+## 套接字（socket)
+
+进程通过套接字执行收发信息的操作，类比于网络通信的门。一次网络通信需要发送和接收方的两扇门来完成
+
+套接字（Socket）既是**抽象概念**，也是**具体实现中的实体**，同时**通过API接口暴露给程序使用**
+
+- 在操作系统中，套接字是**内核对象/资源**，它占用资源，可被调度
+  - 在Linux中，套接字创建时：
+    - 内核分配 `struct socket` 等数据结构
+    - 与文件系统关联（Unix一切皆文件，socket也有文件描述符）
+    - 占用内核内存，包含缓冲区、协议控制块（如TCP的 `tcp_sock`）
+- 对应用程序而言，套接字表现为**一组API函数**：
+  - `socket()`、`bind()`、`connect()`、`send()`、`recv()`、`close()`
+  - 这些API操作内核中的套接字实体，返回**文件描述符**作为句柄
+  - 从编程视角，套接字API是**网络I/O的抽象接口**，隐藏底层协议细节
+
+## 通信寻址
+
+- 使用IP地址作为主机标识
+- 而**端口号是进程标识**
+  - 1-1023之间的端口号被称为**知名端口**，通常需要系统权限才能监听，对应着通用的网络服务。
+  - http服务器一般在80端口，https服务器一般在443端口，邮件服务器一般在25端口
+- 所以需要一个**组合标识**进行通信：`IP地址 : 端口号`
+
+## 应用层协议
+
+- 一个完整的应用层协议主要定义以下四个方面的内容：
+  - 消息类型：请求、回应...
+  - 消息语法：消息的具体格式和结构
+  - 消息语意：消息中每个字段的含义
+  - 交互规则：何时及如何发送/响应消息
+- 协议分为公开协议和专有协议
+  - 公开协议：由 **IETF** 等组织在 **RFC** 文档中定义，任何开发者都可据此开发能互相通信的软件（**HTTP(S), SMTP, FTP, WebRTC**）
+  - 私有协议：由公司或组织内部定义和控制，便于快速迭代、优化和保障服务特色（**Skype, Zoom, Microsoft Teams**）
