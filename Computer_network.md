@@ -214,8 +214,8 @@ P2P应用内既存在客户端进程又存在服务器进程
 
 ## 通信寻址
 
-- 使用IP地址作为主机标识
-- 而**端口号是进程标识**
+- IP地址：主机标识
+- 端口号：进程标识
   - 1-1023之间的端口号被称为**知名端口**，通常需要系统权限才能监听，对应着通用的网络服务。
   - http服务器一般在80端口，https服务器一般在443端口，邮件服务器一般在25端口
 - 所以需要一个**组合标识**进行通信：`IP地址 : 端口号`
@@ -230,3 +230,196 @@ P2P应用内既存在客户端进程又存在服务器进程
 - 协议分为公开协议和专有协议
   - 公开协议：由 **IETF** 等组织在 **RFC** 文档中定义，任何开发者都可据此开发能互相通信的软件（**HTTP(S), SMTP, FTP, WebRTC**）
   - 私有协议：由公司或组织内部定义和控制，便于快速迭代、优化和保障服务特色（**Skype, Zoom, Microsoft Teams**）
+
+## URL
+
+称为统一资源定位符（Uniform Resource Locator），示例和解析如下：
+
+```protocol://host-name[:port]/directory-path/resource```
+
+- protocol: http, ftp, https, smtp etc.
+- hostname: DNS name, IP address
+- port: defaults to protocol’s standard port(e.g., http: 80 https: 443)
+- directory path: hierarchical, reflecting file system
+- resource: Identifies the desired resource
+
+## HTTP
+
+### 定义
+
+HTTP 是超文本传输协议，即**H**yperText **T**ransfer **P**rotocol
+
+### 特点
+
+- HTTP使用TCP协议连接
+
+- HTTP是无状态的，服务器不会维护客户端过去的连接信息
+- HTTP头部是纯文本的， 通过 `Content-Type` 头来告知接收方消息体的格式
+
+### HTTP信息格式
+
+**请求信息**
+
+- 第一行是请求行，包含：方式 / URL / 协议版本
+- 之后是header行，每行都是“字段名：字段值”的组合
+- 随后是body
+
+```HTTP
+POST /api/login HTTP/1.1
+Host: example.com
+Connection: keep-alive
+Content-Type: application/json
+Content-Length: 56
+User-Agent: Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36
+Accept: application/json, text/plain, */*
+Accept-Encoding: gzip, deflate, br
+Authorization: Bearer eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9
+
+{"username": "john_doe", "password": "secret123"}
+```
+
+
+
+**回应信息**
+
+- 第一行是状态行，包含：协议版本 / 状态码 / 状态短语
+- 之后是header行，同样是“字段名：字段值”的组合
+- 随后是请求的data
+
+```http
+HTTP/1.1 200 OK
+Date: Mon, 27 Jan 2025 14:30:45 GMT
+Content-Type: application/json; charset=utf-8
+Content-Length: 89
+Connection: keep-alive
+Server: nginx/1.18.0
+Cache-Control: max-age=3600, public
+ETag: "abc123xyz"
+X-Request-ID: req_7890123456
+X-RateLimit-Limit: 100
+X-RateLimit-Remaining: 99
+X-RateLimit-Reset: 1643299200
+
+{
+  "status": "success",
+  "data": {
+    "id": 123,
+    "name": "张三",
+    "email": "zhangsan@example.com"
+  },
+  "timestamp": "2025-01-27T14:30:45Z"
+}
+```
+
+### HTTP请求method
+
+HTTP/1.1规范定义了9个标准方法，以下是常见的几种
+
+**GET**
+
+从服务器获取资源（如数据、文件），不修改服务器状态，属于“安全”且“幂等”方法（多次请求结果一致）。常用于查询或读取数据。
+
+- 是默认方法（若不指定 method）
+- 不带请求体（body）
+- 数据通常通过 URL 查询参数传递
+- 场景：获取用户列表、文章内容或搜索结果（如 ?query=term）
+
+**HEAD**
+
+与GET几乎完全相同，但**服务器只返回响应头，不返回响应体**
+
+- 用途是检查资源是否存在，获取资源元数据，检查是否更新（缓存验证）
+
+**POST**
+
+向服务器提交数据，通常用于创建新资源或触发服务器端操作。非幂等（多次请求可能创建多个资源）。
+
+- 常触发服务器端处理（如存储数据）。
+- 需要 body 携带数据（如 JSON、表单）
+- 需设置 Content-Type 头（如 "application/json"）
+- 场景：注册用户、提交表单、上传文件。
+
+**PUT**
+
+更新服务器上的现有资源，或在指定 URI 创建资源（若不存在）。幂等（多次请求结果相同）。
+
+- 覆盖性更新（替换整个资源）。
+- 需要 body 提供更新数据。
+- 通常指定资源 ID（如 /users/123）。
+- 场景：更新用户资料、修改文章内容。
+
+**DELETE**
+
+删除服务器上的指定资源。幂等（多次删除同一资源，结果一致）。
+
+- 返回状态码（如 204 表示无内容）。
+- 通常不带 body（但某些 API 支持）。
+- 指定资源 URI（如 /users/123）。
+- 场景：删除用户账户、移除订单。
+
+### HTTP响应的状态码
+
+![HTTP_status_code](./Assets/Computer_network_assets/HTTP_status_code.png)
+
+常见的有：
+
+- 200 OK：最常见的成功状态码，表示一切正常
+- 301 Moved Permanently：请求对象被移动到新的位置，新位置信息会在Location字段给出
+- 304 Not Modified：服务器资源没有发生变化，告诉客户端可以使用本地的缓存版本
+- 403 Forbidden：服务器理解请求，但拒绝执行，因为客户端没有足够的权限
+- 404 Not Found：资源未找到
+- 500 Internal Server Error：服务器在处理请求时遇到了无法处理的错误
+
+### Cookie
+
+由于HTTP协议是没有状态的，Cookie被使用于维持一定的状态。
+
+Cookie 本身通常只存储一个唯一的、无意义的标识符（ID）。 这个 ID 本身不包含你的用户名、购物车内容等敏感数据。
+
+- 设定Cookie
+
+  - 通过HTTP 响应消息中的 `Set-Cookie` 头行，服务器向用户“颁发”Cookie
+
+    ```http
+    HTTP/1.1 200 OK
+    Set-Cookie: sessionid=38afes7a8; Path=/; HttpOnly
+    ```
+
+    这行代码告诉浏览器：“请创建一个 Cookie，名称为 `sessionid`，值是 `38afes7a8`，以后访问本站点 (`Path=/`) 时要记得发回给我。”
+
+- 使用Cookie
+
+  - 在收到并保存了 Cookie 之后，浏览器此后向**同一域名**发起的每一个 HTTP 请求中，都会***自动携带**这个头部。
+
+    ```http
+    GET /cart HTTP/1.1
+    Host: www.example.com
+    Cookie: sessionid=38afes7a8
+    ```
+
+    这行代码告诉服务器：“我是之前那个 `sessionid` 为 `38afes7a8` 的用户。” 服务器看到这个，就能“认出”你。
+
+
+-  Cookie 文件储存于用户的电脑上（由浏览器管理），它本质上是一个小型数据库，按照域名来存储键值对（Cookie 名称和值），以及相关的属性（如过期时间、安全设置等）。
+- 服务器通过请求中的 `Cookie` 头拿到 ID（如 `sessionid=38afes7a8`）后，它会用这个 ID 作为“钥匙”，去自己的**后端数据库**里查找匹配的记录。这条记录里才存放着与该会话相关的所有信息，如你的用户ID、登录状态、购物车商品列表、偏好设置等。
+- 清除Cookie最常见的是主动过期，有绝对时间、相对时间和会话结束后过期，也可以通过服务器的指令删除，用户也可也以手动清除。
+
+
+
+
+
+First HTTP implementation - 1990
+
+​	Tim Berners-Lee at CERN
+
+HTTP/0.9 – 1991
+
+​	Simple GET command for the Web
+
+HTTP/1.0 –1992
+
+​	Client/Server information, simple caching
+
+HTTP/1.1 – 1996
+
+HTTP2.0 - 2015
