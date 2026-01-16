@@ -45,9 +45,7 @@ Git底层共包含**4 种核心基本对象**：Blob（Binary Large Object）、
 
 ![Git_repository_overview](./Assets/Git_assets/Git_repository_overview.png)
 
-# 常用指令
-
-## 基本工作流
+# 基本工作流
 
 ```shell
 # 基本工作流
@@ -81,6 +79,36 @@ git pull                # 从远程拉取
 ```
 
 
+
+# 远程推送/拉取
+
+git push完整格式是
+
+```shell
+git push <远程仓库名> <本地分支名>:<远程分支名>
+```
+
+但一般远程和本地分支名是一致的，此时远程分支名可省略
+
+```shell
+git push <远程仓库名> <本地分支名>
+git push origin main # 示例
+```
+
+更推荐的方式是，在第一次推送时使用-u参数（`--set-upstream` 的简写），为当前本地分支与远程分支建立上游关联（upstream tracking）。简单说，就是告诉 Git：“这个本地分支默认对应某个远程仓库的某个分支，后续的推送、拉取操作可以直接关联这个对应关系，不用再手动指定”。
+
+```shell
+# 第一次推送（建立关联）
+# 格式：git push -u 远程仓库名 本地分支名:远程分支名（本地与远程分支名相同时可省略冒号及后面部分）
+git push -u origin main
+
+# 后续推送
+git push
+```
+
+
+
+# 常用指令
 
 ## 取消更改
 
@@ -198,15 +226,12 @@ Successfully rebased and updated refs/heads/master.
 
 To-do:
 
-- 底层原理
-  - commit, tree, blob
-
-- push
+- pull
 
 - stash
 
 - git rebase
 
-- 合并分支：
-  - pull request
-  - merge
+- pull request
+
+- 合并分支
