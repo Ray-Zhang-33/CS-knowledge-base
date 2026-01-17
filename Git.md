@@ -45,6 +45,14 @@ Git底层共包含**4 种核心基本对象**：Blob（Binary Large Object）、
 
 ![Git_repository_overview](./Assets/Git_assets/Git_repository_overview.png)
 
+# 分支结构
+
+<img src="./Assets/Git_assets/Git_branch.png" alt="Git_branch" style="zoom: 50%;" />
+
+commit包含一个指向父提交的指针（除了第一个commit），分支指针指向特定commit，Head指向当前的分支
+
+
+
 # 基本工作流
 
 ```shell
@@ -82,7 +90,9 @@ git pull                # 从远程拉取
 
 # 远程推送/拉取
 
-git push完整格式是
+## 推送
+
+`git push`完整格式是
 
 ```shell
 git push <远程仓库名> <本地分支名>:<远程分支名>
@@ -104,6 +114,105 @@ git push -u origin main
 
 # 后续推送
 git push
+```
+
+
+
+## 拉取
+
+`git pull` 默认会做`git fetch`和`git merge`
+
+
+
+# 分支管理
+
+## 合并
+
+使用`git merge`合并一个分支到另一个分支（一般是feature到main），将两个分支的历史合并在一起，创建一个新的“合并提交”
+
+```      text
+A---B---C---D  (main)
+     \     
+      E---F   (feature)
+
+merge 后：
+
+A---B---C---D---M
+     \         /
+      E-------F
+```
+
+`git merge`默认的行为是：优先**快进合并**，无法快进则创建合并提交
+
+## 快进合并
+
+ Git 在特定条件下执行的一种特殊合并方式。当源分支的最新提交和当前分支没有分叉，可以直接执行快进合并
+
+```text
+初始状态：
+main:    A---B
+              \
+feature:        C---D
+
+执行 git checkout main
+执行 git merge feature
+
+结果（快进）：
+main:    A---B---C---D
+                    ↑
+                 feature
+```
+
+如果产生了分叉就不可以
+
+```text
+初始状态：
+main:    A---B---E
+              \
+feature:       C---D
+```
+
+
+
+**Fast-Forward 的三种模式**
+
+- `--ff`（默认模式）
+  ```bash
+  git merge --ff feature
+  ```
+  - 行为：如果可以快进就快进，否则创建合并提交
+  
+  - 这是不加参数的默认行为，所以通常不需要显式指定
+
+- `--ff-only`（只允许快进）
+  ```bash
+  git merge --ff-only feature
+  ```
+  - 行为：如果可以快进就快进，否则拒绝合并
+  - 用途：确保不会意外创建合并提交
+
+- `--no-ff`（禁止快进）
+	```bash
+  git merge --no-ff feature
+  ```
+  - 行为：总是创建新的合并提交，即使可以快进
+  
+  - 用途：保留分支历史信息
+
+## 变基
+
+**rebase** 是一种**改变提交历史结构**的合并方式，常见于把一个分支的提交“挪到”另一个分支的最新提交之后
+
+- 不保留分叉历史
+- 历史呈现为一条直线
+
+```text
+A---B---C---D  master
+     \
+      E---F---G  feature (要变基的分支)
+git rebase master 后：
+
+A---B---C---D---E'---F'---G'  master/feature
 ```
 
 
@@ -167,71 +276,7 @@ git mv filename1 filename2
 
 
 
-
-
-### git pull
-
-`git pull` 默认会做 **fetch + merge**，可能会产生合并提交
-
-### git pull —rebase remote_repo
-
-解决远程和本地冲突，**将本地记录缝合到远程记录之后**
-
-当远程仓库和本地存在冲突时，比如本地和远程都有修改，仅使用`git pull` 无法解决
-
-```bash
-➜   git pull              
-hint: You have divergent branches and need to specify how to reconcile them.
-hint: You can do so by running one of the following commands sometime before
-hint: your next pull:
-hint: 
-hint:   git config pull.rebase false  # merge
-hint:   git config pull.rebase true   # rebase
-hint:   git config pull.ff only       # fast-forward only
-hint: 
-hint: You can replace "git config" with "git config --global" to set a default
-hint: preference for all repositories. You can also pass --rebase, --no-rebase,
-hint: or --ff-only on the command line to override the configured default per
-hint: invocation.
-```
-
-此时使用`git pull --rebase remote_repo` 可以把你本地的提交“挪动”到远程提交之后，就像是你一直在最新的远程版本上工作一样，不会产生额外的merge记录，历史线是直的。
-
-```bash
-➜   git pull --rebase origin master
-From https://nw-syd-gitlab.cseunsw.tech/COMP6080/25T3/students/z5436829/pictocode
- * branch            master     -> FETCH_HEAD
-Successfully rebased and updated refs/heads/master.
-```
-
-随后再运行`git push remote repo` 即可
-
-`git pull --rebase origin master` 执行如下动作：
-
-1. 把本地分支上**不在远程上的提交**拿出来，暂存起来。
-2. 将远程分支的提交应用到本地分支的基础上（基底更新）。
-3. 再把本地暂存的提交一个个“顺次应用”到最新远程提交之后。
-
-**关键点**：顺序不是按实际时间戳，而是按 **提交在本地分支上的先后顺序**。
-
-所以，假设你本地和远程都有提交，而且提交时间上交错，那么历史线是**直的**，顺序是先远程再本地，即使实际时间戳交错。
-
-因为：
-
-- **rebase 不按时间戳排序**，只按本地提交顺序重放。
-- 历史上总是先远程提交，再是本地提交，**历史呈现直线**。
-- 时间上交错的提交不会影响最终的顺序，只影响作者时间戳和提交时间显示。
-
-
-
 To-do:
 
-- pull
-
 - stash
-
-- git rebase
-
-- pull request
-
-- 合并分支
+- tag
