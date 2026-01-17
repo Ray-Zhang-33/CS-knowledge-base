@@ -16,18 +16,34 @@
 >
 >引用自知乎@九幽三三
 
+# 运行时环境
 
+Javascript基于ECAM script标准，其语言核心、关键字、语法数据类型来自独立于任何环境的ECAM script
 
-Javascript基于ecam script标准，其语言核心、关键字、语法数据类型来自ecam script，独立于任何环境
+JavaScript Runtime Environment（JS 运行时环境），**是用于执行 JavaScript 代码的完整环境集合**—— 它不仅提供了 JavaScript 代码执行的 “容器”，还补充了 JavaScript 语言本身（ECMAScript 标准）没有包含的各类 API 和配套功能，让 JS 代码能够脱离纯语法层面，真正实现落地可用（比如操作 DOM、读写文件、发起网络请求等）。
 
 在不同的宿主环境（runtime environments）下可以基于环境提供的API运行，主要有：
 
-- **浏览器**
-- **Node.js**
+- **浏览器端运行时环境（Browser-side Runtime）**
+  - 支撑 JS 在网页浏览器中运行，实现对网页的交互控制、DOM 操作等前端功能
+  - 提供了浏览器专属 API，最核心的包括：
+    - DOM API：用于操作网页文档对象模型（如创建元素、修改内容、绑定点击事件）
+    - BOM API：用于操作浏览器窗口本身（如跳转页面、获取浏览器信息、操作 Cookie）
+    - 网络请求 API：如`fetch()`、`XMLHttpRequest`，用于发起前后端数据交互
 
-# 变量
+- **服务器端 / 独立运行时环境（Server-side/Standalone Runtime）**
+  - 支撑 JS 脱离浏览器，在服务器、本地终端等环境运行，实现后端接口开发、本地文件操作、脚本自动化等功能
+  - 最典型、最常用的是 **Node.js**
+  - 提供了服务器 / 本地环境专属 API，核心包括：
+    - `fs`模块：用于读写本地文件、操作文件夹；
+    - `http`/`https`模块：用于创建 HTTP 服务器、发起后端网络请求；
+    - `os`模块：用于获取操作系统信息；
+    - `path`模块：用于处理文件路径。
 
-声明变量
+
+# 类型系统
+
+## 声明变量
 
 ```jsx
 let myName;
@@ -74,7 +90,7 @@ var myName = "Bob";
     - 对于基本数据类型（字符串、数字、布尔值等），`const` 声明的变量值不可变。
     - 对于引用数据类型（对象、数组等），`const` 保证的是变量指向的内存地址不变，但可以修改对象的属性或数组的内容。
 
-## 类型
+## 类型总览
 
 [Number](https://developer.mozilla.org/zh-CN/docs/Learn_web_development/Core/Scripting/Variables#number)
 
@@ -82,7 +98,6 @@ var myName = "Bob";
 
 ```jsx
 let myAge = 17;
-
 ```
 
 [String](https://developer.mozilla.org/zh-CN/docs/Learn_web_development/Core/Scripting/Variables#string)
@@ -91,7 +106,6 @@ let myAge = 17;
 
 ```jsx
 let dolphinGoodbye = "So long and thanks for all the fish";
-
 ```
 
 [Boolean](https://developer.mozilla.org/zh-CN/docs/Learn_web_development/Core/Scripting/Variables#boolean)
@@ -107,7 +121,6 @@ let iAmAlive = true;
 
 ```jsx
 let test = 6 < 3;
-
 ```
 
 这是使用“小于”操作符（<）来测试 6 小于 3。正如你所料的，将会返回`false`，因为 6 并不小于 3！在这个课程中，以后你将会学到许多有关操作符的知识。
@@ -155,9 +168,10 @@ typeof myFloat;
 
 ## 数字和运算符
 
-- +  -  *  /  %  **与其他编程语言一致
-- 运算优先级与python类似，与学校的数学课程相同——乘法和除法总是先完成，然后是加法和减法（总是从左到右进行计算）。
-- ++、- -、+=等操作与其他编程语言一致，/操作没有floor，保留小数
+- `+`, `-`, `*`, `/`, `%`, `**`运算符与其他编程语言一致
+- 运算优先级：与学校的数学课程相同，乘法和除法总是先完成，然后是加法和减法
+- 结合型规则：同优先级运算符，总是从左到右进行计算（左结合性）
+- `++`, `- -`, `+=`等操作与其他编程语言一致，`/`操作没有floor作用，会保留小数
 
 **比较运算符**
 
@@ -323,6 +337,9 @@ console.log(array.includes(6));  // false
 
 
 ### 对数组切片
+
+- 单个参数时，代表从参数对应的索引到数组结束（包含最后一个元素）
+- 使用负数索引时，末尾元素的索引从-1开始（与Python一致）
 
 ```javascript
 const arr = [0, 1, 2, 3, 4, 5];
@@ -541,14 +558,42 @@ const person2 = {
 
 ## map和set
 
-```jsx
-// A Map is an object that can use any value as a key
-// (not only strings) and preserves the original
-// element order.
-const map = new Map();
-map.set('one', 1);
-console.log(map.get('one')); // Prints '1'
+均是ES6引入的内置数据结构
 
+**Map**是一个标准的哈希表实现，且：
+
+- 键的类型无限制：可以使用任意类型作为键（包括对象、函数、`null`、`undefined`、原始类型等），而不只是字符串 / Symbol
+- 保持插入顺序：遍历`Map`时，会按照键值对的插入顺序返回结果，这是很多哈希表实现不具备的特性
+- 可直接获取长度：通过`size`属性快速获取键值对数量，无需手动统计
+- 无原型链污染：不会继承 Object 的原型属性（如`toString`、`hasOwnProperty`），避免键名冲突
+- 提供丰富的操作方法
+
+```javascript
+// 新建map
+const map = new Map();
+
+// 常用操作，以下均是O(1)时间复杂度
+// 查找访问
+map.get(key)
+map.has(key)
+
+// 插入/更新
+map.set(key, value)
+
+// 删除
+map.delete(key)
+
+// 大小
+map.size             // O(1) - Map内部维护了size属性
+```
+
+**Set**本质是哈希表的一种特殊变体（可以理解为 “键和值相同的哈希表”），其：
+
+- 存储唯一值，自动去重，插入重复值会被忽略
+- 支持任意类型的值（同`Map`，包括对象、函数等）
+- 保持插入顺序（这点与Python显著不同，其Set是无序的），提供`size`属性和丰富方法（`add()`、`has()`、`delete()`、`clear()`）
+
+```jsx
 // A Set is an object that contains unique values
 const set = new Set();
 set.add('one');
@@ -1257,16 +1302,6 @@ import { mul, div } from './math.js'; // 使用重命名
 ```
 
 # linting
-
-## Web技术历史
-
-**HTML1.0草案于 1993 年由IETF发布**，更早的 HTML 概念在 1991 年 左右由 Tim Berners-Lee 在CERN 开发并用于万维网。
-
-CSS1于 1996 年 12 月 由 W3C 正式发布，想法最早由 Håkon Wium Lie 在 1994 年 提出。
-
-JavaScript（简称 JS）由 Netscape 公司的 Brendan Eich 开发，并在1995 年 12 月 4 日在Netscape Navigator 2.0 浏览器中首次发布。
-
-题外话：Google 公司在 1998 年 9 月 4 日 由 Larry Page 和 Sergey Brin 在斯坦福大学附近创立，当时名为 BackRub。
 
 ## JS早期特点
 
