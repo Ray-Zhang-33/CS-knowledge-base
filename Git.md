@@ -302,7 +302,78 @@ git mv filename1 filename2
 
 
 
-To-do:
+## 临时隐藏更改和清理工作区
 
-- stash
-- tag
+在项目进行了一些工作后，想要切换到另一个分支又不想为做了一半的工作创建一次提交，可以使用隐藏（储藏）功能
+
+`git stash`会处理工作目录的脏的状态，即**跟踪文件**的修改与暂存的改动。
+
+- 将未提交的修改推入一个栈中，工作目录已追踪文件的修改恢复到上一个提交状态
+- 后续可随时重新应用更改（即使不同分支）
+
+**基本工作流**
+
+```shell
+# 隐藏更改
+git stash
+git stash push            # 与git stash基本一样
+# 参数
+ 	# --include-untracked 或 -u     包含未跟踪的文件
+	# --all 或 -a                   包含被忽略的文件
+
+# 展示目前已储藏的内容
+git stash list
+
+# 示例
+$ git stash list
+stash@{0}: WIP on master: 049d078 added the index file
+stash@{1}: WIP on master: c264051 Revert "added file_size"
+stash@{2}: WIP on master: 21d80a5 added number to log
+
+# 应用储存的更改
+git stash apply
+
+# 参数
+	# -- index                       储存前位于暂存区的文件会回到暂存区
+# 示例
+$ git stash apply stash@{2}
+
+# 移出储存的内容
+git stash drop
+# 弹出最近的一次存入并删除（遵循栈结构LIFO）
+git stash pop
+```
+
+
+
+**跨分支储存**
+
+这是一个非常有趣有用的功能，**stash 的内容是独立于分支的**，可以在任何分支上应用之前保存的 stash
+
+可以快速将一个分支的更改应用到另一个分支
+
+
+
+**清理工作目录**
+
+对于不想隐藏，而是移除的文件，可以使用`git clean`命令
+
+比如说为了移除由合并或外部工具生成的东西， 或是为了运行一个干净的构建而移除之前构建的残留
+
+它会从**从工作目录中移除未被追踪的文件**
+
+**谨慎使用**，被清理的文件可能无法恢复
+
+```shell
+git clean
+	-f, --force         # 强制清理（需要配置支持）
+  -d                  # 同时移除空子目录
+  -n, --dry-run       # 预览将要移除的内容
+  -x                  # 包含被忽略的文件
+  -i, --interactive   # 交互模式
+```
+
+
+
+- To-do:
+  - tag
