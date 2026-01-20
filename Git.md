@@ -366,12 +366,15 @@ git stash pop
 
 ```shell
 git clean
-	-f, --force         # 强制清理（需要配置支持）
+	-f, --force         # 强制清理，
+	                    # 在现代 Git 版本中默认开启clean.requireForce = true， 所以此选项必须显式加上才执行clean
   -d                  # 同时移除空子目录
   -n, --dry-run       # 预览将要移除的内容
   -x                  # 包含被忽略的文件
   -i, --interactive   # 交互模式
 ```
+
+推荐先使用`-n`进行dryrun，再执行命令
 
 
 
