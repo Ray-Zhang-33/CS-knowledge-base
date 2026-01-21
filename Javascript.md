@@ -40,48 +40,89 @@ JavaScript Runtime Environment（JS 运行时环境），**是用于执行 JavaS
     - `os`模块：用于获取操作系统信息；
     - `path`模块：用于处理文件路径。
 
-
 # 类型系统
+
+## 类型总览
+
+- 原始类型（Primitive Types）
+  - `Number`
+
+  - `String`
+
+  - `Boolean`
+
+  - `Undefined` - 已声明未定义
+
+  - `Null` - 空值
+
+  - `symbol`（ES6 引入）— 唯一且不可变的值，常用于对象属性键
+
+  - `bigint`（ES2020 引入）— 表示任意精度的整数，例如：`123n`
+
+- 对象类型
+  - `Object`
+
+  - `Array`
+
+  - `Function` — 函数（也是对象） 
+
+  - `Date` — 日期对象 
+  - `RegExp` — 正则表达式 
+  - `Map`, `Set`, `WeakMap`, `WeakSet`（ES6 新增） 
+  - `Promise` — 用于异步操作 
+  - `Error` 及其子类（如 `TypeError`, `ReferenceError` 等） 
+  - `ArrayBuffer`, `TypedArray`（如 `Int8Array`, `Float32Array` 等）—— 用于处理二进制数据 
+  - `Proxy`, `Reflect`（元编程） 
+  - `globalThis`（全局对象，如浏览器中的 `window`，Node.js 中的 `global`）
 
 ## 声明变量
 
 ```jsx
+var num = 3;
 let myName;
-let myAge;
 const name = "Alice";
+
+// 不定义和赋空值
 const noExits = undefined;
 const existButNothing = null;
 ```
 
-初始化变量
+**三种声明方式的的不同：**
 
-```jsx
-myName = "Chris";
-myAge = 37;
-// 或者
-let myName = "Chris"; // 最常用
-```
+`var`是旧的声明方式
 
-另一种声明方式
-
-```jsx
-var myName = "Chris";
-var myName = "Bob";
-```
-
-`var`是旧的声明方式，
+- 在ES6之前是唯一的声明方式
+- 能重复声明
 
 - **作用域为整个函数**
-- 有变量提升（即声明会被移动到作用域顶部，但赋值不会）
-- 能重复声明。
 
-`let`是ES6 引入的推荐方式
+- 有变量提升（即声明会被移动到作用域顶部，但赋值不会）
+
+  - ```javascript
+    function example() {
+      if (true) {
+        console.log('在顶部x: ', x);  // 输出“在顶部x:  undefined”
+        var x = 10; // 使用 var 声明
+        let y = 5;  // 使用 let 声明
+      }
+      console.log('函数内x: ',  x);  // 输出“函数内x: 10”
+      console.log('函数内y: ',  y);  // 会在终端报错：ReferenceError: y is not defined
+    }
+    
+    example();
+    ```
+
+- 若在全局声明（不在任何函数/块中），会成为全局变量。在整个文件（在浏览器中甚至跨文件，自动变成 `window.x`）都可访问。
+
+`let`是ES6 引入的更推荐的方式
 
 - **块级作用域（**在 `{}` 花括号里的作用范围，出了这个块就访问不到）
 - 有暂时性死区
 - 不能重复声明，更安全。
 
 `const`是用于声明**常量**的关键字
+
+- 同样是ES6引入的
 
 - 一旦被赋值，就不能再被重新赋予新值
 - 必须在声明时初始化
@@ -90,81 +131,6 @@ var myName = "Bob";
     - 对于基本数据类型（字符串、数字、布尔值等），`const` 声明的变量值不可变。
     - 对于引用数据类型（对象、数组等），`const` 保证的是变量指向的内存地址不变，但可以修改对象的属性或数组的内容。
 
-## 类型总览
-
-[Number](https://developer.mozilla.org/zh-CN/docs/Learn_web_development/Core/Scripting/Variables#number)
-
-与其他编程语言不同，在 JavaScript 中你不需要声明一个变量的类型。当你给一个变量数字赋值时，不需要用引号括起来。
-
-```jsx
-let myAge = 17;
-```
-
-[String](https://developer.mozilla.org/zh-CN/docs/Learn_web_development/Core/Scripting/Variables#string)
-
-字符串是文本的一部分。当你给一个变量赋值为字符串时，你需要用单引号或者双引号把值给包起来，否则 JavaScript 将会把这个字符串值理解成别的变量名。
-
-```jsx
-let dolphinGoodbye = "So long and thanks for all the fish";
-```
-
-[Boolean](https://developer.mozilla.org/zh-CN/docs/Learn_web_development/Core/Scripting/Variables#boolean)
-
-Boolean 的值有 2 种：true 或 false。它们通常被用于在适当的代码之后，测试条件是否成立。举个例子，一个简单的示例如下：
-
-```jsx
-let iAmAlive = true;
-
-```
-
-然而实际上通常是以下用法：
-
-```jsx
-let test = 6 < 3;
-```
-
-这是使用“小于”操作符（<）来测试 6 小于 3。正如你所料的，将会返回`false`，因为 6 并不小于 3！在这个课程中，以后你将会学到许多有关操作符的知识。
-
-[Array](https://developer.mozilla.org/zh-CN/docs/Learn_web_development/Core/Scripting/Variables#array)
-
-数组是一个单个对象，其中包含很多值，方括号括起来，并用逗号分隔。尝试在你的控制台输入以下行：
-
-```jsx
-let myNameArray = ["Chris", "Bob", "Jim"];
-let myNumberArray = [10, 15, 40];
-```
-
-当数组被定义后，你可以使用如下所示的语法来访问各自的值，例如下行：
-
-```jsx
-myNameArray[0]; // should return 'Chris'
-myNumberArray[2]; // should return 40
-```
-
-[Object](https://developer.mozilla.org/zh-CN/docs/Learn_web_development/Core/Scripting/Variables#object)
-
-对象是 JavaScript 中一种核心的数据类型，用于存储键值对（key-value pairs）的集合。
-
-尝试在你的控制台输入以下行：
-
-```jsx
-let dog = { name: "Spot", breed: "Dalmatian" };
-```
-
-要检索存储在对象中的信息，可以使用以下语法：
-
-```jsx
-dog.name;
-```
-
-检查变量类型
-
-JavaScript 中有一个称为 [`typeof`](https://developer.mozilla.org/zh-CN/docs/Web/JavaScript/Reference/Operators/typeof) 的运算符。输入如下所示的两行：
-
-```jsx
-typeof myInt;
-typeof myFloat;
-```
 
 ## 数字和运算符
 
@@ -184,141 +150,141 @@ typeof myFloat;
 | <= | 小于或等于 | 测试左值是否小于或等于右值。 | 3 <= 2 |
 | >= | 大于或等于 | 测试左值是否大于或等于右值。 | 5 >= 4 |
 
-你可能会看到有些人在他们的代码中使用 `==` 和 `!=` 来判断相等和不相等，这些都是 JavaScript 中的有效运算符，但它们与 `===`/`!==` 不同，前者测试值是否相同，但是数据类型可能不同，而后者严格测试值和数据类型是否相同。严格的测试往往导致更少的错误，**所以我们建议你使用这些严格的版本。**
+`==`和`===`都是有效的，不同之处在于：
 
-比如说使用”==”导致的奇怪的结果：
+- `==`（宽松相等/抽象相等）
+  - **会进行类型转换**后再比较
+  - 如果类型不同，会尝试转换为相同类型再比较
+  - 有时会导致意外的结果
+  
+- `===`（严格相等）
+  - **不会进行类型转换**
+  - 如果类型不同，直接返回 `false`
+  - 比较更严格、更可预测
 
-```jsx
+
+使用`==`导致的奇怪的结果：
+
+```javascript
 let value = 10;
 let anotherValue = '10';
 
-// With a loose equality check (aka '=='), two variables
-// are considered as holding identical values
-console.log(value == anotherValue); // Prints 'true'
+// 使用宽松相等检查（即 '=='），两个变量会被视为持有相同的值
+console.log(value == anotherValue); // 输出 'true'
 
-// With a strict equality check (aka '==='), the result
-// will indicate that the stored values are different
-console.log(value === anotherValue); // Prints 'false'
+// 使用严格相等检查（即 '==='），结果将表明这两个存储的值是不同的
+console.log(value === anotherValue); // 输出 'false'
 
-// Comparing with an implicit type case can result
-// in a pretty weird outcome and should be avoided
-// when possible
+// 与隐式类型转换进行比较可能会导致相当奇怪的结果，因此应尽可能避免这种情况
 const str = '[object Object]';
 const obj = { catsSay: 'meow', dogsSay: 'woof' };
-console.log(str == obj); // Prints 'true' ¯\_(ツ)_/¯
-console.log(str === obj); // Prints 'false'
-
-// For more information, please check out these pages:
-// https://mdn.io/Equality_comparisons_and_sameness
-// http://ecma-international.org/ecma-262/5.1/#sec-11.9.3
+console.log(str == obj); // 输出 'true' ¯\_(ツ)_/¯
+console.log(str === obj); // 输出 'false'
 ```
 
 ## 字符串
 
-在 JavaScript 中，你可以选择单引号（`'`）、双引号（`"`）或反引号（```）来包裹字符串。以下所有方法都可以：
+字符串定义方式：
 
 ```jsx
-const single = '单引号';
-const double = "双引号";
-const backtick = `反引号`;
+const single = '单引号';        // 使用单引号
+const double = "双引号";        // 使用双引号
+const greeting = `你好，${name}`;     // 使用反引号（模板字符串）。嵌入变量时只能使用反引号
 
-console.log(single);
-console.log(double);
-console.log(backtick);
-```
-
-模板字符串会保留源代码中的换行符，因此你可以编写跨越多行的字符串
-
-```jsx
-const newline = `终于有一天，
+// 模板字符串自动保留换行
+const newline1 = `终于有一天，
 你知道了必须做的事情，而且开始……`;
-console.log(newline);
-// 或者
-const newline = "终于有一天，\n你知道了必须做的事情，而且开始……";
-console.log(newline);
+
+// 普通字符串需用 \n 表示换行
+const newline2 = "终于有一天，\n你知道了必须做的事情，而且开始……";
 ```
+
+
 
 ### 字符串操作
 
-**嵌入变量**
+```javascript
+// 获取字符串长度（length属性）
+let browserType = "mozilla";
+browserType.length;  // 返回 7（UTF-16 码元数量）
 
-类似于python的格式化打印f’{x}‘或者shel的变量
+// 索引
+browserType[0];
 
-```jsx
-const greeting = `你好，${name}`;
-console.log(greeting); // "你好，克里斯"
+// 遍历
+const str = "hello";
+for (const char of str) {
+  console.log(char);
+}
 
-const joined = `${one}${two}`;
-```
+// 切片（slice方法）
+browserType.slice(0, 3); // 返回 "moz"：从索引0开始，到索引3（不包含）
+browserType.slice(2); // 返回 "zilla"：从索引2开始直到字符串末尾
 
-注意此时只能使用反引号```包裹字符串，双引号和单引号会使其失效。
+// 分割成数组
+String.prototype.split("")；     // 字符串原型，仅能在在字符串上使用
 
-**连接字符串**
+// 数组聚合成字符串
+const arr = ['apple', 'banana', 'orange'];
+const str = arr.join(', ');
+console.log(str); // "apple, banana, orange"
 
-与python类似
+// 搜索子字符串（indexOf方法）
+browserType.indexOf("zilla"); // 返回 2：子串首次出现的起始索引
+browserType.indexOf("vanilla"); // 返回 -1：未找到子串
 
-```jsx
+// 替换子字符串（replace方法）
+browserType.replace("moz", "van"); // 返回 "vanilla"
+// 注意：
+	// 原字符串不变，需赋值才能更新变量
+  // 仅替换第一个匹配项
+
+// '+'可以连接字符串
 const greeting = "你好";
 const name = "克里斯";
-console.log(greeting + "，" + name); // "你好，克里斯"
-```
+console.log(greeting + "，" + name);  // "你好，克里斯"
 
-以浏览器会自动将数字转换为字符串，并将两个字符串连接起来。
-
-```jsx
+// 支持自动类型转换
 const name = "Front ";
 const number = 242;
-console.log(name + number); // "Front 242"
+console.log(name + number);           // "Front 242"
 ```
 
-[**获得字符串的长度**](https://developer.mozilla.org/zh-CN/docs/Learn_web_development/Core/Scripting/Useful_string_methods#%E8%8E%B7%E5%BE%97%E5%AD%97%E7%AC%A6%E4%B8%B2%E7%9A%84%E9%95%BF%E5%BA%A6)
 
-这很简单 — 你可以很轻松的使用 [`length`](https://developer.mozilla.org/zh-CN/docs/Web/JavaScript/Reference/Global_Objects/String/length) 属性。尝试输入以下的两行代码：
-
-```jsx
-let browserType = "mozilla";
-browserType.length;
-```
-
-这个结果应该返回一个数字：7，因为"mozilla"的长度为 7 个字符。
-
-**索引**
-
-```jsx
-browserType[0];
-browserType[browserType.length - 1];
-```
-
-**切片**
-
-当你知道字符串中的子字符串开始的位置，以及想要结束的字符时，[`slice()`](https://developer.mozilla.org/zh-CN/docs/Web/JavaScript/Reference/Global_Objects/String/slice)可以用来提取 它。尝试以下：
-
-```jsx
-browserType.slice(0, 3);
-```
-
-这时返回"moz"——第一个参数是开始提取的字符位置，第二个参数是提取的最后一个字符的后一个位置。所以提取从第一个位置开始，直到但不包括最后一个位置。
-
-```jsx
-browserType.slice(2); //从2的索引位置到最后
-```
-
-**搜索指定子字符串**
-
-找出一个较小的字符串是否存在于一个较大的字符串中（我们通常会说一个字符串中存在一个子字符串）。这可以使用[`indexOf()`](https://developer.mozilla.org/zh-CN/docs/Web/JavaScript/Reference/Global_Objects/String/indexOf)方法来完成
-
-```jsx
-browserType.indexOf("zilla"); //2
-browserType.indexOf("vanilla"); //-1 未找到
-```
-
-[**替换字符串的某部分**](https://developer.mozilla.org/zh-CN/docs/Learn_web_development/Core/Scripting/Useful_string_methods#%E6%9B%BF%E6%8D%A2%E5%AD%97%E7%AC%A6%E4%B8%B2%E7%9A%84%E6%9F%90%E9%83%A8%E5%88%86)
-
-```jsx
-browserType.replace("moz", "van"); // moz -> van
-```
 
 ## 数组
+
+### 基本操作
+
+```javascript
+// 创建数组（可包含任意类型元素：字符串、数字、对象、变量、甚至其他数组）
+let shopping = ["bread", "milk", "cheese", "hummus", "noodles"];
+let emptyArray = new Array(); // 等价于 []
+
+// 访问和修改元素（通过索引）
+shopping[0];        // 返回 "bread"
+shopping[0] = "tahini"; // 修改第一个元素为 "tahini"
+
+// 获取数组长度（length属性）
+shopping.length;    // 返回 5
+
+// 在数组末尾操作：push（添加）和 pop（删除）
+let myArray = ["Manchester", "London", "Liverpool", "Birmingham", "Leeds", "Carlisle"];
+myArray.push("Cardiff");                // 添加一个元素，返回新长度 7
+myArray.push("Bradford", "Brighton");   // 可一次添加多个元素
+myArray.pop();                          // 删除最后一个元素并返回它（"Brighton"）
+
+// 在数组开头操作：unshift（添加）和 shift（删除）
+myArray.unshift("Glasgow");             // 在开头添加元素，返回新长度
+myArray.shift();                        // 删除第一个元素并返回它（"Glasgow"）
+
+// 注意：
+// - push() / unshift() 返回新数组的 length
+// - pop() / shift() 返回被移除的元素（空数组调用时返回 undefined）
+// - 所有这四个方法都会原地修改原数组
+```
+
+
 
 ### 在数组中查找一个元素
 
@@ -340,6 +306,7 @@ console.log(array.includes(6));  // false
 
 - 单个参数时，代表从参数对应的索引到数组结束（包含最后一个元素）
 - 使用负数索引时，末尾元素的索引从-1开始（与Python一致）
+- 切片对象是一份浅拷贝
 
 ```javascript
 const arr = [0, 1, 2, 3, 4, 5];
@@ -350,7 +317,7 @@ console.log(arr.slice(0, 3));  // [0, 1, 2]
 // 从索引2到结束
 console.log(arr.slice(2));     // [2, 3, 4, 5]
 
-// 全部(浅拷贝)
+// 全部
 console.log(arr.slice());      // [0, 1, 2, 3, 4, 5]
 
 // 最后3个元素
@@ -376,76 +343,6 @@ for (const [index, value] of arr.entries()) {
 // 1 'b'
 // 2 'c'
 ```
-
-
-
-**创建一个数组**
-
-```jsx
-let shopping = ["bread", "milk", "cheese", "hummus", "noodles"];
-shopping;
-```
-
-可以将任何类型的元素存储在数组中 - 字符串，数字，对象，另一个变量，甚至另一个数组。
-
-**访问和修改**
-
-```jsx
-shopping[0];
-// returns "bread"
-shopping[0] = "tahini";
-```
-
-**获取长度**
-
-```jsx
-sequence.length;
-// should return 7
-```
-
-**添加和删除数组项**
-
-在数组末尾添加或删除一个项目，我们可以使用 [`push()`](https://developer.mozilla.org/zh-CN/docs/Web/JavaScript/Reference/Global_Objects/Array/push) 和 [`pop()`](https://developer.mozilla.org/zh-CN/docs/Web/JavaScript/Reference/Global_Objects/Array/pop)。
-
-```jsx
-let myArray = [
-  "Manchester",
-  "London",
-  "Liverpool",
-  "Birmingham",
-  "Leeds",
-  "Carlisle",
-];
-
-myArray.push("Cardiff");
-myArray;
-myArray.push("Bradford", "Brighton");
-myArray;
-myArray.pop();
-```
-
-[`unshift()`](https://developer.mozilla.org/zh-CN/docs/Web/JavaScript/Reference/Global_Objects/Array/unshift) 和 [`shift()`](https://developer.mozilla.org/zh-CN/docs/Web/JavaScript/Reference/Global_Objects/Array/shift) 从功能上与 [`push()`](https://developer.mozilla.org/zh-CN/docs/Web/JavaScript/Reference/Global_Objects/Array/push) 和 [`pop()`](https://developer.mozilla.org/zh-CN/docs/Web/JavaScript/Reference/Global_Objects/Array/pop) 完全相同，只是它们分别作用于数组的开始，而不是结尾。
-
-**join和split**
-
-```jsx
-
-let myData = "Manchester,London,Liverpool,Birmingham,Leeds,Carlisle";
-let myArray = myData.split(",");
-myArray;
-
-let myNewString = myArray.join(",");
-myNewString;
-```
-
-类似的还有toString
-
-```jsx
-let dogNames = ["Rocket", "Flash", "Bella", "Slugger"];
-dogNames.toString(); //Rocket,Flash,Bella,Slugger
-```
-
-
 
 
 
@@ -572,16 +469,28 @@ const person2 = {
 // 新建map
 const map = new Map();
 
-// 常用操作，以下均是O(1)时间复杂度
+// 常用操作
 // 查找访问
-map.get(key)
-map.has(key)
+map.get(key)      // O(1)
+map.has(key)      // O(1)
+
+// 获取所有key,value
+map.keys()
+map.values()
+
+// 遍历map, O(n)
+for (const [key, value] of map) {
+  console.log(`${key}: ${value}`);
+}
 
 // 插入/更新
-map.set(key, value)
+map.set(key, value)      // O(1)
+
+// 清空
+map.clear()      // O(n)
 
 // 删除
-map.delete(key)
+map.delete(key)      // O(1)
 
 // 大小
 map.size             // O(1) - Map内部维护了size属性
@@ -594,11 +503,39 @@ map.size             // O(1) - Map内部维护了size属性
 - 保持插入顺序（这点与Python显著不同，其Set是无序的），提供`size`属性和丰富方法（`add()`、`has()`、`delete()`、`clear()`）
 
 ```jsx
-// A Set is an object that contains unique values
+// 新建Set
+const set = new Set();
+
+// 常用操作
+// 查找访问
+set.has(value)      // O(1)
+
+// 遍历Set, O(n)
+for (const value of set) {
+  console.log(value);
+}
+
+// 插入
+set.add(value)      // O(1) - 仅当值不存在时添加
+
+// 清空
+set.clear()      // O(n)
+
+// 删除
+set.delete(value)      // O(1)
+
+// 大小
+set.size             // O(1) - Set内部维护了size属性
+
+// 获取所有值
+set.values()        // 返回迭代器
+Array.from(set)     // 转换为数组
+
+// 示例用法
 const set = new Set();
 set.add('one');
-set.add('one'); // 'one' isn't added the second time
-console.log(set.has('one')); // Prints 'true'
+set.add('one'); // 'one'不会被重复添加
+console.log(set.has('one')); // 输出 'true'
 ```
 
 ## 类型转换
