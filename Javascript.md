@@ -150,33 +150,36 @@ const existButNothing = null;
 | <= | 小于或等于 | 测试左值是否小于或等于右值。 | 3 <= 2 |
 | >= | 大于或等于 | 测试左值是否大于或等于右值。 | 5 >= 4 |
 
-你可能会看到有些人在他们的代码中使用 `==` 和 `!=` 来判断相等和不相等，这些都是 JavaScript 中的有效运算符，但它们与 `===`/`!==` 不同，前者测试值是否相同，但是数据类型可能不同，而后者严格测试值和数据类型是否相同。严格的测试往往导致更少的错误，**所以我们建议你使用这些严格的版本。**
+`==`和`===`都是有效的，不同之处在于：
 
-比如说使用”==”导致的奇怪的结果：
+- `==`（宽松相等/抽象相等）
+  - **会进行类型转换**后再比较
+  - 如果类型不同，会尝试转换为相同类型再比较
+  - 有时会导致意外的结果
+  
+- `===`（严格相等）
+  - **不会进行类型转换**
+  - 如果类型不同，直接返回 `false`
+  - 比较更严格、更可预测
 
-```jsx
+
+使用`==`导致的奇怪的结果：
+
+```javascript
 let value = 10;
 let anotherValue = '10';
 
-// With a loose equality check (aka '=='), two variables
-// are considered as holding identical values
-console.log(value == anotherValue); // Prints 'true'
+// 使用宽松相等检查（即 '=='），两个变量会被视为持有相同的值
+console.log(value == anotherValue); // 输出 'true'
 
-// With a strict equality check (aka '==='), the result
-// will indicate that the stored values are different
-console.log(value === anotherValue); // Prints 'false'
+// 使用严格相等检查（即 '==='），结果将表明这两个存储的值是不同的
+console.log(value === anotherValue); // 输出 'false'
 
-// Comparing with an implicit type case can result
-// in a pretty weird outcome and should be avoided
-// when possible
+// 与隐式类型转换进行比较可能会导致相当奇怪的结果，因此应尽可能避免这种情况
 const str = '[object Object]';
 const obj = { catsSay: 'meow', dogsSay: 'woof' };
-console.log(str == obj); // Prints 'true' ¯\_(ツ)_/¯
-console.log(str === obj); // Prints 'false'
-
-// For more information, please check out these pages:
-// https://mdn.io/Equality_comparisons_and_sameness
-// http://ecma-international.org/ecma-262/5.1/#sec-11.9.3
+console.log(str == obj); // 输出 'true' ¯\_(ツ)_/¯
+console.log(str === obj); // 输出 'false'
 ```
 
 ## 字符串
@@ -207,6 +210,12 @@ browserType.length;  // 返回 7（UTF-16 码元数量）
 
 // 索引
 browserType[0];
+
+// 遍历
+const str = "hello";
+for (const char of str) {
+  console.log(char);
+}
 
 // 切片（slice方法）
 browserType.slice(0, 3); // 返回 "moz"：从索引0开始，到索引3（不包含）
@@ -494,11 +503,39 @@ map.size             // O(1) - Map内部维护了size属性
 - 保持插入顺序（这点与Python显著不同，其Set是无序的），提供`size`属性和丰富方法（`add()`、`has()`、`delete()`、`clear()`）
 
 ```jsx
-// A Set is an object that contains unique values
+// 新建Set
+const set = new Set();
+
+// 常用操作
+// 查找访问
+set.has(value)      // O(1)
+
+// 遍历Set, O(n)
+for (const value of set) {
+  console.log(value);
+}
+
+// 插入
+set.add(value)      // O(1) - 仅当值不存在时添加
+
+// 清空
+set.clear()      // O(n)
+
+// 删除
+set.delete(value)      // O(1)
+
+// 大小
+set.size             // O(1) - Set内部维护了size属性
+
+// 获取所有值
+set.values()        // 返回迭代器
+Array.from(set)     // 转换为数组
+
+// 示例用法
 const set = new Set();
 set.add('one');
-set.add('one'); // 'one' isn't added the second time
-console.log(set.has('one')); // Prints 'true'
+set.add('one'); // 'one'不会被重复添加
+console.log(set.has('one')); // 输出 'true'
 ```
 
 ## 类型转换
