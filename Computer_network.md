@@ -849,6 +849,8 @@ Reliable data transfer protocol (rdt) - 渐进式设计思路
 
 ### 连接建立（三次握手）
 
+<img src="./Assets/Computer_network_assets/TCP_3_handshakes.png" alt="TCP_3_handshakes" style="zoom: 33%;" />
+
 一开始，客户端和服务端都处于` CLOSE` 状态。服务端主动监听某个端口，处于 `LISTEN` 状态
 
 **第一次握手：**
@@ -908,3 +910,42 @@ Reliable data transfer protocol (rdt) - 渐进式设计思路
 
 ### 连接断开（四次挥手）
 
+<img src="./Assets/Computer_network_assets/TCP_disconnect.png" alt="TCP_disconnect" style="zoom:50%;" />
+
+TCP 断开连接是通过**四次挥手**，双方都可以主动断开连接
+
+**第一次握手：**
+
+- 客户端发送一个header的`FIN`位被置为1的TCP报文，其序列号表示为`u`
+- 客户端进入`FIN_WAIT1`状态
+
+**第二次握手：**
+
+- 服务端收到FIN报文后，回复一个ACK报文
+- 这个报文的`ACK`位置1，`确认序列号`为收到的FIN报文的`序列号 + 1`
+- 其余控制位置0
+- 一般不携带数据
+- 服务端进入`CLOSE_WAIT`状态
+
+**客户端收到服务端的ACK：**
+
+- 客户端进入`FIN_WAIT2`状态
+- 服务端的应用层处理数据
+
+**第三次握手：**
+
+- 服务端等待应用层处理完数据，主动调用`close()`或类似操作后，向客户端发送`FIN`报文
+- 这个报文的`ACK`位和`FIN`位置1，`确认序列号`为收到一次挥手的FIN报文的`序列号 + 1`，与第二次挥手的一样
+- 其序列号是是服务端已发送数据的最后一个字节序号 + 1，这里用`w`表示
+- 服务端进入`LAST_ACK`状态
+
+**第四次握手：**
+
+- 客户端收到服务端的`FIN`报文后，回复服务端一个ACK报文
+- 这个报文的`ACK`位置1，`确认序列号`为收到的FIN报文的序列号加一即`w + 1`，序列号为`u + 1`
+- 客户端进入`TIME_WAIT`状态
+
+**最后**
+
+- 服务端收到最后的ACK报文后，进入`close`状态，完成连接关闭
+- 客户端在经过` 2MSL`一段时间后，自动进入 `CLOSE`状态，至此客户端也完成连接的关闭
