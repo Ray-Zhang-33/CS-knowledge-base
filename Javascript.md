@@ -265,6 +265,12 @@ let emptyArray = new Array(); // 等价于 []
 shopping[0];        // 返回 "bread"
 shopping[0] = "tahini"; // 修改第一个元素为 "tahini"
 
+// 批量修改数组值
+array.fill(value, start, end);
+  // value：必需，要填充到数组中的值（可以是任意类型：数字、字符串、对象等）。
+  // start：可选，填充的起始索引，默认值为 0。
+  // end：可选，填充的结束索引（不包含该索引），默认值为数组长度。
+
 // 获取数组长度（length属性）
 shopping.length;    // 返回 5
 
@@ -956,21 +962,32 @@ const result = sayHi('Hayden', brackets) + ' -- ' + sayHi('Hayden', fullstop);
 console.log(result);
 ```
 
-## map、filter和reduce
+# 高阶函数
+
+高阶函数的定义是，满足一下要求之一的函数：
+
+- 接收一个或多个函数作为参数
+- 返回一个函数作为结果
 
 ### map
 
 **`map`** 是数组的一个高阶函数，用于对数组中的每个元素执行指定的操作，并返回一个新数组。
 
-**可调用对象**主要是数组，其他的转成数组调用：
+可调用它的对象主要是数组，其他的转成数组调用
 
-- **数组 (Array)** - 最常用
-- **类数组对象** - 具有 `length` 属性和索引元素的对象
-- **Set** (需要先转换为数组)
-- **Map** (需要先转换为数组)
-- **字符串** (需要先转换为数组或使用 Array.from)
-- **NodeList** (DOM 集合)
-- **Arguments** 对象
+**可调用对象列表**：
+
+- 数组 (Array) - 最常用
+- 类数组对象 - 具有 `length` 属性和索引元素的对象
+- Set (需要先转换为数组)
+- Map (需要先转换为数组)
+- 字符串 (需要先转换为数组或使用 Array.from)
+- NodeList (DOM 集合)
+- Arguments 对象
+
+
+
+**代码示例**：
 
 ```jsx
 // 不使用map
@@ -1009,9 +1026,32 @@ const newList = tutors.map(shout);
 console.log(newList);
 ```
 
-特性：
 
-- 不会修改原数组
+
+**语法结构**
+
+```javascript
+const newArray = array.map(function callback(currentValue[, index[, array]]) {
+    // 返回新值
+}[, thisArg])
+```
+
+- 其callback的参数有三：
+
+  - currentValue：当前正在处理的元素（必选）
+
+  2.  index：当前元素的索引（可选）
+
+  - array：原数组本身（可选）
+
+- thisArg （可选）：执行  callback  函数时，函数内部  this  所指向的对象。
+
+
+
+**特性**：
+
+- 不会修改原数组，返回一个新的数组
+- 新数组的长度一定与原数组一致
 - 自动处理稀疏数组
   
     ```jsx
@@ -1019,6 +1059,8 @@ console.log(newList);
     const result = sparse.map(x => x * 2); // [2, empty, 6]
     ```
     
+- 要有返回值：回调函数中通常需要进行return。如果不写return，新数组会是undifined
+  
 - 支持链式调用
   
     ```jsx
@@ -1082,6 +1124,26 @@ const sum = (prev: number, curr: Student) => {
 const single = students.reduce(sum, 0);
 console.log(single);
 ```
+
+### some
+
+1. **按顺序迭代**：从数组的第一个元素开始，按索引顺序依次检查
+2. **对每个元素执行回调函数**：判断是否满足条件
+3. **一找到就停止**：只要有一个元素返回 `true`，**立即停止迭代**，返回 `true`
+4. **都不符合返回false**：如果所有元素都返回 `false`，在迭代完整个数组后，返回`false`
+
+```javascript
+const matrix = [
+  [1,1,1],
+  [1,0,1],
+  [1,1,1]
+];
+
+// 非常实用的情况，验证矩阵的列是否包含0
+const firstColZero = matrix.some(row => row[0] === 0);  // 第一列是否有0
+```
+
+
 
 # 闭包(**Closure)**
 
