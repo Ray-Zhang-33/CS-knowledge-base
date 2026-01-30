@@ -212,7 +212,13 @@ browserType.length;  // 返回 7（UTF-16 码元数量）
 browserType[0];
 
 // 遍历
+// 可以用索引和迭代器两种方式
 const str = "hello";
+// 索引
+for (let i =0; i < str.length; i++){
+  console.log(str[i]);
+}
+// 迭代器
 for (const char of str) {
   console.log(char);
 }
@@ -273,6 +279,12 @@ array.fill(value, start, end);
 
 // 获取数组长度（length属性）
 shopping.length;    // 返回 5
+
+// 排序
+array.sort()
+// 注意是基于字符串顺序排序，原地修改数组
+// 数值升序排序方法
+const triplet = [1, 2, 3].sort((a, b) => a - b);
 
 // 在数组末尾操作：push（添加）和 pop（删除）
 let myArray = ["Manchester", "London", "Liverpool", "Birmingham", "Leeds", "Carlisle"];
@@ -1039,11 +1051,10 @@ const newArray = array.map(function callback(currentValue[, index[, array]]) {
 - 其callback的参数有三：
 
   - currentValue：当前正在处理的元素（必选）
-
-  2.  index：当前元素的索引（可选）
-
+  - index：当前元素的索引（可选）
+  
   - array：原数组本身（可选）
-
+  
 - thisArg （可选）：执行  callback  函数时，函数内部  this  所指向的对象。
 
 
