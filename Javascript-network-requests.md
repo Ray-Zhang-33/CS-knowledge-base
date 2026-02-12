@@ -389,7 +389,7 @@ Axios 是一个交互模式基于Promise的网络请求库，其底层通信机�
 虽然有了更现代的 `fetch` API。但 Axios 诞生时及后续发展中，依然选择封装 XHR，这使得它拥有一些 `fetch` 暂时难以优雅实现（甚至无法实现）的工程化功能：
 
 - **进度监控 (Progress Monitoring)**：上传/下载进度
-- **请求拦截与响应拦截 (Interceptors)**：通过 CancelToken）
+- **请求拦截与响应拦截 (Interceptors)**：通过 CancelToken
 - **自动转换 JSON 数据**：默认会自动将服务器返回的 JSON 字符串转换为 JavaScript 对象，也会自动序列化发送的对象
 - **请求取消 (Request Cancellation)**：处理搜索框联想（防抖）或切换页面需要关停旧请求时，取消功能至关重要
 

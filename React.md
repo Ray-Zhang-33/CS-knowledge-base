@@ -2,7 +2,7 @@
 
 React允许使用声明式方法，编写独立的组件。这些组件会随着应用状态的变化自动反应（react）。
 
-# React设计哲学
+# React简介
 
 > React 是 Facebook 开发的一个用于构建用户界面（UI）的 JavaScript 库
 它是一个NPM包，也是Javascript库，专注于UI渲染，不是一个完整框架
@@ -480,26 +480,48 @@ function Button({ children }) {
 }
 ```
 
+
+
 ## useMemo
 
 useMemo 是 React 中的一个 性能优化钩子（Hook），用于缓存计算结果，避免在每次渲染时都重复执行昂贵的计算。它只会在依赖项发生变化时重新计算。
 
 ```jsx
-const memoizedValue = useMemo(() => computeExpensiveValue(a, b), [a, b]);
+const cachedValue = useMemo(calculateValue, dependencies)
 ```
 
-**基本语法：**
+- `calculateValue`：要缓存计算值的函数。
+  - 它应该是一个没有任何参数的纯函数，并且可以返回任意类型
 
-- **第一个参数**：一个**计算函数**（返回要缓存的值）。
-- **第二个参数**：**依赖数组**（和 useEffect 一样，只有当数组中的值变化时，才会重新运行计算函数）。
+- `dependencies`：所有在 `calculateValue` 函数中使用的响应式变量组成的数组。
+
+
+
+**返回值**
+
+- 首次渲染时，React调用`calculateValue`计算返回值
+- 后续渲染中，如果 `dependencies` 没有发生变化，React 将直接返回相同值。
+- 否则，将会再次调用 `calculateValue` 并返回最新结果，然后缓存该结果以便下次重复使用。
+
+
+
+## useCallback
+
+如果变量是「函数」，且希望函数引用不随组件重渲染变化，用`useCallback`
+
+
+
+## useRef
+
+如果变量是「非状态但需要跨渲染保留的值」（比如定时器 ID）, 用 `useRef`
+
+
 
 # Props
 
 组件的参数称之为props（property的缩写），类似于HTML属性
 
-它是**组件唯一的参数**
-
-React 组件使用 *props* 来互相通信
+React 组件使用 *props* 来互相通信，它是**组件唯一的参数**
 
 以下是预定义好的组件
 

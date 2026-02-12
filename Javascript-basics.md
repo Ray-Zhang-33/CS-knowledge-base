@@ -269,6 +269,7 @@ let emptyArray = new Array(); // 等价于 []
 
 // 访问和修改元素（通过索引）
 shopping[0];        // 返回 "bread"
+shopping.at(-1);    // 返回 ”noodles“，索引
 shopping[0] = "tahini"; // 修改第一个元素为 "tahini"
 
 // 批量修改数组值
@@ -985,7 +986,7 @@ console.log(result);
 
 **`map`** 是数组的一个高阶函数，用于对数组中的每个元素执行指定的操作，并返回一个新数组。
 
-可调用它的对象主要是数组，其他的转成数组调用
+是定义在 `Array.prototype` 上的方法，可调用它的对象主要是数组，其他的转成数组调用
 
 **可调用对象列表**：
 
@@ -1044,34 +1045,38 @@ console.log(newList);
 
 ```javascript
 const newArray = array.map(function callback(currentValue[, index[, array]]) {
-    // 返回新值
+    // 返回新值的表达式
 }[, thisArg])
 ```
 
 - 其callback的参数有三：
 
-  - currentValue：当前正在处理的元素（必选）
-  - index：当前元素的索引（可选）
+  - `currentValue`：当前正在处理的元素（必选）
+  - `index`：当前元素的索引（可选）
   
-  - array：原数组本身（可选）
+  - `array`：原数组本身（可选）
   
-- thisArg （可选）：执行  callback  函数时，函数内部  this  所指向的对象。
+- `thisArg` （可选）：执行  callback  函数时，函数内部  this  所指向的对象。
 
 
 
 **特性**：
 
 - 不会修改原数组，返回一个新的数组
+
 - 新数组的长度一定与原数组一致
+
+- 要有返回值：回调函数中通常需要进行return。如果不写return，新数组会是undifined
+
+- 回调函数表达式返回你希望在新数组中出现的值（通常是基于原元素计算出的新值）
+
 - 自动处理稀疏数组
   
     ```jsx
     const sparse = [1, , 3]; // 中间有空位
-    const result = sparse.map(x => x * 2); // [2, empty, 6]
+    const result = sparse.map(x => x * 2); // [2, <1 empty item>, 6]
     ```
     
-- 要有返回值：回调函数中通常需要进行return。如果不写return，新数组会是undifined
-  
 - 支持链式调用
   
     ```jsx
@@ -1082,9 +1087,17 @@ const newArray = array.map(function callback(currentValue[, index[, array]]) {
     ```
     
 
+
+
 ### filter
 
+`filter`是定义在 `Array.prototype` 上的方法原型上的一个高阶函数
+
 **`filter`** 用于从集合中筛选出满足条件的元素，返回一个新的集合。
+
+
+
+**代码示例**：
 
 ```jsx
 // 不使用filter
@@ -1110,6 +1123,39 @@ const isPass = function(mark: number) {
 const newList = marks.filter(isPass);
 console.log(newList);
 ```
+
+
+
+**语法结构**
+
+```javascript
+const newArray = array.filter(function callback(element[, index[, array]]){
+    // 返回新值的表达式
+}[, thisArg])
+```
+
+- 其**`callback`**用于测试每个元素的函数，返回 `true` 表示保留该元素，`false` 表示排除。
+  - `element`（必选）：当前正在处理的数组元素
+  - `index`（可选）：当前元素的索引
+  - `array`（可选）：调用 `filter` 的原数组
+- thisArg （可选）：执行  callback  函数时，函数内部  this  所指向的对象。
+
+
+
+**特性**：
+
+- 不改变原数组，返回一个新的数组
+- 回调函数必须返回布尔值或可转为布尔值的表达式，用于判断是否保留该元素
+- 自动**跳过**空槽
+
+  ```javascript
+  > array = [1, , 3];
+  > array.filter(a => a > 2);
+  [ 3 ]
+  ```
+- 如果没有任何元素满足条件，返回一个空数组
+
+
 
 ### reduce
 
