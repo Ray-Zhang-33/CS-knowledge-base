@@ -75,6 +75,25 @@ JavaScript Runtime Environment（JS 运行时环境），**是用于执行 JavaS
   - `Proxy`, `Reflect`（元编程） 
   - `globalThis`（全局对象，如浏览器中的 `window`，Node.js 中的 `global`）
 
+## 获取类型
+
+`typeof`运算符可以返回一个值的数据类型。
+
+```javascript
+typeof 123 // "number"
+typeof '123' // "string"
+typeof false // "boolean"
+typeof undefined  // "undefined"
+
+function f() {}
+typeof f  // "function"
+
+typeof window // "object"
+typeof {} // "object"
+typeof [] // "object"
+typeof null // "object"
+```
+
 ## 声明变量
 
 ```jsx
@@ -83,7 +102,7 @@ let myName;
 const name = "Alice";
 
 // 不定义和赋空值
-const noExits = undefined;
+let noExits = undefined;  // 等同于let noExits;
 const existButNothing = null;
 ```
 
@@ -92,9 +111,12 @@ const existButNothing = null;
 `var`是旧的声明方式
 
 - 在ES6之前是唯一的声明方式
+
 - 能重复声明
 
-- **作用域为整个函数**
+- **函数作用域**：在整个函数中都可用
+
+  - 若在全局声明（不在任何函数/块中），会成为全局变量。在整个文件（在浏览器中甚至跨文件，自动变成 `window.x`）都可访问
 
 - 有变量提升（即声明会被移动到作用域顶部，但赋值不会）
 
@@ -112,12 +134,18 @@ const existButNothing = null;
     example();
     ```
 
-- 若在全局声明（不在任何函数/块中），会成为全局变量。在整个文件（在浏览器中甚至跨文件，自动变成 `window.x`）都可访问。
+  - 变量提升（hoisting）：JavaScript 引擎的工作方式是，先解析代码，获取所有被声明的变量，然后再一行一行地运行。这造成的结果，就是所有的变量的声明语句，都会被提升到代码的头部。第一个`console.log()`输出`undefined`，原因是代码实际的运行顺序如下
+
+    ```javascript
+    var x;
+    console.log('在顶部x: ', x);  // 输出“在顶部x:  undefined”
+    x = 10;
+    ```
 
 `let`是ES6 引入的更推荐的方式
 
 - **块级作用域（**在 `{}` 花括号里的作用范围，出了这个块就访问不到）
-- 有暂时性死区
+- 有暂时性死区：从进入作用域到变量声明完成之前的区域
 - 不能重复声明，更安全。
 
 `const`是用于声明**常量**的关键字
@@ -131,13 +159,30 @@ const existButNothing = null;
     - 对于基本数据类型（字符串、数字、布尔值等），`const` 声明的变量值不可变。
     - 对于引用数据类型（对象、数组等），`const` 保证的是变量指向的内存地址不变，但可以修改对象的属性或数组的内容。
 
+## 数值
 
-## 数字和运算符
+Javascript内部，所有的数字都是以64位浮点数的形式储存
+
+```javascript
+1 === 1.0  // true
+```
+
+NaN是JS的特殊值，表示“非数字”（Not a Number）
+
+`parseInt`方法用于将字符串转为整数，还可以进行进制转换
+
+`parseFloat`方法用于将一个字符串转为浮点数
+
+`isNaN`方法可以用来判断一个值是否为`NaN`
+
+`isFinite`方法返回一个布尔值，表示某个值是否为正常的数值
+
+## 运算符
 
 - `+`, `-`, `*`, `/`, `%`, `**`运算符与其他编程语言一致
 - 运算优先级：与学校的数学课程相同，乘法和除法总是先完成，然后是加法和减法
 - 结合型规则：同优先级运算符，总是从左到右进行计算（左结合性）
-- `++`, `- -`, `+=`等操作与其他编程语言一致，`/`操作没有floor作用，会保留小数
+- `++`, `--`, `+=`等操作与其他编程语言一致，`/`操作没有floor作用，会保留小数
 
 **比较运算符**
 
@@ -209,6 +254,7 @@ let browserType = "mozilla";
 browserType.length;  // 返回 7（UTF-16 码元数量）
 
 // 索引
+// 字符串可被视为字符数组，所以可以使用数组的方括号运算符索引
 browserType[0];
 
 // 遍历
@@ -367,7 +413,14 @@ for (const [index, value] of arr.entries()) {
 
 ## 对象(Object)
 
-对象是 JavaScript 中一种核心的数据类型，用于存储键值对（key-value pairs）的集合。
+对象是 JavaScript 的核心和最重要的数据类型，用于存储键值对（key-value pairs）的集合。
+
+对象是JS中最原始的哈希表，在处理纯字符串键时效率很高。有以下限制：
+
+- 键的类型必须是字符串或 Symbol
+- 没有内置方法来获取大小
+- 默认包含原型链，可能在迭代时导致意外的结果
+- 在频繁增删键值情况下，性能不如Map
 
 一个对象由许多的成员组成，每一个成员都拥有一个名字（如 `name`、`age`）和一个值（如 `['Bob', 'Smith']`、`32`）。每一组名字/值必须由逗号分隔开，并且名字和值之间由冒号分隔，语法规则如下所示：
 
@@ -386,7 +439,11 @@ const objectName = {
         - 数字 `123` 会转为 `"123"`，布尔值 `true` 会转为 `"true"`
 - 值可以是任何数据类型（字符串、数字、布尔值、函数、甚至其他对象等）
 
-[点表示法](https://developer.mozilla.org/zh-CN/docs/Learn_web_development/Core/Scripting/Object_basics#%E7%82%B9%E8%A1%A8%E7%A4%BA%E6%B3%95)
+
+
+读取对象有两种方法，点表示法和方括号表示法
+
+**点表示法**
 
 对象的名字表现为一个**命名空间**（namespace）。当你想访问对象内部的属性或方法时，命名空间必须写在第一位。然后输入一个点，紧接着是你想要访问的目标——可以是简单属性的名字，或者是数组属性的一个子元素，又或者是对象的方法调用。如下所示：
 
@@ -408,9 +465,7 @@ person.age;
 person.bio();
 ```
 
-[子命名空间](https://developer.mozilla.org/zh-CN/docs/Learn_web_development/Core/Scripting/Object_basics#%E5%AD%90%E5%91%BD%E5%90%8D%E7%A9%BA%E9%97%B4)
-
-可以用一个对象来做另一个对象成员的值。
+嵌套和链式调用：可以用一个对象来做另一个对象成员的值。
 
 ```jsx
 const person = {
@@ -420,7 +475,6 @@ const person = {
   },
   // …
 };
-
 ```
 
 需要访问这些属性，只需要链式的再使用一次点表示法，像这样：
@@ -430,47 +484,49 @@ person.name.first;
 person.name.last;
 ```
 
-[括号表示法](https://developer.mozilla.org/zh-CN/docs/Learn_web_development/Core/Scripting/Object_basics#%E6%8B%AC%E5%8F%B7%E8%A1%A8%E7%A4%BA%E6%B3%95)
+**括号表示法**
 
-另外一种访问对象属性的方式是使用括号表示法（bracket notation），下方所示的[点表示法](https://developer.mozilla.org/zh-CN/docs/Learn_web_development/Core/Scripting/Object_basics#%E7%82%B9%E8%A1%A8%E7%A4%BA%E6%B3%95)：
-
-```jsx
-person.age;
-person.name.first;
-```
-
-可以使用如下所示的括号表示法替代：
+可以使用如下所示的括号表示法获取对象属性：
 
 ```jsx
 person["age"];
 person["name"]["first"];
 ```
 
-这看起来很像访问一个数组的元素，并且基本上是相同的——使用关联了值的名称，而不是索引来选择元素。因此对象有时被称为**关联数组**——对象将字符串映射到值，而数组将数字映射到值。
+- **使用括号表示法时，键名必须包裹在引号里**，否则会被当作变量处理
+- 对象属性名称保存在变量中时不能使用点表示法访问该值，应使用方括号表示法访问该值
 
-点表示法通常优于括号表示法，因为它更简洁且更易于阅读。然而，在某些情况下你必须使用括号。例如，如果对象属性名称保存在变量中，则不能使用点表示法访问该值，但可以使用括号表示法访问该值。
+### 基本操作
 
-[“this”的含义](https://developer.mozilla.org/zh-CN/docs/Learn_web_development/Core/Scripting/Object_basics#%E2%80%9Cthis%E2%80%9D%E7%9A%84%E5%90%AB%E4%B9%89)
-
-你也许在我们的方法里注意到了一些奇怪的地方，看这个例子：
-
-```jsx
-const person1 = {
-  name: "Chris",
-  introduceSelf() {
-    console.log(`你好！我是 ${this.name}。`);
-  },
+```javascript
+const person = {
+  name: 'Alice',
+  age: 30,
+  city: 'Beijing',
+  job: 'Engineer'
 };
 
-const person2 = {
-  name: "Deepti",
-  introduceSelf() {
-    console.log(`你好！我是 ${this.name}。`);
-  },
-};
+// 赋值
+person.name = 'John';
+
+// 获取对象的所有keys
+const keys = Object.keys(person);
+
+// 是否存在（检查的是key）
+'job' in person;  // true
+
+// 遍历
+for (var k in person) {
+  console.log('key：', k);
+  console.log('value：', person[k]);
+}
+
+// 删除
+delete person.city;
+person.city  // undifined
 ```
 
-关键字 `this` 指向了当前代码运行时的对象——这里指对应 `person` 对象
+
 
 ## map和set
 
@@ -619,14 +675,14 @@ if (condition) {
 }
 ```
 
-[逻辑运算符：与、或、非](https://developer.mozilla.org/zh-CN/docs/Learn_web_development/Core/Scripting/Conditionals#%E9%80%BB%E8%BE%91%E8%BF%90%E7%AE%97%E7%AC%A6%EF%BC%9A%E4%B8%8E%E3%80%81%E6%88%96%E3%80%81%E9%9D%9E)
+逻辑运算符：与、或、非
 
 如果要测试多个条件，而不需要编写嵌套 `if...else` 语句，[逻辑运算符](https://developer.mozilla.org/zh-CN/docs/Web/JavaScript/Reference/Operators)可以帮助你。当在条件中使用时，前两个执行以下操作：
 
 - `&&`——逻辑与。允许你把两个或多个表达式连在一起，这样所有的表达式都必须单独求值为 `true`，整个表达式才会返回 `true`。
 - `||`——逻辑或。允许你把两个或多个表达式连在一起，其中有一个或多个表达式单独求值为 `true`，整个表达式就会返回 `true`。
 
-### [**switch 语句**](https://developer.mozilla.org/zh-CN/docs/Learn_web_development/Core/Scripting/Conditionals#switch_%E8%AF%AD%E5%8F%A5)
+### switch 语句
 
 ```jsx
 switch (expression) {
@@ -646,44 +702,14 @@ switch (expression) {
 }
 ```
 
-示例：
+上面代码根据变量`expression`的值，选择执行相应的`case`。如果所有`case`都不符合，则执行最后的`default`部分。需要注意的是，每个`case`代码块内部的**`break`语句不能少**，否则会接下去执行下一个`case`代码块，而不是跳出`switch`结构。
+
+### 三元运算符
+
+如果条件为 `true` 则返回一个值/表达式，否则（`false`）返回另外一个。可以被视为`if...else...`的简写形式，同时比 `if...else` 块占用的代码要少很多。
 
 ```jsx
-const select = document.querySelector("select");
-const para = document.querySelector("p");
-
-select.addEventListener("change", setWeather);
-
-function setWeather() {
-  const choice = select.value;
-
-  switch (choice) {
-    case "sunny":
-      para.textContent = "阳光明媚。穿上短裤吧！去海滩，或公园，吃个冰淇淋。";
-      break;
-    case "rainy":
-      para.textContent = "外面下着雨；带上雨衣和雨伞，不要在外面呆太久。";
-      break;
-    case "snowing":
-      para.textContent =
-        "大雪纷飞，天寒地冻！最好呆在家里喝杯热巧克力，或者去堆个雪人。";
-      break;
-    case "overcast":
-      para.textContent =
-        "虽然没有下雨，但天空灰蒙蒙的，随时都可能变天，所以要带一件雨衣以防万一。";
-      break;
-    default:
-      para.textContent = "";
-  }
-}
-```
-
-### [**三元运算符**](https://developer.mozilla.org/zh-CN/docs/Learn_web_development/Core/Scripting/Conditionals#%E4%B8%89%E5%85%83%E8%BF%90%E7%AE%97%E7%AC%A6)
-
-如果条件为 `true` 则返回一个值/表达式，否则（`false`）返回另外一个。这在某些情况下是很有用的，如果你通过 `true`/`false` 条件来选择，这比 `if...else` 块占用的代码要少很多。
-
-```jsx
-condition ? 运行这段代码 : 否则，运行这段代码
+condition  ?  条件为真运行这段代码  :  条件为假运行这段代码
 ```
 
 例如
@@ -694,7 +720,7 @@ const greeting = isBirthday
   : "小王早上好。";
 ```
 
-### &&和||的使用、短路求值
+### 短路求值、&&和||的使用
 
 - 在JavaScript / Python / Ruby中：`&&` 和 `||` 返回的是实际的操作数
 - 在C / C++ / Java / C#中：`&&` 和 `||` 返回布尔值（`true` 或 `false`）
@@ -729,9 +755,14 @@ if (condition) {
 
 ### For循环
 
-```jsx
+```javascript
 for (initializer; condition; final-expression) {
   // 要运行的代码
+}
+
+// 对于迭代对象循环
+for (item of something) {
+  item += 1;
 }
 ```
 
@@ -798,63 +829,85 @@ do {
 
 区别在于退出条件是一切都包含在括号中，而后面是一个 while 关键字。在 do ... while 循环中，花括号中的代码总是在检查之前运行一次，以查看是否应该再次执行（在 while 和 for 中，检查首先出现，因此代码可能永远不会执行）。
 
+### 标签语句（label）
+
+一个相对冷门但很有用的特性，通常和 `break` 和 `continue` 语句一起使用，用来跳出复杂的循环结构，解决多层嵌套循环的控制问题
+
+**基本语法**
+
+```javascript
+labelName: statement
+```
+
+与continue配合使用，跳到指定循环的下一次迭代
+
+```javascript
+outerLoop: for (let i = 0; i < 3; i++) {
+    for (let j = 0; j < 3; j++) {
+        if (i === 1 && j === 1) {
+            console.log(`跳过 i=1,j=1`);
+            continue outerLoop; // 跳到外层循环的下一次迭代
+        }
+        console.log(`i=${i}, j=${j}`);
+    }
+}
+// 输出：
+// i=0, j=0
+// i=0, j=1
+// i=0, j=2
+// i=1, j=0
+// 跳过 i=1,j=1
+// i=2, j=0
+// i=2, j=1
+// i=2, j=2
+```
+
+与break配合使用，跳出到指定位置
+
+```javascript
+outerLoop: for (let i = 0; i < 5; i++) {
+    for (let j = 0; j < 5; j++) {
+        if (i * j > 10 && i * j % 2 === 0) {
+            console.log(`找到：i=${i}, j=${j}, 乘积=${i*j}`);
+            break outerLoop; // 直接跳出外层循环
+        }
+    }
+}
+// 找到后就完全停止了
+```
+
 # 函数
 
 ```jsx
-let value;
-
-// An anonymous function
-value = (param1, param2) => {
-  console.log(param1, param2);
-};
-
-// A normal function
-value = function(param) {
-  console.log('param = ', param);
-};
-
-// Function can be defined without assigning it
-// to a variable, in that case, it hoists
+// 使用function声明函数，最普通的声明方式
 function foo(bar) {
-  // If number, adds 1 to it, otherwise concatenates it
   return bar + 1;
 }
 
-// Calling a function
-const result = foo(10);
-value(result); // Prints 'param = 11'
-
-// A big integer number
-value = BigInt(9007199254740991);
+// 函数可以赋值给变量，等号右侧是一个匿名函数
+var print = function(s) {
+  console.log(s);
+};
 ```
-
-- 函数可以被赋值给变量
 
 ### 匿名函数
 
+匿名函数不给定函数名，在一个函数希望接收另一个函数作为参数时会经常出现，语法更加简洁
+
 ```jsx
-(function () {
+// 示例
+const greeting = function () {
   alert("你好");
-});
-```
+};
 
-这就是所谓的**匿名函数**，因为它没有名字。当一个函数希望接收另一个函数作为参数时，你经常会看到匿名函数。在这种情况下，函数参数通常作为匿名函数传递。
-
-示例：
-
-普通的事件监听代码：
-
-```jsx
+// 不使用匿名函数的事件监听器
 function logKey(event) {
   console.log(`You pressed "${event.key}".`);
 }
 
 textBox.addEventListener("keydown", logKey);
-```
 
-使用匿名函数
-
-```jsx
+// 改用匿名函数
 textBox.addEventListener("keydown", function (event) {
   console.log(`You pressed "${event.key}".`);
 });
@@ -865,23 +918,23 @@ textBox.addEventListener("keydown", function (event) {
 > 匿名函数的一种简洁形式
 > 
 
-传递这样一个匿名函数，你可以使用另一种形式，即**箭头函数**。
+匿名函数的写法可以进一步简化：省略function增加箭头，即**箭头函数**。
 
-```jsx
+```javascript
 textBox.addEventListener("keydown", (event) => {
   console.log(`You pressed "${event.key}".`);
 });
 ```
 
-如果函数只接受一个参数，可以省略参数周围的括号：
+如果函数只接受一个参数，包裹参数的括号也可以一并省略。
 
-```jsx
+```javascript
 textBox.addEventListener("keydown", event => {
   console.log(`You pressed "${event.key}".`);
 });
 ```
 
-如果函数只包含一行 `return` 语句，也可以省略圆括号和 `return` 关键字，隐式地返回表达式。在下面的示例中，我们使用 `Array` 的 [`map()`](https://developer.mozilla.org/zh-CN/docs/Web/JavaScript/Reference/Global_Objects/Array/map) 方法将原始数组中的每个值加倍：
+如果函数只包含一行 `return` 语句，也可以省略圆括号和 `return` 关键字，隐式地返回表达式。
 
 ```jsx
 const originals = [1, 2, 3];
@@ -928,9 +981,9 @@ function greeting() {
 
 将部分代码锁定在函数中避免了这样的问题，并被认为是最佳实践。
 
-### **头等函数（First-Class Functions）**
+### **头等函数**
 
-一个语言如果支持“头等函数”，意味着函数可以像普通值一样被对待，具体表现为：
+First-Class Functions。一个语言如果支持“头等函数”，意味着函数可以像普通值一样被对待，具体表现为：
 
 | **能力** | **示例** |
 | --- | --- |
