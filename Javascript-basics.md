@@ -306,6 +306,18 @@ console.log(name + number);           // "Front 242"
 
 ## 数组
 
+数组本质上是一种特殊的对象，任何类型的数据都可以放入数组
+
+```javascript
+const array1 = [1, 2, 3];
+
+typeof array1  // "object"
+
+Object.keys(array1);  // ["0", "1", "2"]
+```
+
+JavaScript 数组的存储方式不是固定的，引擎会根据使用模式动态优化。对于密集数组会连续储存，对于稀松数组（有空洞）或者由超大索引、`delete`命令、频繁扩容和非数字键触发的情况，采用采用**哈希表/字典结构**存储，在内存中**零散分配**，不连续。
+
 ### 基本操作
 
 ```javascript
@@ -315,8 +327,14 @@ let emptyArray = new Array(); // 等价于 []
 
 // 访问和修改元素（通过索引）
 shopping[0];        // 返回 "bread"
-shopping.at(-1);    // 返回 ”noodles“，索引
+shopping.at(-1);    // 返回 ”noodles“，.at()支持负索引，ES2022最新特性
 shopping[0] = "tahini"; // 修改第一个元素为 "tahini"
+
+// 删除元素
+const arr = [1, 2, 3, 4, 5];
+arr.splice(2, 1);  // [1, 2, 4, 5]， 从索引为2的位置删1个
+arr.splice(1, 2);       // [1, 5]，从索引为1的位置删2个
+// 不推荐使用delete，会在删除元素的位置留下空洞，变成慢数组
 
 // 批量修改数组值
 array.fill(value, start, end);
@@ -948,38 +966,49 @@ console.log(doubled); // [2, 4, 6]
 
 ### 作用域
 
-所有函数的最外层被称为**全局作用域**。在全局作用域内定义的值可以在任意地方访问。（这一点和python类似）
+- 所有函数的最外层被称为**全局作用域**。在全局作用域内定义的变量是全局变量（global variable），可以在任意地方访问。（这一点和python类似）
 
-**命名冲突**
+- 在函数内部定义的变量外部无法读取，称为“局部变量”（local variable）。
 
-```html
-<!-- Excerpt from my HTML -->
-<script src="first.js"></script>
-<script src="second.js"></script>
-<script>
-  greeting();
-</script>
-```
+- 函数内部定义的变量，会在该作用域内覆盖同名全局变量。
 
-```jsx
-// first.js
-const name = "Chris";
-function greeting() {
-  alert(`Hello ${name}: welcome to our company.`);
+### 参数
+
+**传递方式**
+
+- 对于原始类型的值（数值，字符串，布尔值等），传递方式是按值传递（passes by value）。此时在函数内对于参数的修改不会影响到外部。
+
+- 如果参数是复合类型的值（数组、对象、其他函数等），传递方式是传址传递（pass by reference）。此时传入的是原始值的地址，函数内部的修改会影响到原始值。
+
+  - 整体替换除外。参数值实际上是参数的地址，重新赋值让参数指向新的地址，传入的原地址不受影响
+
+    ```javascript
+    var obj = [1, 2, 3];
+    
+    function f(obj_in) {
+      obj_in = [2, 3, 4];
+    }
+    
+    f(obj);
+    obj  //  [1, 2, 3]
+    ```
+
+**参数省略**
+
+- 有多个参数的函数，提供过多或过少的参数一般不会报错
+  - 传入的参数数量多于定义的个数时，多余的会被忽略（仍然可以使用arguments 对象读取）。
+  - 传入的参数数量少于定义的个数时，省略掉的参数值为`undefined`。
+
+如果要省略靠前的参数，给定靠后的参数，需要显示传入`undifined`
+
+```javascript
+function f(a, b) {
+  return a;
 }
+
+f( , 1) // SyntaxError: Unexpected token ,(…)
+f(undefined, 1) // undefined
 ```
-
-```jsx
-// second.js
-const name = "Zaptec";
-function greeting() {
-  alert(`Our company is called ${name}.`);
-}
-```
-
-只能访问到 `first.js` 文件中的 `greeting()` 函数（第二个函数会被忽略）。此外，（在 `second.js` 文件中）试图给 `name` 变量赋一个新值时会导致错误，因为它已经用 `const` 声明过了，所以无法重新赋值。
-
-将部分代码锁定在函数中避免了这样的问题，并被认为是最佳实践。
 
 ### **头等函数**
 
@@ -994,30 +1023,9 @@ First-Class Functions。一个语言如果支持“头等函数”，意味着�
 
 JavaScript 完全支持这些操作，所以它的函数是“头等公民”。
 
-比如：
+示例：
 
-```jsx
-type Fmtr = (str: string) => string;
-
-function brackets(str: string) {
-  return `(${str})`;
-}
-
-function fullstop(str: string) {
-  return `${str}.`;
-}
-
-function sayHi(name: string, format: Fmtr) {
-  return `Hello, ${format(name)}!`;
-}
-
-const result = sayHi('Hayden', brackets) + ' -- ' + sayHi('Hayden', fullstop);
-console.log(result);
-```
-
-另外它的箭头函数版本：
-
-```jsx
+```typescript
 type Fmtr = (str: string) => string;
 
 const brackets = (str: string) => `(${str})`;
@@ -1255,84 +1263,93 @@ const firstColZero = matrix.some(row => row[0] === 0);  // 第一列是否有0
 
 
 
-# 闭包(**Closure)**
+# 闭包
 
-闭包（closure）是一个函数以及其捆绑的周边环境状态（lexical environment，词法环境）的引用的组合，它是第一等函数的一个具体应用。
+闭包（closure）是第一等函数的一个具体应用，指的是一个函数以及其捆绑的周边环境状态（lexical environment，词法环境）的引用的组合。
 
 **闭包的实质就是在将函数作为值传递（或返回）的过程中，该函数“记住”并持续访问其词法作用域（lexical environment）中的变量环境。这个被“捕获”的变量环境会随着函数一起被保留，即使外部函数已经执行完毕。**
+
+
 
 闭包捕获的环境包括：
 
 - 外部函数的参数
+- 外部声明的函数
 - `let` / `const` 声明的变量
 - `var` 声明的变量（函数作用域）
-- 外部声明的函数
 
-**来自COMP6080的一个例子：**
 
-```tsx
-<body>
-    <button id="createTimer">Create timer!</button>
-    <div id="timers">
-    </div>
-</body>
 
-<script type="text/javascript">
-let times = [];
-document.getElementById('createTimer').addEventListener('click', () => {
-    const newTimer = document.createElement('div');
-    times.push(0);
-    const index = times.length - 1;
-    newTimer.innerText = times[index];
-    setInterval(() => {
-        times[index]++;
-        newTimer.innerText = times[index];
-    }, 1000);
-    document.getElementById('timers').appendChild(newTimer);
-    console.log('Clicked!');
-});
-</script>
+闭包的主要应用有：
+
+- 获取函数内部的变量
+- 被捕获的变量持续存在
+- 以及类似Class一样封装对象的私有属性和方法。
+
+**获取函数内部的变量**
+
+JS默认的作用域下，函数内部可以获得相对于它的全局变量，但是其内部的值无法被外部访问。通过在函数内部定义函数，借助闭包可以完成函数外部对于内部变量的获取
+
+```javascript
+function f1() {
+  var n = 999;
+  function f2() {
+    console.log(n);
+  }
+  return f2;
+}
+
+var result = f1();
+result(); // 999
 ```
 
-以上代码中的按钮可在网页中创建多个计时，它使用times数组储存各个计时器的时间
+上例中，`f2`的闭包包含了`f1`中声明的变量，`f1`的参数（本例没有），`f1`中声明的其他函数（本例没有）。
 
-为了代码更具有可读性：
+**被捕获的变量会持续存在并可以被修改**
 
-```tsx
-<body>
-    <button id="createTimer">Create timer!</button>
-    <div id="timers">
-    </div>
-</body>
+```javascript
+function createIncrementor(start) {
+  return function () {
+    return start++;
+  };
+}
 
-<script type="text/javascript">
-const createTime = () => {
-    let time = 0;
-    return {
-        getTime: function () {
-            return time;
-        },
-        incTime: function () {
-            time++;
-        }
-    }
-};
+var inc = createIncrementor(5);
 
-document.getElementById('createTimer').addEventListener('click', () => {
-    const thisTimer = createTime();
-    const newTimer = document.createElement('div');
-    const updateText = () => newTimer.innerText = thisTimer.getTime();
-    setInterval(() => {
-        thisTimer.incTime();
-        updateText();
-    }, 1000);
-    updateText();
-    document.getElementById('timers').appendChild(newTimer);
-});
-</script>
+inc() // 5
+inc() // 6
+inc() // 7
 ```
 
-这段代码中的getTime和incTime都在调用其外层的createTime中的变量 `let time = 0;` ，即使外层函数已经执行完毕，这个变量作为环境一并被打包在了传递过来的函数中。
+正常情况下，createIncrementor 函数执行完后应该销毁，但是由于闭包的存在`start`持续存在于内存中。常用于计时器
+
+**封装对象的私有属性和私有方法**
+
+```javascript
+function Person(name) {
+  var _age;
+  function setAge(n) {
+    _age = n;
+  }
+  function getAge() {
+    return _age;
+  }
+
+  return {
+    name: name,
+    getAge: getAge,
+    setAge: setAge
+  };
+}
+
+var p1 = Person('张三');
+p1.setAge(25);
+p1.getAge() // 25
+```
+
+行为模式类似于类，每次调用`person`都会创新新的闭包。内存消耗较大，滥用会造成网页性能问题。
+
+比较：以上同样的person对象，创建100个，使用class会有100个实例数据和2个方法，使用闭包会有100个实例数据和200个方法。
 
 # import/export modules
 
