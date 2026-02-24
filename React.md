@@ -1,13 +1,12 @@
-使用原生Javascript构建网站的时，随着功能和页面变得复杂，代码逐渐增多，其编写难度和复杂程度迅速上升，代码变得冗长难以管理；若多人一起协作将雪上加霜。
-
-React允许使用声明式方法，编写独立的组件。这些组件会随着应用状态的变化自动反应（react）。
-
 # React简介
 
-> React 是 Facebook 开发的一个用于构建用户界面（UI）的 JavaScript 库
-它是一个NPM包，也是Javascript库，专注于UI渲染，不是一个完整框架
+使用原生Javascript构建网站的时，随着功能和页面变得复杂，代码逐渐增多，其编写难度和复杂程度迅速上升，代码变得冗长难以管理；若多人一起协作将雪上加霜。
 
-对比：
+React 是 Facebook 开发的一个用于构建用户界面（UI）的 JavaScript 库。允许使用声明式方法，编写独立的组件。这些组件会随着应用状态的变化自动反应（react）。
+
+React既是一个NPM包，也是Javascript库，专注于UI渲染，不是一个完整框架。
+
+与其他两大框架对比：
 
 - Angular：框架
 - Vue：渐进式框架→可库可框架
@@ -358,11 +357,9 @@ React事件处理器优点有：
 
 # Hooks
 
-最基本的Hooks: useState、useEffect和useContext
-
 ## useState
 
-useState 是React的一个Hook，用于在函数组件中添加和管理“状态”，状态就是组件“记住”的数据。
+useState 是React最常用的一个Hook，用于在函数组件中添加和管理“状态”，状态就是组件“记住”的数据。
 
 没有它，组件每次渲染时数据都会重置（就像普通JS变量）。
 
@@ -377,21 +374,27 @@ const [状态值, 更新函数] = React.useState(初始值);
     - 第二项：一个函数，用来更新状态（比如 setSeconds）。
 - 调用更新函数（如 setSeconds(newValue)）会**触发组件重新渲染**，让UI显示新值。
 
-**常见注意事项**
+**修改state**
 
 React的state是不可修改变量（immutable），如果你直接修改原state变量，并传递给它，react会忽略。
 所以更新state的很常用的方式是创建一个新的变量state：
 
 ```jsx
-const newEmails = [...emails, 'new@example.com'];
+const [emails, setEmails] = usestate('J17@unsw.edu')
 
-// 或者在useState 中：
+// 传递新值
+const newEmails = [...emails, 'new@example.com'];
+setEmails(newEmails);
+
+// 解包语法
 setEmails([...emails, newEmail]);
 ```
 
+
+
 ## useEffect
 
-useEffect是react的另一个Hook，用于处理“**副作用**”（side effects）。
+useEffect是react的另一个常用Hook，用于处理“**副作用**”（side effects）。
 
 副作用就是“不是渲染UI的事”，比如：
 
@@ -403,16 +406,19 @@ useEffect是react的另一个Hook，用于处理“**副作用**”（side effec
 ```jsx
 React.useEffect(() => {  
 	*// 副作用代码（比如设置定时器）*  
-	return () => { // 可选：清理函数（比如清除定时器） }
+	return () => { /* 可选：清理函数（比如清除定时器）*/ }
 }, [依赖数组]);
 ```
 
-- **第一个参数**：一个函数，里面放副作用代码。渲染后运行
+- **第一个参数**：`setup`函数，里面放副作用代码。渲染后运行
+    - **返回清理函数**（可选）：在下次运行前或组件卸载时调用（比如 clearInterval）。
+
 - **第二个参数**：依赖数组
     - [ ]（空数组）：只在**组件初次渲染**时运行一次。
     - [someVar]：当someVar变化时运行。
     - 省略：每次渲染都运行（不推荐，常导致bug）。
-- **返回清理函数**（可选）：在下次运行前或组件卸载时调用（比如 clearInterval）。
+
+
 
 ## useContext
 
@@ -513,9 +519,29 @@ const cachedValue = useMemo(calculateValue, dependencies)
 
 ## useRef
 
-如果变量是「非状态但需要跨渲染保留的值」（比如定时器 ID）, 用 `useRef`
+ `useRef`用于保存一个在组件整个生命周期内保持不变的可变引用， `ref.current`变化**不会触发重新渲染**。适合用于**持久化储存**非状态但需要跨渲染保留的值，比如储存定时器 ID、指向DOM元素和保存上一次的状态/props。
+
+它和`useState`的区别在于，useRef是可变的，而useState不可变。
+
+```jsx
+const ref = useRef(initialValue)
+```
+
+- `initialValue`：ref 对象的 `current` 属性的初始值。可以是任意类型的值。这个参数在首次渲染后被忽略
+
+- 除了初始化外不要在渲染期间写入或者读取 `ref.current`，否则会使组件行为变得不可预测。
 
 
+
+## useLayoutEffect
+
+`useEffect` 是异步执行的，当需要在DOM变更后，浏览器绘制前同步执行代码时用到`useLayoutEffect`。
+
+
+
+## useReducer
+
+场景: 当组件状态逻辑非常复杂（多个状态相互依赖、状态转换逻辑繁琐）时，`useState` 会让代码变得难以阅读。`useReducer` 借鉴了 Redux 的思想，将状态逻辑集中管理，更适合复杂表单或状态机。
 
 # Props
 
@@ -681,5 +707,4 @@ navigate('/hosted-listings');
 <NavItem to="/">首页</NavItem>
 ```
 
-NavLink自带高亮当前页面的功能，适合用在页面导航上
-link适用于普通跳转
+NavLink自带高亮当前页面的功能，适合用在页面导航上。link适用于普通跳转

@@ -1043,7 +1043,7 @@ console.log(result);
 - 接收一个或多个函数作为参数
 - 返回一个函数作为结果
 
-### map
+## map
 
 **`map`** 是数组的一个高阶函数，用于对数组中的每个元素执行指定的操作，并返回一个新数组。
 
@@ -1059,11 +1059,9 @@ console.log(result);
 - NodeList (DOM 集合)
 - Arguments 对象
 
-
-
 **代码示例**：
 
-```jsx
+```typescript
 // 不使用map
 const tutors = [
   'Simon',
@@ -1104,7 +1102,7 @@ console.log(newList);
 
 **语法结构**
 
-```javascript
+```typescript
 const newArray = array.map(function callback(currentValue[, index[, array]]) {
     // 返回新值的表达式
 }[, thisArg])
@@ -1133,14 +1131,14 @@ const newArray = array.map(function callback(currentValue[, index[, array]]) {
 
 - 自动处理稀疏数组
   
-    ```jsx
+    ```javascript
     const sparse = [1, , 3]; // 中间有空位
     const result = sparse.map(x => x * 2); // [2, <1 empty item>, 6]
     ```
     
 - 支持链式调用
   
-    ```jsx
+    ```javascript
     const result = [1, 2, 3, 4, 5]
       .map(x => x * 2)        // [2, 4, 6, 8, 10]
       .filter(x => x > 5)     // [6, 8, 10]
@@ -1150,13 +1148,11 @@ const newArray = array.map(function callback(currentValue[, index[, array]]) {
 
 
 
-### filter
+## filter
 
 `filter`是定义在 `Array.prototype` 上的方法原型上的一个高阶函数
 
 **`filter`** 用于从集合中筛选出满足条件的元素，返回一个新的集合。
-
-
 
 **代码示例**：
 
@@ -1218,11 +1214,41 @@ const newArray = array.filter(function callback(element[, index[, array]]){
 
 
 
-### reduce
+## reduce
 
-**`reduce`** 用于将数组缩减为单个值，通过对每个元素执行一个"累积"函数来实现。
+**reduce** 是定义在 Array.prototype 上的一个高阶函数，用于将数组“归约”为一个单一结果。
 
-```tsx
+它通过对数组中的每个元素执行一个“累积函数”（accumulator function），不断叠加计算结果，最终返回一个值。
+
+与 map / filter 不同的是：
+
+- map → 返回**等长新数组**
+- filter → 返回**筛选后的新数组**
+- reduce → 返回**任意类型的单个结果**（不一定是数组）
+
+
+
+**reduce 是函数式编程核心工具**
+
+是“最底层抽象”，map和filter是特定模式的 reduce。都可以通过reduce来实现。
+
+
+
+**可调用对象列表**
+
+与 map / filter 一样，定义在 Array.prototype 上，因此：
+
+- 数组 (Array)
+- 类数组对象（可用 Array.from() 转换后调用）
+- Set（需先转数组）
+- Map（需先转数组）
+- 字符串（需转换）
+- NodeList
+- Arguments 对象
+
+**代码示例**
+
+```typescript
 type Student = {
   name: string;
   mark: number;
@@ -1243,7 +1269,58 @@ const single = students.reduce(sum, 0);
 console.log(single);
 ```
 
-### some
+执行过程相当于：
+
+```
+第一次: prev = 0,   curr = {Amy,55}  => 55
+第二次: prev = 55,  curr = {Bob,43}  => 98
+第三次: prev = 98,  curr = {Cap,34}  => 132
+第四次: prev = 132, curr = {Dex,23}  => 155
+```
+
+
+
+**语法结构**
+
+```javascript
+const result = array.reduce(function callback(accumulator, currentValue, currentIndex, array) {
+  // 返回新的累积值
+}, initialValue);
+```
+
+callback 参数说明：
+
+- accumulator（必选）：上一次回调返回的值（累计值）
+
+- currentValue（必选）：当前正在处理的元素
+
+- currentIndex（可选）：当前元素索引
+
+- array（可选）：原数组
+
+
+map和filter在回调函数后的第二个参数一般不用谢，而reduce的第二个参数initialValue一般是要写的。推荐写法是始终提供 initialValue，更安清晰。
+
+initialValue 表示累积值，
+
+- 如提供则回调函数的accumulator为initialValue，currentValue从数组第一个值开始迭代
+- 如不提供则accumulator = 第一个元素，currentValue = 第二个元素
+- 若不提供且数组为空会报错
+
+
+
+特性
+
+- 不会修改原数组
+- 返回值类型完全由你控制
+- 可返回：number / string / object / array / boolean 等任意类型
+- 必须显式 return 累积值，否则 accumulator 会变成 undefined
+- 支持链式调用
+- 自动跳过稀疏数组的空槽（行为与 map 类似）
+
+
+
+## some
 
 1. **按顺序迭代**：从数组的第一个元素开始，按索引顺序依次检查
 2. **对每个元素执行回调函数**：判断是否满足条件
