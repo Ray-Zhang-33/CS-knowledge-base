@@ -141,6 +141,75 @@ Fiber 架构引入了**优先级**的概念。不同的更新来源拥有不同�
 
 
 
+# 生命周期
+
+主要分为Mounting阶段，Updating阶段和Unmounting阶段。通过state的UI渲染发生在副作用执行之前。
+
+挂载和卸载阶段一般发生在组件第一次被渲染到DOM中时和组件从DOM中被移除时。
+
+## 类组件到Hooks的映射
+
+在 React 16.8 之前，类组件通过不同的**生命周期方法**来处理副作用（比如 API 请求、订阅等）。而在 React 18/19 中，几乎只使用 `useEffect`。
+
+可以把 `useEffect` 想象成一个“同步器”，它的作用是让组件的状态与外部系统保持同步。
+
+| **传统类组件方法 (Class)** | **现代 Hooks 等价实现 (useEffect)**             | **发生时机 ⏰**                 |
+| -------------------------- | ----------------------------------------------- | ------------------------------ |
+| `componentDidMount`        | `useEffect(() => { ... }, [])`                  | **挂载**：组件第一次渲染后     |
+| `componentDidUpdate`       | `useEffect(() => { ... }, [deps])`              | **更新**：依赖项 `deps` 变化后 |
+| `componentWillUnmount`     | `useEffect(() => { return () => { ... } }, [])` | **卸载**：组件从屏幕消失前     |
+
+
+
+## 组件的一生
+
+React18/19中典型的生命周期示例，倒计时组件
+
+```jsx
+function Timer() {
+  const [count, setCount] = useState(0);
+
+  useEffect(() => {
+    // 1. 【挂载阶段】/【更新阶段开始】
+    console.log("定时器启动！");
+    const id = setInterval(() => {
+      setCount(c => c + 1);
+    }, 1000);
+
+    // 2. 【卸载阶段】/【下一次更新前】
+    return () => {
+      console.log("清理定时器...");
+      clearInterval(id);
+    };
+  }, []); // 注意这个空数组
+
+  return <div>计数：{count}</div>;
+}
+```
+
+生命周期流转：
+
+1. **挂载**：渲染 HTML -> 执行 `useEffect` -> 启动定时器。
+2. **更新**：虽然 `count` 在变，但因为依赖数组是 `[]`，`useEffect` **不会**重新运行。
+3. **卸载**：用户跳到别的页面 -> 执行 `return` 里的清理函数 -> 定时器停止。
+
+
+
+**更新阶段的行为顺序**
+
+为说明更新阶段useffect的行为，如果上面的依赖数组 `[]` 改成了 `[count]`，控制台打印的顺序会变为先打印“清理定时器...”，再打印“定时器启动！”。
+
+也就是说在更新阶段，当依赖项发生变化，useffect会**先执行旧的清理函数**，再执行新的 Effect。
+
+在**开发模式 (Strict Mode)** 下，useEffect会被执行两次（挂载 -> 卸载 -> 挂载），是为了验证清理逻辑完善，强制开发者写好清理函数。
+
+另外，当依赖数组有多个值时，只要数组中的**任何一个值**发生了变化，React 就会认为这个 Effect 与当前的组件状态不同步了。为了确保安全，React 会执行以下“重置”流程：
+
+1. **清理**：运行上一次渲染留下的 Cleanup 函数（打印“取消之前的请求”）。
+2. **重新同步**：运行新的 Effect 代码（打印“正在获取用户数据...”）。
+
+
+
 # React基础
 
 ## 创建一个React app
@@ -599,7 +668,7 @@ React.useEffect(() => {
 - **第二个参数**：依赖数组
     - [ ]（空数组）：只在**组件初次渲染**时运行一次。
     - [someVar]：当someVar变化时运行。
-    - 省略：每次渲染都运行（不推荐，常导致bug）。
+    - 省略不写：每次渲染都运行（不推荐，常导致bug）。
 
 
 
@@ -607,67 +676,37 @@ React.useEffect(() => {
 
 类似于全局变量的概念，可以在不同层级的子组件中读取context而不需要props层层传递
 
-创建useContext：
+创建Context：
 
 ```jsx
-const value = useContext(SomeContext)
+const ThemeContext = createContext('light');  // light是初始值，在没有provider时的值
 ```
 
-在组件的顶部调用 `useContext` ：
+使用 Provider ：
+
+```jsx
+<ThemeContext.Provider value="dark">
+  <DeepChildComponent />
+</ThemeContext.Provider>
+```
+
+在任何层级子组件的顶部调用 `useContext` ：
 
 ```jsx
 import { useContext } from 'react';
 
 function MyComponent() {
   const theme = useContext(ThemeContext);
-  // ...
+  // theme是传递的value的值
 ```
 
-示例：
+theme优先从最近的provider获取值，如果没有找到Provider，则使用初始值。
 
-```jsx
-import { createContext, useContext } from 'react';
 
-const ThemeContext = createContext(null);
 
-export default function MyApp() {
-  return (
-    <ThemeContext value="dark">
-      <Form />
-    </ThemeContext>
-  )
-}
+**useContext的性能问题**
 
-function Form() {
-  return (
-    <Panel title="Welcome">
-      <Button>Sign up</Button>
-      <Button>Log in</Button>
-    </Panel>
-  );
-}
-
-function Panel({ title, children }) {
-  const theme = useContext(ThemeContext);
-  const className = 'panel-' + theme;
-  return (
-    <section className={className}>
-      <h1>{title}</h1>
-      {children}
-    </section>
-  )
-}
-
-function Button({ children }) {
-  const theme = useContext(ThemeContext);
-  const className = 'button-' + theme;
-  return (
-    <button className={className}>
-      {children}
-    </button>
-  );
-}
-```
+当Provider的value变化时，**所有消费该Context的组件都会重新渲染**，无论它们是否真正使用了变化的部分。
 
 
 
@@ -725,6 +764,8 @@ const ref = useRef(initialValue)
 ## useReducer
 
 场景: 当组件状态逻辑非常复杂（多个状态相互依赖、状态转换逻辑繁琐）时，`useState` 会让代码变得难以阅读。`useReducer` 借鉴了 Redux 的思想，将状态逻辑集中管理，更适合复杂表单或状态机。
+
+
 
 # Props
 
