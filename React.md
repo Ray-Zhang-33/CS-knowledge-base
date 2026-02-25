@@ -21,7 +21,7 @@ React既是一个NPM包，也是Javascript库，专注于UI渲染，不是一个
 
 ## 虚拟DOM
 
-虚拟 DOM（Virtual DOM） 是一个用 JavaScript 对象模拟真实 DOM 结构的轻量级树状数据结构
+虚拟 DOM（Virtual DOM） 是一个用 JavaScript 对象模拟真实 DOM 结构的轻量级树状数据结构，目的是为了减少真实DOM操作。
 
 ```html
 <div id="app">
@@ -45,15 +45,101 @@ React既是一个NPM包，也是Javascript库，专注于UI渲染，不是一个
 }
 ```
 
-**优势在于**：
+浏览器的真实DOM在被修改时会触发重排重绘。使用虚拟DOM的优势在于：
 
 - 操作 JS 对象比操作真实 DOM 快数百倍。
 - 可以批量处理更新，避免频繁重排/重绘。
-    - 跨平台（React Native 用同样的虚拟 DOM 思想渲染原生组件）。
+  - 跨平台（React Native 用同样的虚拟 DOM 思想渲染原生组件）。
 
-在初始渲染的过程中，从根结点开始，递归执行所有函数组件，生成虚拟 DOM 树和Fiber 树，最后提交
 
-在更新过程中，触发state变化时Diff算法比较节点类型和key，复用或插入新的子节点
+
+## Diffing算法
+
+在初始渲染的过程中，从根结点开始，递归执行所有函数组件，生成虚拟 DOM 树和Fiber 树，最后提交。
+
+组件的state发生变化时，比较旧DOM树和新DOM树（仅对同层级的节点进行比较），计算出最小的DOM操作使得旧树变成新树。
+
+- 类型比较
+  - 不同类型的节点会被直接替换掉，包括它自己的子节点也会被丢弃。重新创建新的节点和子树。
+  - 类型相同的但是属性发生变化的复用原DOM元素，仅更新属性
+- 节点复用比较 (Key 机制)
+  - key 是 React 用于在同级子节点列表中，稳定地标识同一类型组件身份的机制，以便在列表发生增删改序时，最大化地复用组件实例（保留 State）和 DOM 节点。
+  - 常见场景是当元素顺序发生变化时，通过key来移动现有DOM而不是重新渲染
+
+
+
+## Fiber架构
+
+在 React 15 及之前，React 使用 **Stack Reconciler**（栈协调器），它的更新过程是**同步且递归**的：
+
+- 当状态（State）或属性（Props）发生变化时，React 会立即开始重新渲染整个组件树。
+- 这个过程是**不可中断**的。一旦开始，必须一口气完成所有组件的 Diff 和 DOM 更新。
+- 使用递归遍历虚拟DOM树，无法中途停止。
+
+这就导致在组件树非常庞大时，这个同步过程可能耗时几百毫秒甚至几秒。在此期间，浏览器的主线程被 React 占用，无法响应用户的点击、输入或动画，导致页面卡顿，用户体验极差。
+
+
+
+React 16 版本引入的fiber架构将渲染任务拆分成可以中断，恢复和终止的小单元。使用链表遍历DOM树，可以在遍历一个节点后保存进度，稍后从断点恢复。
+
+
+
+**双缓冲机制**
+
+Fiber 架构维护了两棵树：
+
+1. **Current Tree（当前树）**：代表屏幕上正在显示的 UI。
+2. **WorkInProgress Tree（工作树）**：代表正在内存中构建的下一帧 UI。
+
+更新流程：
+
+- 当触发更新时，React 基于 Current Tree 克隆（或复用）节点构建 WorkInProgress Tree。
+- 所有的 Diff 计算和副作用标记都在 WorkInProgress Tree 上进行。
+- 一旦 WorkInProgress Tree 构建完成且没有更高优先级的任务插队，React 会瞬间将 Root 节点的指针指向 WorkInProgress Tree（提交阶段），屏幕瞬间更新。
+  - 旧版更新方式也是构建新树然后替换，但是其一旦开始render不可打断，浏览器不能插队。
+
+- 旧的 Current Tree 被丢弃（等待垃圾回收）。
+
+这种机制保证了用户在渲染过程中永远看到的是完整的旧界面，不会出现“渲染了一半”的中间状态。
+
+
+
+**两个工作阶段**
+
+第一阶段：Render 阶段（协调阶段）
+
+- **任务**：对比新旧 Virtual DOM，找出差异，生成副作用列表（Effect List）
+- **特点**：**可中断、可异步**。
+- **流程**：React 遍历 WorkInProgress Tree。每处理完一个 Fiber 节点，就会检查剩余时间。
+  - 如果有时间，继续处理下一个节点。
+  - 如果时间用完，暂停工作，将控制权交还浏览器（让浏览器处理输入、绘制等）。
+  - 当浏览器空闲时，React 再回来继续执行。
+
+
+第二阶段：Commit 阶段（提交阶段）
+
+- **任务**：将 Render 阶段计算出的变更应用到真实 DOM 上，触发生命周期钩子（如 `componentDidMount`, `useEffect`）。
+- **特点**：**同步、不可中断**。
+- **原因**：DOM 操作必须是原子性的，否则用户会看到闪烁或不一致的 UI。
+- **流程**：
+  1. **Before Mutation**：读取 DOM 信息（如获取焦点位置）。
+  2. **Mutation**：执行真实的 DOM 增删改操作。
+  3. **Layout**：执行布局相关的生命周期和 `useLayoutEffect`。
+
+
+
+**优先级调度（Scheduling）**
+
+Fiber 架构引入了**优先级**的概念。不同的更新来源拥有不同的优先级：
+
+- **最高优先级**：用户交互（点击、输入）。
+- **高优先级**：网络请求回调、动画。
+- **普通优先级**：数据获取后的常规渲染。
+- **低优先级**：过渡效果（Transition）、后台数据预加载。
+
+当高优先级任务到来时，React 可以打断当前正在进行的低优先级 Render 阶段。处理完后再回来继续之前的低优先级任务（或丢弃）。
+
+
 
 # React基础
 
@@ -244,7 +330,7 @@ React 并没有规定如何添加 CSS 文件，最简单的方式是使用 HTML 
 
 ## inline-styles
 
-JSX中的style是Javascript的Object
+JSX中的style是Javascript的**Object**
 
 ```jsx
 import * as React from 'react';
@@ -279,12 +365,13 @@ import * as React from 'react';
 export default App;
 ```
 
+
+
 ## Gloal CSS
 
 引入外部样式表：
 
 ```jsx
-
 import * as React from 'react';
 import "./App.css";
 
@@ -319,6 +406,102 @@ export default App;
 **Scope：**注意，外部样式表只要被引入了一个文件，那么其中的属性就是全局可用，所有文件可以调用。
 
 所以这种方式是不推荐使用的，更推荐使用CSS modules、CSS in JS等
+
+
+
+## CSS modules
+
+CSS Modules 的思路是“**保留传统的 CSS，但让它具备私有作用域**”
+
+在使用 CSS Modules 时，需要将 CSS 文件命名为 `*.module.css`即可。
+
+
+
+## Styled component
+
+Styled Components 是 CSS-in-JS 的一种具体实现（库），避免了传统CSS的全局污染，管理困难的问题。
+
+**基础语法：标签模板字符串** 📝
+
+Styled Components 使用 JavaScript 的**标签模板字符串**（Tagged Template Literals）来定义样式。它的基本结构是：
+
+```jsx
+import styled from 'styled-components';
+
+const StyledElement = styled.元素标签名`
+  属性: 值;
+  属性: 值;
+`;
+
+// 使用
+function App() {
+  return <StyledElement>点击我</StyledElement>;
+}
+```
+
+**示例**
+
+```jsx
+import styled from 'styled-components';
+
+// 1. 定义样式组件
+const StyledButton = styled.button`
+  background-color: #007bff;
+  color: white;
+  padding: 10px 20px;
+  border: none;
+  border-radius: 5px;
+  cursor: pointer;
+
+  &:hover {
+    background-color: #0056b3;
+  }
+`;
+
+// 2. 像使用普通 React 组件一样使用它
+function App() {
+  return <StyledButton>点击我</StyledButton>;
+}
+```
+
+
+
+## CSS in JS的其他实现
+
+**emotion**
+
+```jsx
+import { css } from '@emotion/react';
+
+// 对象语法 (Styled Components 原生不支持这种直接用法)
+const buttonStyle = css({
+  background: 'blue',
+  color: 'white',
+  padding: '10px'
+});
+
+<button css={buttonStyle}>Click</button>
+```
+
+**Vanilla Extract (零运行时 CSS-in-JS，写法像 TS 对象)**
+
+```jsx
+// button.css.ts
+import { style } from '@vanilla-extract/css';
+
+export const button = style({
+  backgroundColor: 'blue',
+  color: 'white',
+  selectors: {
+    '&:hover': { backgroundColor: 'darkblue' }
+  }
+});
+
+// 在组件中
+<button className={button}>Click</button>
+```
+
+
 
 # 响应事件
 
