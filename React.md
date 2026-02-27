@@ -78,8 +78,6 @@ React既是一个NPM包，也是Javascript库，专注于UI渲染，不是一个
 
 这就导致在组件树非常庞大时，这个同步过程可能耗时几百毫秒甚至几秒。在此期间，浏览器的主线程被 React 占用，无法响应用户的点击、输入或动画，导致页面卡顿，用户体验极差。
 
-
-
 React 16 版本引入的fiber架构将渲染任务拆分成可以中断，恢复和终止的小单元。使用链表遍历DOM树，可以在遍历一个节点后保存进度，稍后从断点恢复。
 
 
@@ -139,13 +137,71 @@ Fiber 架构引入了**优先级**的概念。不同的更新来源拥有不同�
 
 当高优先级任务到来时，React 可以打断当前正在进行的低优先级 Render 阶段。处理完后再回来继续之前的低优先级任务（或丢弃）。
 
-
-
 # 生命周期
 
-主要分为Mounting阶段，Updating阶段和Unmounting阶段。通过state的UI渲染发生在副作用执行之前。
+主要分为Mounting阶段，Updating阶段和Unmounting阶段。UI渲染发生在副作用执行之前。
 
-挂载和卸载阶段一般发生在组件第一次被渲染到DOM中时和组件从DOM中被移除时。
+### 挂载阶段(Mounting)
+
+组件第一次被创建并插入 DOM 的过程。
+
+1. **渲染 (Render)**:
+   - React 调用组件函数。
+   - 执行组件内的逻辑（不包括 `useEffect` 中的回调）。
+   - 返回 JSX（虚拟 DOM 树）。
+2. **提交 (Commit) - DOM 变更**:
+   - React 将生成的虚拟 DOM 对比后，真正修改浏览器的 DOM 节点。
+   - 此时用户能在屏幕上看到 UI。
+3. **执行副作用 (Passive Effects)**:
+   - React 调度并执行 `useEffect` 中的回调函数。
+   - **注意**：这一步是**异步**发生的（在浏览器绘制之后），不会阻塞屏幕绘制。
+   - 如果是 `useLayoutEffect`，则会在 DOM 变更后、浏览器绘制前同步执行。
+
+### 更新阶段 (Updating)
+
+当组件的 `props` 或 `state` 发生变化时触发。
+
+1. **触发更新**: State 改变或 Props 接收新值。
+2. **重新渲染 (Re-render)**:
+   - 再次调用组件函数。
+   - 生成新的虚拟 DOM。
+3. **提交 (Commit) - DOM 变更**:
+   - React 对比新旧虚拟 DOM (Diffing)。
+   - 最小化地更新真实 DOM。
+4. **清理旧副作用 (Cleanup Previous Effects)**:
+   - 如果组件中有依赖项变化的 `useEffect`，React 会先执行上一次渲染时返回的**清理函数**（cleanup function）。
+5. **执行新副作用 (Run New Effects)**:
+   - 执行当前渲染对应的 `useEffect` 回调。
+
+> **关键点**：在更新过程中，**清理函数**的执行时机非常重要，它发生在新的副作用执行之前，DOM 更新之后。
+
+### 卸载阶段 (Unmounting)
+
+当组件从 DOM 中移除时触发。
+
+1. **清理副作用 (Cleanup Effects)**:
+   - 执行所有 `useEffect` 和 `useLayoutEffect` 返回的清理函数。
+   - 用于取消订阅、清除定时器、断开连接等，防止内存泄漏。
+2. **移除 DOM**:
+   - React 从真实 DOM 中移除该组件对应的节点。
+3. **销毁实例**:
+   - 组件函数不再被调用，相关内存等待垃圾回收。
+
+
+
+### Render 和 Commit 阶段
+
+- **Render 阶段**（执行组件函数）是纯计算，不应包含副作用（如请求数据、修改 DOM），且可能会被 React 中断或重跑（在严格模式或并发模式下）。
+- **Commit 阶段**（DOM 变更和副作用）是保证执行一次的（除了严格模式下的故意双次执行以检测问题）。
+
+### Strict Mode (开发模式)
+
+- 在 React 18+ 的严格模式下，为了帮助发现副作用未清理的 bug，React 会故意模拟以下流程：
+  - `渲染` → `执行副作用` → **`立即清理副作用`** → `再次渲染` → `再次执行副作用`
+  - 相当于useEffect被执行了两次（挂载 -> 卸载 -> 挂载）
+- 这是为了强制要求副作用必须是**可幂等**且**清理彻底**的。
+
+
 
 ## 类组件到Hooks的映射
 
@@ -161,7 +217,7 @@ Fiber 架构引入了**优先级**的概念。不同的更新来源拥有不同�
 
 
 
-## 组件的一生
+## useEffect生命周期
 
 React18/19中典型的生命周期示例，倒计时组件
 
@@ -170,7 +226,7 @@ function Timer() {
   const [count, setCount] = useState(0);
 
   useEffect(() => {
-    // 1. 【挂载阶段】/【更新阶段开始】
+    // 1. 【挂载阶段】：执行useeffect主要的代码
     console.log("定时器启动！");
     const id = setInterval(() => {
       setCount(c => c + 1);
@@ -201,14 +257,10 @@ function Timer() {
 
 也就是说在更新阶段，当依赖项发生变化，useffect会**先执行旧的清理函数**，再执行新的 Effect。
 
-在**开发模式 (Strict Mode)** 下，useEffect会被执行两次（挂载 -> 卸载 -> 挂载），是为了验证清理逻辑完善，强制开发者写好清理函数。
-
 另外，当依赖数组有多个值时，只要数组中的**任何一个值**发生了变化，React 就会认为这个 Effect 与当前的组件状态不同步了。为了确保安全，React 会执行以下“重置”流程：
 
 1. **清理**：运行上一次渲染留下的 Cleanup 函数（打印“取消之前的请求”）。
 2. **重新同步**：运行新的 Effect 代码（打印“正在获取用户数据...”）。
-
-
 
 # React基础
 
@@ -307,9 +359,9 @@ export default function MyApp() {
     ```
     
 
-## HTML和JS的切换
+## HTML/JSX标签内切换到JS
 
-上面在html标签内，使用html。在大括内可以使用javascript
+在html标签内的大括号内可以使用javascript。
 
 ```jsx
 return (
@@ -672,6 +724,10 @@ React.useEffect(() => {
 
 
 
+TODO：竞态条件，useffect每运行一次就是重新定义运行第一个参数的函数，所以形成新的闭包，所以return重制变量生效在这一轮
+
+
+
 ## useContext
 
 类似于全局变量的概念，可以在不同层级的子组件中读取context而不需要props层层传递
@@ -706,7 +762,9 @@ theme优先从最近的provider获取值，如果没有找到Provider，则使�
 
 **useContext的性能问题**
 
-当Provider的value变化时，**所有消费该Context的组件都会重新渲染**，无论它们是否真正使用了变化的部分。
+当context的value有多个时，任意一个发生变化，**所有消费该Context的组件都会重新渲染**，无论它们是否真正使用了变化的部分。
+
+解决办法是拆分成多个context或者使用memo。
 
 
 
@@ -741,12 +799,23 @@ const cachedValue = useMemo(calculateValue, dependencies)
 
 ## useRef
 
- `useRef`用于保存一个在组件整个生命周期内保持不变的可变引用， `ref.current`变化**不会触发重新渲染**。适合用于**持久化储存**非状态但需要跨渲染保留的值，比如储存定时器 ID、指向DOM元素和保存上一次的状态/props。
+ `useRef`用于保存一个在组件整个生命周期内保持不变的可变引用，适合用于**持久化储存**非状态但需要跨渲染保留的值，比如储存定时器 ID、指向DOM元素和保存上一次的状态/props。
+
+ 未主动修改的情况下，在声明之后的的多次渲染中，`useRef` 将返回同一个对象。`ref.current`变化**不会触发重新渲染**。
 
 它和`useState`的区别在于，useRef是可变的，而useState不可变。
 
 ```jsx
+// 在组件顶层声明
 const ref = useRef(initialValue)
+
+// 修改：改变它的 current 属性 
+function handleStartClick() {
+  const intervalId = setInterval(() => {
+    // ...
+  }, 1000);
+  ref.current = intervalId;
+}
 ```
 
 - `initialValue`：ref 对象的 `current` 属性的初始值。可以是任意类型的值。这个参数在首次渲染后被忽略
@@ -769,11 +838,23 @@ const ref = useRef(initialValue)
 
 # Props
 
-组件的参数称之为props（property的缩写），类似于HTML属性
+组件的参数称之为props（property的缩写）。类似于HTML属性，但react的props可以传递任何 JavaScript 值，如对象、数组和函数。
 
-React 组件使用 *props* 来互相通信，它是**组件唯一的参数**
+React 组件使用 *props* 来互相通信，它是**组件唯一的参数**。
 
-以下是预定义好的组件
+## 单向数据流
+
+React 遵循**单向数据流**：
+
+- 数据从父组件流向子组件（通过 `props`）。
+- 子组件不能直接修改父组件的状态（state），也不能导致父组件重新渲染，
+  - 但可以通过回调函数更新父组件状态，如 `onClick={() => parentSetState(...)}`。
+- 当**父组件的状态（state）发生变化时**，React 会重新渲染该父组件，并**递归地重新渲染其所有子组件**（除非做了优化）。
+- 可以使用useMemo或者useCallback避免不必要的子组件渲染。
+
+## props传递
+
+以下是预定义好的组件，img中的props是预定义的。
 
 ```jsx
 function Avatar() {
@@ -794,8 +875,6 @@ export default function Profile() {
   );
 }
 ```
-
-## props传递
 
 上述代码中，`Profile` 组件没有向它的子组件 `Avatar` 传递任何 props
 
@@ -838,6 +917,15 @@ function Avatar(props) {
 
 ```
 
+在 JSX 中给一个组件传递属性（Props）时，有两种传值方式：
+
+- **传递字符串：** 使用双引号 `""`。
+  - 例如：`<Card title="欢迎回来" />`（只能传纯文本）。
+- **传递任何合法的JavaScript 表达式：** 使用花括号 `{}`。
+  - **注意：** 在 React 中，**JSX 标签（如 `<h2>...</h2>`）本质上就是 JavaScript 表达式**。
+
+
+
 **使用 JSX 展开语法传递 props**
 
 ```jsx
@@ -864,8 +952,9 @@ function Profile({ person, size, isSepia, thickBorder }) {
 }
 ```
 
-在调用组件的代码中，加入展开语法会将 `Profile` 的所有 props 转发到 `Avatar`，而不列出每个名字
-这个分散操作的本质是**浅拷贝**一份变量（数组之类），然后将其重组为新的数组（在更新state中常见这个应用）
+在调用组件的代码中，加入展开语法会将 `Profile` 的所有 props 转发到 `Avatar`，而不列出每个名字。这个分散操作的本质是**浅拷贝**一份变量（数组之类），然后将其重组为新的数组（在更新state中常见这个应用）。
+
+这种方法适用于需要多次传递重复props的情况，语法更简洁。
 
 **给定props默认值**
 
@@ -876,6 +965,135 @@ function Avatar({ person, size = 100 }) {
 ```
 
 如果在调用Avatar组件时，没有给定size则使用默认值100；若传递了size的值，即使是`size={null}` 或 `size={0}` ，默认值也不再使用
+
+
+
+## 将子组件作为props传递
+
+这一部分是**React 组件化开发的核心思想。**
+
+先看下常见的HTML嵌套和JSX嵌套
+
+```jsx
+// html
+<div>
+  <img />
+</div>
+
+// jsx
+<Card>
+  <Avatar />
+</Card>
+```
+
+在父组件中嵌套JSX标签时，父组件在名为`children`的prop中中接收到该JSX组件。以下示例中 `Card` 组件将接收一个被设为 `<Avatar />` 的 `children` prop 并将其包裹在 div 中渲染。
+
+```jsx
+import Avatar from './Avatar.js';
+
+function Card({ children }) {
+  return (
+    <div className="card">
+      {children}
+    </div>
+  );
+}
+
+export default function Profile() {
+  return (
+    <Card>
+      <Avatar
+        size={100}
+        person={{ 
+          name: 'Katsuko Saruhashi',
+          imageId: 'YfeOqp2'
+        }}
+      />
+    </Card>
+  );
+}
+
+```
+
+可以在componnent文件夹下，如上例定义全应用统一的card格式，在需要的地方调用。
+
+此语法是React 组件复用的关键。这个例子是匿名插槽模式，容器不需要关心内部结构，直接“原样包裹”。
+
+
+
+**具名插槽模式 (Named Slots)**
+
+有时候，`children` 这种“全家桶”式的传递不够精确。比如希望 `Card` 有一个**固定的标题区域**（带特定背景色）和一个**内容区域**时，可以用具名插槽的写法。
+
+定义代码：
+
+```jsx
+// components/Card.js
+export default function Card({ title, content, footer }) {
+  return (
+    <div className="card">
+      {/* 标题区域：固定样式 */}
+      <div className="card-header" style={{ borderBottom: '1px solid gold', fontWeight: 'bold' }}>
+        {title} 
+      </div>
+
+      {/* 内容区域 */}
+      <div className="card-body">
+        {content}
+      </div>
+
+      {/* 底部区域 */}
+      {footer && <div className="card-footer">{footer}</div>}
+    </div>
+  );
+}
+```
+
+组件调用：
+
+```jsx
+import Card from './Card';
+
+function WelcomePage() {
+  return (
+    <Card 
+      title={<h2>欢迎回来</h2>}
+      content={
+        <div>
+          <p>这是您的个人主页内容。</p>
+          <img src="welcome.png" alt="welcome" />
+        </div>
+      }
+      footer={<button>了解更多</button>}
+    />
+  );
+}
+```
+
+以上代码中，花括号内可以传递 JavaScript 世界里的一切（数字、数组、对象、函数，以及 **JSX标签**）。换句话说就是**“一切皆可为 Prop”**：
+
+- 可以是 **HTML 标签**：`content={<p>Hello</p>}`
+
+- 可以是 **自定义组件**：`content={<MyCard />}`
+
+- 可以 **加入逻辑**（条件渲染）：
+
+  - ```jsx
+    <Card 
+      content={
+        isLoggedIn ? (
+          <div>
+            <p>欢迎，尊贵的会员！</p>
+            <Avatar />
+          </div>
+        ) : (
+          <p>请先登录</p>
+        )
+      }
+    />
+    ```
+
+React 这种将 **UI 视为可传递数据**的能力，赋予了构建高度抽象、复用且极其复杂的组件系统的灵活性。
 
 # Routing
 
