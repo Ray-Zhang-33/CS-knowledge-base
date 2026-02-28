@@ -656,3 +656,23 @@ const checkedHobbies = Array.from(form.querySelectorAll('input[name="hobby"]:che
                           .map(el => el.value);
 console.log(checkedHobbies); // ["reading"]
 ```
+
+# Web API
+
+### setTimeout
+
+```javascript
+setTimeout(callback, delay, arg1, arg2, ...)
+```
+
+- `callback`: 延迟后要执行的回调函数。
+- `delay`: 延迟时间，单位是毫秒（ms）。注意，这是*最小*延迟时间，实际执行时间可能会稍晚。
+- `arg1, arg2, ...`: (可选) 传递给 `callback` 函数的参数。
+
+它是一个web API或者说宿主API（在node.js中也有提供，用法相似底层实现不同），用于在指定的毫秒数后执行一次提供的函数或代码片段。
+
+调用 `setTimeout` 时，它不会阻塞后续代码的执行。JavaScript 引擎会将回调函数 `print` 和延迟时间注册到浏览器的计时器系统中，然后立即继续执行 `setTimeout` 之后的代码。当指定的时间过去后，浏览器会将 `print` 函数添加到宏任务队列中，等待 JavaScript 引擎的主线程空闲时再去执行它。
+
+
+
+TODO：setinterval，websocket

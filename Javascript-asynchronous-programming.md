@@ -38,7 +38,7 @@
 
 # Javascript事件循环
 
-**JavaScript 引擎本身是单线程的，**如果 JavaScript 只能顺序执行所有任务，那么当遇到耗时的操作（比如网络请求、定时器）时，整个程序就会被阻塞，用户界面也会“卡住”，这显然是不可接受的。
+JavaScript 引擎本身是单线程的，这意味着 JavaScript 只能在单个时间点执行一项操作。那么当遇到耗时的操作（比如网络请求、定时器）时，整个程序就会被阻塞，用户界面也会“卡住”，这显然是不可接受的。
 
 为了解决单线程的阻塞问题，JavaScript 引入了**事件循环**机制来实现**非阻塞**的异步编程
 
@@ -59,7 +59,8 @@
 异步任务在完成其等待时间或条件后，它们的回调函数会被放入不同的任务队列中等待执行。任务队列主要分为两大类：
 
 - 宏任务队列 (Macrotask Queue)：也称为 Task Queue。
-    - **常见的宏任务：** 整个 `script` 脚本的执行、`setTimeout()`、`setInterval()`、`setImmediate` (Node.js)、I/O 操作、UI 渲染/交互事件
+    - **常见的宏任务：** 整个 `script` 脚本的执行、`setTimeout()`、`setInterval()`、`setImmediate` (Node.js)、I/O 操作、UI 渲染/交互事件。
+    - 有些资料也称为回调队列（callback queue），强调的是它的功能：存放回调函数。
 - 微任务队列 (Microtask Queue)：优先级高于宏任务。
     - **常见的微任务：** `Promise` 的 `.then()`、`.catch()`、`.finally()` 回调、`async/await` 中的 `await` 后面的内容、`queueMicrotask()`、`process.nextTick` (Node.js)
 
@@ -75,7 +76,7 @@
 
 事件循环是一个**持续运行**的机制，它的基本执行流程可以概括为以下几步：
 
-1. **执行宏任务**：从宏任务队列中取出**最老**的一个任务（例如，第一次事件循环会先执行整个 `<script>` 脚本）。
+1. **执行宏任务**：从宏任务队列中取出**最老**的一个任务。
 2. **执行同步代码**：该宏任务在执行过程中，会执行所有同步代码。
 3. **收集异步任务**：
     - 如果遇到 **宏任务**（如 `setTimeout`），将其回调交给 Web API 并等待，完成后进入**宏任务队列**。
@@ -85,15 +86,28 @@
 5. **渲染**：在微任务执行完毕后，浏览器可能会进行一次 **UI 渲染**（如果 DOM 有变化）。
 6. **下一个循环**：渲染完成后，事件循环会进入下一轮，再次从**宏任务队列**中取出下一个任务，重复步骤 1-5。
 
-**简而言之：**
+简而言之：
 
-> 一个宏任务 → 所有的微任务 → 渲染 → 下一个宏任务
+> 每完成一个宏任务 →就执行微任务队列直到其清空 → 渲染 → 下一个宏任务
 > 
+
+**执行一个JS script的完整事件循环**
+
+1. 整个脚本文件（`<script>` 标签内的代码或模块文件）本身被视为一个整体，当作**第一个宏任务**放入宏观队列。（视具体实现细节，或由主线程直接开始执行，但在事件循环模型中它等价于一个宏任务）。
+2. 事件循环从宏观队列中取出这个“脚本宏任务”，将其推入**调用栈（Call Stack）**。
+3. 调用栈开始**逐行执行**其中的同步代码。
+   - 遇到同步语句（如 `console.log`, 变量赋值，函数调用）：直接在调用栈中执行。
+   - 遇到异步 API（如 `setTimeout`, `Promise`）：
+     - 如果是 `setTimeout`：浏览器/Node 的 Web APIs/Node APIs 部分会注册定时器，**回调函数**会在未来被推入**宏观队列**。
+     - 如果是 `Promise.then`：**回调函数**会被推入**微任务队列**。
+4. **执行完毕出栈**：当这个脚本中的所有**同步代码**执行完毕后，整个脚本任务从调用栈中弹出（Call Stack 变空）。
+5. **检查微任务**：此时，事件循环会检查**微任务队列**。如果有微任务（比如刚才注册的 `Promise.then`），会将它们依次推入调用栈执行，直到微任务队列清空。
+6. **渲染（可选）**：如果需要 UI 更新，浏览器可能会在此处进行渲染。
+7. **下一个宏任务**：微任务清空后，事件循环才会回到宏观队列，取出**下一个**宏任务（比如 `setTimeout` 的回调）重复上述过程。
 
 **事件循环的问题**
 
-- 由于所有事件在单线程循环，所以单个事件由于网络请求或者CPU长时间计算，导致其长时间运行时，会阻塞所有其他任务
-- 导致页面失去响应
+- 由于所有事件在单线程循环，所以单个事件由于网络请求或者CPU长时间计算，导致其长时间运行时，会阻塞所有其他任务导致页面失去响应
 
 **解决方法包括：**
 
@@ -152,58 +166,86 @@ foo();
 | **15** | **主线程：** `bar()` | 执行 `textInject("h2", "bar")` | `Injecting <h2, bar>` | 同步 |
 | **16** | **主线程** | `bar()` 执行完毕，所有任务完成。 | - | - |
 
-
-
 # Promise
 
-Promise是：
+Promise是未来才会结束的事件的代理对象(Proxy)，可以理解为异步操作在同步代码中的的接口。
 
-- 未来值的代理对象
-- 异步执行
-- 支持链式调用、分支和错误处理
-
-它具有四种状态：
-
-1. **Pending（待定）** - 尚未完成评估
-2. **Fulfilled（已兑现）** - 成功完成评估
-3. **Rejected（已拒绝）** - 评估失败
-4. **Settled（已敲定）** - 已拒绝或已兑现（终态）
+Promise既是一个对象，又是一个构造函数。它由社区最早提出和实现，ES6 将其写进了语言标准，原生提供`Promise`对象即统一的 API，各种异步操作都可以用同样的方法进行处理。
 
 ### 构造函数
 
-```jsx
-new Promise((resolve, reject) => {
-  *// 异步操作*
+```javascript
+var promiseExample = new Promise((resolve, reject) => {
+  // 同步操作
   if (成功) {
-    resolve(value);  *// 调用 resolve() 表示成功*
+    resolve(value);  // 调用 resolve()也是同步操作，表示成功。将状态改为 fulfilled，并将 .then() 中的回调放入【微任务队列】等待异步执行
   } else {
-    reject(error);   *// 调用 reject() 表示失败*
+    reject(new Error());   // 调用 reject() 也是同步操作，表示失败。将状态改为 rejected，并将 .then() 中的回调放入【微任务队列】等待异步执行
   }
 });
 ```
 
-### .then() 方法
+Promise构造函数接受一个函数作为参数，该函数的两个参数分别是`resolve`和`reject`。它们是两个函数，由 JavaScript 引擎提供。
 
-- **最常见的链式调用方式**
-- **前一个 Promise fulfilled 时执行下一个操作**
+- `resolve`函数的作用：将`Promise`对象的状态从“未完成”变为“成功”（即从 pending 变为 resolved），在异步操作成功时调用，并将异步操作的结果，作为参数传递出去。
+- `reject`函数的作用是，将`Promise`对象的状态从“未完成”变为“失败”（即从 pending 变为 rejected），在异步操作失败时调用，并将异步操作报出的错误，作为参数传递出去。
 
-```jsx
-promise.then(result => {
-  *// 处理成功结果*
+### 状态
+
+Promise对象的状态不受外界影响，只有异步操作的结果，可以决定当前是哪一种状态。一旦状态改变，就不会再变。
+
+它具有三种状态：
+
+1. **Pending（待定）** - 尚未完成评估
+2. **Fulfilled（已兑现）** - 成功完成评估
+3. **Rejected（已拒绝）** - 评估失败
+
+**Settled（已敲定）** - 是一个逻辑术语，并非独立的状态。描述promise已拒绝或已兑现（终态）。
+
+
+
+## 处理方法
+
+### `.then()`
+
+处理成功。`.then()` 方法接受一个回调函数，这个函数的参数就是你在构造函数中通过 `resolve(value)` 传出的那个 `value`。
+
+```javascript
+myPromise.then((value) => {
+  console.log("成功拿到了数据：", value);
 });
 ```
 
-### .catch() 方法
+### `.catch()`
 
-- **统一的错误处理器**
-- **捕获链中所有上游的错误/拒绝**
+处理失败。当异步操作出错（调用了 `reject`）时，`.catch()` 里的回调函数就会被执行。它接收 `reject(error)` 传出的错误对象。
 
-```jsx
-promise.catch(error => {
-  *// 处理错误*
+```javascript
+myPromise.catch((error) => {
+  console.error("出错了：", error.message);
 });
 ```
+
+catch会**捕获链中所有上游的错误/拒绝**。所以在.then()中主动抛出错误，也会被catch捕获。
+
+```javascript
+const promise = Promise.resolve("第一步成功"); // 快速创建一个成功的 Promise
+
+promise
+  .then((data) => {
+    console.log(data);
+    throw new Error("第二步出错了！"); // 在 then 里面主动抛错
+  })
+  .catch((err) => {
+    console.log("捕获到错误：", err.message);
+  });
 ```
+
+### `.finally()`
+
+始终执行。无论状态是成功还是失败，`.finally()` 都会执行。它通常用于关闭加载动画、断开数据库连接等操作。它**不接受任何参数**，因为它不关心具体的结果是什么。
+
+
 
 ### 链式调用（Chaining）
 
@@ -214,8 +256,8 @@ promise.catch(error => {
     - 任何错误/拒绝会传递到最近的 `.catch()`
     - 错误会跳过中间的 `.then()` 直到遇到 `.catch()`
 3. **错误后继续**
-    - `.catch()` 之后可以继续执行更多操作
-    - 错误被处理后，链条可以恢复正常执行
+    - `.catch()` 处理之后之后，链条可以恢复正常执行，继续执行后续的`.then`。
+    - catch中的return语句返回的值会被接下来的.then捕获
 4. **返回新 Promise**
     - 每个 `.then()` 都返回一个包装前一个 Promise 的新 Promise
     - 即使回调不返回 Promise 也是如此（会自动包装返回值）
@@ -223,7 +265,9 @@ promise.catch(error => {
     - **存储结构**：像俄罗斯套娃一样层层嵌套
     - **执行顺序**：像栈一样，最内层的先执行
 
-```jsx
+示例
+
+```javascript
 startToPrepareDinner()
   .then(() => lightBBQ())
   .then(() => cookSteak())
@@ -231,7 +275,6 @@ startToPrepareDinner()
   .then(() => watchSunset())
   .then(() => reflect())
   .catch(error => handleError(error));
-```
 
 /* 执行顺序：
 startToPrepareDinner 
@@ -250,30 +293,7 @@ handleError
 */
 ```
 
-### 分支（Branching）
 
-- 在同一个 Promise 上调用多个 `.then()` = 分支
-- 当父 Promise resolved 时，所有 `.then()` 按顺序调用
-- 允许在 fulfillment 时实现复杂的控制流
-
-```jsx
-const promise = fetchData();
-promise.then(data => console.log(data));
-promise.then(data => saveToCache(data));
-promise.then(data => updateUI(data));
-```
-
-### 错误处理机制
-
-- **错误/异常总是导致拒绝**
-- **显式拒绝**：通过调用 `reject()` 完成
-- **隐式拒绝**：任何异常都会导致隐式拒绝
-- **错误传递**：`.catch()` 可以处理错误或通过重新抛出传递到下一个 `.catch()`
-- **finally()**：无论是否发生错误都会运行
-
-注意try .. catch… 不适用于promise的错误处理
-
----
 
 ### Promise 编排
 
@@ -285,47 +305,6 @@ promise.then(data => updateUI(data));
 | `Promise.race()` | 第一个 settled 的 Promise 决定结果。无论是 resolve 还是 reject | 需要最快的响应，或设置超时 |
 | `Promise.reject()` | 立即返回一个带值的 rejected Promise | 快速创建失败的 Promise |
 | `Promise.resolve()` | 立即返回一个带值的 resolved Promise | 快速创建成功的 Promise 或包装值 |
-
-### 类 Promise 对象（Thenables）
-
-**什么是 Thenable？**
-
-- **定义**：任何具有 `then()` 方法的对象或类都被视为"类 Promise"或"thenable"
-- **兼容性**：可以与 Promise 链式调用一起使用
-- **用途**：对自定义类型的链式调用提供细粒度控制
-
-```jsx
-*// 创建一个 thenable 对象*
-const thenable = {
-  then(resolve, reject) {
-    setTimeout(() => resolve('完成'), 1000);
-  }
-};
-
-*// 可以像 Promise 一样使用*
-Promise.resolve(thenable)
-  .then(result => console.log(result));  *// 1秒后输出: "完成"// 自定义 thenable 类*
-class CustomThenable {
-  constructor(value) {
-    this.value = value;
-  }
-  
-  then(resolve, reject) {
-    *// 自定义逻辑*
-    if (this.value > 0) {
-      resolve(this.value * 2);
-    } else {
-      reject('值必须大于0');
-    }
-  }
-}
-
-*// 使用自定义 thenable*
-const custom = new CustomThenable(5);
-Promise.resolve(custom)
-  .then(result => console.log(result))  *// 输出: 10*
-  .catch(error => console.log(error));
-```
 
 
 
@@ -347,8 +326,12 @@ async function example() {
 ### await 关键字
 
 - 只能在 `async` 函数内使用
-- 暂停函数执行，等待 Promise 完成
-- 返回 Promise 的结果值
+- **执行行为**：
+  - **暂停当前函数**：当执行到 `await` 时，当前 `async` 函数的执行会**暂停**（挂起），并将控制权交还给事件循环，**不阻塞主线程**。
+  - **等待 Promise**：`await` 会等待其右侧表达式的 Promise 对象变为 settled 状态（resolved 或 rejected）。
+  - **微任务恢复**：JS 引擎会自动在该 Promise 上注册一个回调。当 Promise 完成时，该回调会被放入**微任务队列**。
+  - **继续执行**：当微任务队列执行到该回调时，`async` 函数会从 `await` 处**恢复执行**，并将 Promise 的结果（或抛出的错误）返回给 `await` 表达式，接着执行后续代码。
+
 
 示例：
 
