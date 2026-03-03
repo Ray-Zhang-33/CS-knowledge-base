@@ -178,17 +178,24 @@ Promise既是一个对象，又是一个构造函数。它由社区最早提出�
 var promiseExample = new Promise((resolve, reject) => {
   // 同步操作
   if (成功) {
-    resolve(value);  // 调用 resolve()也是同步操作，表示成功。将状态改为 fulfilled，并将 .then() 中的回调放入【微任务队列】等待异步执行
+    resolve(value);  // 调用 resolve()也是同步操作，表示成功。将状态改为 fulfilled
   } else {
-    reject(new Error());   // 调用 reject() 也是同步操作，表示失败。将状态改为 rejected，并将 .then() 中的回调放入【微任务队列】等待异步执行
+    reject(new Error());   // 调用 reject() 也是同步操作，表示失败。将状态改为 rejected
   }
 });
 ```
 
-Promise构造函数接受一个函数作为参数，该函数的两个参数分别是`resolve`和`reject`。它们是两个函数，由 JavaScript 引擎提供。
+`Promise` 构造函数接收一个执行器函数，该函数由 JavaScript 引擎立即同步执行，并传入两个参数：`resolve` 和 `reject`。这两个函数由引擎提供，用于控制 Promise 的状态流转：
 
-- `resolve`函数的作用：将`Promise`对象的状态从“未完成”变为“成功”（即从 pending 变为 resolved），在异步操作成功时调用，并将异步操作的结果，作为参数传递出去。
-- `reject`函数的作用是，将`Promise`对象的状态从“未完成”变为“失败”（即从 pending 变为 rejected），在异步操作失败时调用，并将异步操作报出的错误，作为参数传递出去。
+- **`resolve(value)`**：
+  - **动作**：如果 Promise 当前状态仍是 `pending`，则将其状态立即更改为 **`fulfilled`**（已成功）。
+  - **传值**：将传入的 `value` 保存为该 Promise 的结果值。
+  - **调度**：立即将所有已注册的 `.then()` 成功回调函数放入**微任务队列**中，等待当前同步代码执行完毕后依次执行，并将 `value` 作为参数传递给这些回调。
+  - 此操作可以是同步发生，不依赖于外部异步操作。
+- **`reject(reason)`**：
+  - **动作**：如果 Promise 当前状态仍是 `pending`，则将其状态立即更改为 **`rejected`**（已失败）。
+  - **传值**：将传入的 `reason`（通常是 Error 对象）保存为该 Promise 的失败原因。
+  - **调度**：立即将所有已注册的 `.then()` 失败回调函数（或 `.catch()` 回调）放入**微任务队列**中，等待执行，并将 `reason` 作为参数传递。
 
 ### 状态
 
@@ -326,11 +333,12 @@ async function example() {
 ### await 关键字
 
 - 只能在 `async` 函数内使用
+- 同上文描述，如果await后的表达式不是一个promise，JS 引擎会立即通过 `Promise.resolve()` 把它包装成一个已 resolved 的 Promise。
 - **执行行为**：
-  - **暂停当前函数**：当执行到 `await` 时，当前 `async` 函数的执行会**暂停**（挂起），并将控制权交还给事件循环，**不阻塞主线程**。
-  - **等待 Promise**：`await` 会等待其右侧表达式的 Promise 对象变为 settled 状态（resolved 或 rejected）。
-  - **微任务恢复**：JS 引擎会自动在该 Promise 上注册一个回调。当 Promise 完成时，该回调会被放入**微任务队列**。
-  - **继续执行**：当微任务队列执行到该回调时，`async` 函数会从 `await` 处**恢复执行**，并将 Promise 的结果（或抛出的错误）返回给 `await` 表达式，接着执行后续代码。
+  - **暂停和挂起**：当执行到 `await` 时，当前 `async` 函数的执行会**暂停**（挂起），并将控制权交还给事件循环，**不阻塞主线程**。
+  - **注册回调（同步）**：JS 引擎**立即**在该 Promise 上注册一个隐式的回调函数（等同于 `.then()`）。这个回调的作用是：当 Promise 结算后，将函数的恢复逻辑调度到微任务队列。
+  - **等待 Promise**：当 Promise 变为 settled 状态时，上述注册的回调被触发，它将 `async` 函数的**恢复执行逻辑**（其实就是后续代码）作为一个**微任务**放入微任务队列。
+  - **继续执行**：在当前宏任务执行完毕，开始执行微任务队列。执行该微任务时，`async` 函数会从 `await` 处**恢复执行**，并将 Promise 的结果（或抛出的错误）返回给 `await` 表达式，接着执行后续代码。
 
 
 示例：
@@ -365,6 +373,8 @@ async function fetchUserData() {
     }
 }
 ```
+
+实际上，await后的代码就是原来包在`.then()`内部的代码，引擎在底层处理await时也会将其转换为类似`.then()`的结构。如果有多个 `await`，就相当于**链式调用（Chaining）**多个 `.then()`。
 
 ### 错误处理
 

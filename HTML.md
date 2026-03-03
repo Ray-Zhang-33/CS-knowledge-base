@@ -526,6 +526,244 @@ HTML 的 [`<figure>`](https://developer.mozilla.org/zh-CN/docs/Web/HTML/Referen
 </figure>
 ```
 
+# 表单
+
+一个基础的表单包含以下三个部分：
+
+- 一个 [`<form>`](https://developer.mozilla.org/zh-CN/docs/Web/HTML/Reference/Elements/form) 元素，用于包裹表单的所有内容。所有包含在 `<form></form>` 标签内的表单控件都属于同一个表单，它们的数据会在表单提交时一起发送。
+- 一对或多对 [`<label>`](https://developer.mozilla.org/zh-CN/docs/Web/HTML/Reference/Elements/label) 元素与表单控件元素（通常是 [`<input>`](https://developer.mozilla.org/zh-CN/docs/Web/HTML/Reference/Elements/input) 元素，但也有其他类型，例如 [`<select>`](https://developer.mozilla.org/zh-CN/docs/Web/HTML/Reference/Elements/select)）：
+  - 表单控件元素允许用户选择或者输入一些数据，这些数据将在表单提交时发送到服务器。
+  - `<label>` 元素为表单控件提供一个标识标签，用于描述应在控件中输入的数据内容。
+- 一个 [`<button>`](https://developer.mozilla.org/zh-CN/docs/Web/HTML/Reference/Elements/button) 元素，用于提交表单。
+
+```html
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="utf-8" />
+    <title>第一个表单</title>
+  </head>
+  <body>
+    <form action="./submit_page" method="get">
+      <h2>订阅我们的新闻简报</h2>
+      <p>
+        <label for="name">姓名（必填）：</label>
+        <input type="text" name="name" id="name" required />
+      </p>
+      <p>
+        <label for="email">邮箱（必填）：</label>
+        <input type="email" name="email" id="email" required />
+      </p>
+      <p>
+        <button>订阅新闻简报！</button>
+      </p>
+    </form>
+  </body>
+</html>
+```
+
+### [**`<form>` 元素**](https://developer.mozilla.org/zh-CN/docs/Learn_web_development/Core/Structuring_content/HTML_forms#form_%E5%85%83%E7%B4%A0)
+
+[`<form>`](https://developer.mozilla.org/zh-CN/docs/Web/HTML/Reference/Elements/form) 元素作为表单的外层容器，用于将所有的表单控件组织到一起。当点击 `<button>` 按钮时，所有在表单控件中填写的数据将会被提交到服务器。
+
+- `action`：包含一个路径，用于指定提交的表单数据将发送到哪个页面进行处理。稍后，当你提交表单时，你会在 URL 中看到 `/submit_page`。你还会收到一个 [`404`](https://developer.mozilla.org/zh-CN/docs/Web/HTTP/Reference/Status/404) 错误响应，因为处理数据的页面实际上并不存在，但目前这样做是没有问题的。
+- `method`：指定将表单数据发送到服务器时使用的数据传输[方法](https://developer.mozilla.org/zh-CN/docs/Web/HTTP/Reference/Methods)。现在你不必太过担心这个属性；当值为 `get` 时，数据会作为参数附加在 URL 的末尾进行发送。
+
+### [`<label>` 元素](https://developer.mozilla.org/zh-CN/docs/Learn_web_development/Core/Structuring_content/HTML_forms#label_%E5%85%83%E7%B4%A0)
+
+[`<label>`](https://developer.mozilla.org/zh-CN/docs/Web/HTML/Reference/Elements/label) 元素为表单控件提供了标识性标签，用于描述应该在控件中输入的数据。你可以在 `<label>` 元素中放置任意文本内容，但这些内容应准确描述关联表单控件所期望的数据类型。标签与控件之间的关联方式是：给表单控件设置一个 `id` 属性，然后给 `<label>` 设置 `for` 属性，其值与该控件的 `id`相同。
+
+例如：
+
+```html
+<label for="name">姓名（必填）：</label>
+<input type="text" name="name" id="name" required />
+```
+
+`<label>` 元素的重要性体现在多个方面，尤其包括以下几点：
+
+- 当视力障碍用户使用屏幕阅读器浏览和操作网页内容时，屏幕阅读器在遇到每个控件时，会朗读与之关联的标签文本。这能让用户更容易理解每个控件需要输入什么内容。
+- 它们允许用户不仅可以点击控件本身，还可以点击标签文本来聚焦表单控件。这对移动设备用户尤其有用，因为在触摸屏上用手指精确选择表单控件可能比较困难。在这种情况下，扩大 **可点击区域** 会非常有帮助。
+
+以上的标签样式被称为**显式表单标签**——控件与标签之间的关联是通过 `id` 和 `for` 属性显式建立的。也可以通过将控件嵌套在标签内的方式实现 **隐式表单标签**，
+
+```html
+<label>
+  姓名（必填）：
+  <input type="text" name="name" required />
+</label>
+```
+
+### [`<input>` 元素](https://developer.mozilla.org/zh-CN/docs/Learn_web_development/Core/Structuring_content/HTML_forms#input_%E5%85%83%E7%B4%A0)
+
+[`<input>`](https://developer.mozilla.org/zh-CN/docs/Web/HTML/Reference/Elements/input) 元素表示用户在表单中输入的各种数据项。让我们来看一个基础表单中的例子：
+
+```html
+<input type="text" name="name" id="name" required />
+```
+
+这些属性的含义如下：
+
+- `type`：指定要创建的表单控件类型。表单控件类型有很多，从各种简单的文本字段，到单选按钮、复选框等。当值为 `text` 时，会渲染一个可接受任意文本的基本文本框。
+  - [`<input type="radio">`](https://developer.mozilla.org/zh-CN/docs/Web/HTML/Reference/Elements/input/radio) ：单选按钮
+  - [`<input type="checkbox">`](https://developer.mozilla.org/zh-CN/docs/Web/HTML/Reference/Elements/input/checkbox) ：多选框（打勾）
+  - 更多的输入类型可以参考w3c school
+- `name`：为该数据项指定一个名称。当表单提交时，数据会以名值对（name/value pairs）的形式发送。一般来说，`name` 属性的值就是这个数据项的“名称”，而用户在文本框输入的数据就是这个数据项的“值”。
+  - 比如当有多个radio类型的输入在同一name下时，才能实现单选的功能
+- `id`：指定一个用于标识该元素的 ID。在这里，它用于将该表单控件与对应的 `<label>` 标签关联起来。
+- `value` ：此输入的默认值（缺省值），也是用于提交的值。常用与radio和checkbox。
+- `required`：指定该表单控件在提交表单前必须填写。这应仅用于必填字段，而不应设置在可选字段上。
+
+ [`<select>`](https://developer.mozilla.org/zh-CN/docs/Web/HTML/Reference/Elements/select)和 [`<option>`](https://developer.mozilla.org/zh-CN/docs/Web/HTML/Reference/Elements/option) ：下拉菜单
+
+```html
+<label for="transport">出行方式：</label>
+<select name="transport" id="transport">
+  <option value="">--请选择一项--</option>
+  <option value="plane">乘坐飞机</option>
+  <option value="bike">骑自行车</option>
+  <option value="walk">徒步</option>
+  <option value="bus">乘坐公交</option>
+  <option value="train">搭乘火车</option>
+  <option value="jetPack">使用喷气背包</option>
+</select>
+```
+
+ 使用option group可以进行分组
+
+```html
+<form>
+  <ul>
+    <li>
+      <label for="food">Pick your favorite food:</label>
+      <select name="food" id="food">
+        <optgroup label="mains">
+          <option>Salad</option>
+          <option>Curry</option>
+          <option>Pizza</option>
+          <option>Fajitas</option>
+        </optgroup>
+        <optgroup label="snacks">
+          <option>Biscuits</option>
+          <option>Crisps</option>
+          <option>Fruit</option>
+          <option>Breadsticks</option>
+        </optgroup>
+      </select>
+    </li>
+    <li>
+      <button>Submit choice</button>
+    </li>
+  </ul>
+</form>
+```
+
+`fieldset` 和`legend` 
+
+用于分组多个输入
+
+[`<textarea>`](https://developer.mozilla.org/zh-CN/docs/Web/HTML/Reference/Elements/textarea) ：多行文本输入框
+
+它们的行为与 `<input type="text">` 元素类似，不同之处在于它们允许输入多行文本。`rows` 属性指定文本区域默认显示的行数，而 `cols` 属性指定文本区域默认显示的列数。如果未指定这两个属性，浏览器默认使用 `cols="20"` 和 `rows="2"`。
+
+```html
+<label for="comments">其他备注：</label>
+<textarea id="comments" name="comments" rows="5" cols="33"></textarea>
+```
+
+## 在javascript中操作form
+
+获取form元素很简单。DOM属性中存在一个特殊属性叫：`document.forms` ，它是一个named collection，被命名和排序过了。
+
+```jsx
+const form = document.getElementById('myForm');
+// 或者如果没有给出id或类选择器的话，直接
+const form = document.querySelector("form");
+// 在有多个form时，准确选中需要的
+document.forms.test // the form with name="test"
+document.forms["test"] // also the form with name="test"
+document.forms[0] // the first form in the document
+```
+
+以下的方法内容是在form元素基础上获取内部的input
+
+### **使用 `FormData` 对象**
+
+最现代的方法
+
+```jsx
+// 获取表单元素
+const form = document.getElementById('myForm');
+
+// 创建 FormData 对象
+const formData = new FormData(form);
+
+// 获取单个字段的值
+const username = formData.get('username');
+const email = formData.get('email');
+
+// 通过 getAll() 获取所有同名字段的值（如复选框）
+console.log(formData.getAll('hobby')); // ["reading"]
+
+// 转换为普通对象（需要额外处理）
+const data = Object.fromEntries(formData);
+console.log(data);
+
+// 遍历所有数据
+for (let [key, value] of formData) {
+  console.log(key, value);
+}
+// 输出：
+// username 张三
+// email zhang@example.com
+// password (空字符串，如果没输入)
+// city shanghai
+// hobby reading (只输出选中的)
+```
+
+### **通过DOM属性**
+
+最方便的方法
+
+```jsx
+const form = document.forms[0];
+// or
+const form = document.getElementById('myForm');
+
+// element with the name "fname"d
+form.elements.fname;
+// shorter notation:
+form.fname;
+
+//get value
+const username = form.username.value;
+const email = form.email.value;
+const city = form.city.value;
+
+// since there are multiple elements with the name "age", this returns a collection
+const ages = form.elements.age;
+```
+
+### 使用 querySelector 选择器
+
+更麻烦、更灵活准确
+
+```jsx
+const form = document.getElementById('myForm');
+
+// 使用 querySelector 获取特定输入
+const username = form.querySelector('input[name="username"]').value;
+const email = form.querySelector('input[type="email"]').value;
+const city = form.querySelector('select[name="city"]').value;
+
+// 获取所有选中的复选框
+const checkedHobbies = Array.from(form.querySelectorAll('input[name="hobby"]:checked'))
+                          .map(el => el.value);
+console.log(checkedHobbies); // ["reading"]
+```
+
+# 
+
 # HTML表格
 
 html默认的表格样式没有边框

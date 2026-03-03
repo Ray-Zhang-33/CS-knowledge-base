@@ -539,6 +539,10 @@ HTTP/2 是对 HTTP/1.1 的一次**协议层重构**，目标是解决高延迟�
 本地服务器再次查询CNAME提供的域名 → CDN的权威DNS服务器“就近”返回IP → 浏览器使用该IP请求资源
 ``````
 
+
+## WebSocket
+
+
 ## SMTP
 
 > simple mail transfer protocol

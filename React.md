@@ -696,6 +696,42 @@ setEmails([...emails, newEmail]);
 
 
 
+**函数式更新**
+
+React的setState的**状态更新是调度行为，而不是立即赋值行为**。所以在同步代码中永远不要假设在 `setCount`后能立即拿到新状态。以下是错误的更新方式：
+
+```jsx
+// 假设初始 count = 0
+const handleClick = () => {
+  setCount(count + 1);  // 计划：基于 0 更新为 1
+  setCount(count + 1);  // 计划：同样基于 0 更新为 1
+  setCount(count + 1);  // 计划：同样基于 0 更新为 1
+  
+  // 如果是同步，这里 count 应该已经变成 3
+  // 但因为是异步批量处理，两个更新都基于初始值 0
+  // 最终结果：count = 1
+};
+```
+
+在上述错误方式中，React做的不是`count = count + 1`，而是将给出的新值count + 1加入更新的队列，等待调度器的执行。此时不管哪一行更新代码中的count，通过闭包捕获的都是词法环境中的的旧值，当react最终执行更新任务时相当于执行了3次`count = 0 + 1`。
+
+正确的方法是如下使用函数式更新 ：
+
+```jsx
+// 使用函数式更新
+const handleClick = () => {
+  setCount(prev => prev + 1);  // 更新函数1：prev=0，返回1
+  setCount(prev => prev + 1);  // 更新函数2：prev=1，返回2
+  
+  // React 会按顺序执行更新函数
+  // 最终结果：count = 2
+};
+```
+
+这时显著的区别是，放入更新队列的不是一个新值，而是**更新规则**。React会从更新队列中取出更新函数，将当前最新 state 传给更新函数，计算得到新的state再赋值给state。
+
+
+
 ## useEffect
 
 useEffect是react的另一个常用Hook，用于处理“**副作用**”（side effects）。
