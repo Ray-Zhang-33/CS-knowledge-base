@@ -117,7 +117,6 @@ try {
 
 ```jsx
 const xhr = new XMLHttpRequest();
-
 ```
 
 **2. 配置请求**
@@ -223,21 +222,21 @@ getData(function(a) {
 
 # Fetch
 
-基于Promise的现代Ajax技术，是XMR的现代化、更灵活更强大的替代品
+现代Ajax技术，是浏览器提供的API，用于发起http请求。基于Promise的XMR的现代化、更灵活更强大的替代方案。
 
 ## 主要特点
 
 1. **Promise 机制**
-   - 只要收到响应（Response），Promise 就会 resolve，即使 HTTP 状态码不是 200
+   - 只要收到响应，Promise 就会 resolve，即使 HTTP 状态码不是 200
    - 只有在网络错误时才会 reject
    - 通过链式调用 `.then()` 来访问请求结果
 2. **可配置选项**
    - fetch() 的第二个参数（可选）可以控制请求选项，例如：
+     - HTTP 方法（GET、POST、PUT、DELETE 等）
      - 身份验证（Authentication）
      - 跨域资源共享（CORS）
-     - HTTP 方法（GET、POST、PUT、DELETE 等）
 
-fetch属于微任务，在微任务队列排队
+fetch属于**微任务**，在微任务队列排队
 
 ## 执行流程简述
 
@@ -311,13 +310,15 @@ async function fetchUserData() {
 fetchUserData();
 ```
 
-## 分阶段处理响应对象
+## response对象
 
-- fetch() 返回一个 Response 对象。检查状态码（response.ok 或 response.status），然后解析响应体（如 json()、text（））
+- fetch() 返回一个 Response 对象。检查状态码（response.ok 或 response.status），然后解析响应体。
 - fetch() 仅在网络错误时抛出异常，不会因 HTTP 错误（如 404）而失败，因此需手动检查。
-- 响应体是流式数据，只能读取一次。如果需要多次读取，使用 response.clone()
+- response对象是流式数据，只能读取一次。如果需要多次读取，使用 response.clone()
 
-### **第一个 .then：处理 HTTP 响应对象**
+
+
+**第一个 .then：处理 HTTP 响应对象**
 
 ```jsx
 fetch('/api/user')
@@ -342,37 +343,81 @@ fetch('/api/user')
 
 - 响应头 (headers)
 
-- **响应体的流 (body)** - 这是关键，是一个**流对象** (ReadableStream)，里面包含的是**原始的二进制数据。**
+- **响应体的流 (body)** - 是一个**流对象** (ReadableStream)，里面包含的是**原始的二进制数据。**
+  - 注意此阶段**响应体数据可能还没完全下载完**。
+  
 
-  - 可以选择多种读取方式
 
-    ```jsx
-     // 1. JSON 数据
-    	response.json();
-      // body (字节) → UTF-8 解码 → JSON 解析 → JS 对象
-        
-      // 2. 纯文本
-      const text = await response.text();
-      // body (字节) → UTF-8 解码 → 字符串
-      
-      // 3. 二进制文件（图片、PDF 等）
-      const blob = await response.blob();
-      // body (字节) → Blob 对象
-      
-      // 4. 原始二进制数据
-      const buffer = await response.arrayBuffer();
-      // body (字节) → ArrayBuffer
-      
-      // 5. 直接操作流（高级用法）
-      const reader = response.body.getReader();
-    ```
 
-注意此阶段**响应体数据可能还没完全下载完**
+**第二个 .then：处理解析后的数据**
 
-### **第二个 .then：处理解析后的数据**
+可以选择多种读取方式
+
+```jsx
+// 只能读取一次，方法本身是异步 
+
+// 1. JSON 数据
+	response.json();
+  // body (字节) → UTF-8 解码 → JSON 解析 → JS 对象
+    
+  // 2. 纯文本
+  const text = await response.text();
+  // body (字节) → UTF-8 解码 → 字符串
+  
+  // 3. 二进制文件（图片、PDF 等）
+  const blob = await response.blob();
+  // body (字节) → Blob 对象
+  
+  // 4. 原始二进制数据
+  const buffer = await response.arrayBuffer();
+  // body (字节) → ArrayBuffer
+  
+  // 5. 直接操作流（高级用法）
+  const reader = response.body.getReader();
+```
 
 - 对解析后的数据进行操作，如渲染到页面、存储到变量或进一步处理
 - 处理实际的业务逻辑
+
+
+
+## 取消请求
+
+使用浏览器提供的 AbortController  API。`AbortController` 就像是一个“遥控器”，而它关联的 `AbortSignal` 则是“接收器”。
+
+**流程**：
+
+1. **实例化**：创建一个控制器的实例。
+2. **绑定**：将控制器的 `signal` 传递给 `fetch` 的配置项。
+3. **触发**：调用控制器的 `abort()` 方法，此时 `fetch` 的 Promise 会立即被拒绝（Reject）。
+
+```javascript
+// 1. 创建控制器
+const controller = new AbortController();
+const signal = controller.signal;
+
+// 2. 发起请求并绑定 signal
+fetch('https://api.example.com/data', { signal })
+  .then(response => response.json())
+  .then(data => console.log(data))
+  .catch(err => {
+    // 3. 处理取消后的逻辑
+    if (err.name === 'AbortError') {
+      console.log('请求已被用户手动取消');
+    } else {
+      console.error('其他错误:', err);
+    }
+  });
+
+// 4. 在需要的时候取消请求（例如 500ms 后）
+setTimeout(() => controller.abort(), 500);
+```
+
+使用场景：
+
+- React组件卸载，防止数据竞态
+- 搜索框防抖
+- 超时控制
 
 
 
@@ -845,9 +890,3 @@ const timerId = setInterval(callback, delay, ...args);
 setInterval同样异步执行，它会注册定时任务，等待到达 delay 时间后，将回调放入宏任务队列。等待主线程空闲时执行。
 
 不过要注意，setInterval不管上一次回调是否执行完成，都会固定时间间隔注册回调，当主线程繁忙导致回调延迟执行，或回调执行时间超过了间隔时，多个回调可能堆积。
-
-
-
-
-
-- 
