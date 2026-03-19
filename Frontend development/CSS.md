@@ -1314,61 +1314,76 @@ flex:1; /* 所有项目等分空间*/
         }
 ```
 
+
+
 ## 网格布局（Grid)
 
-网格是由一系列水平及垂直的线构成的一种布局模式。根据网格，我们能够将设计元素进行排列，帮助我们设计一系列具有固定位置以及宽度的元素的页面，使我们的网站页面更加统一。
+网格是由一系列水平及垂直的线构成的一种布局模式。一个网格通常具有许多的**列（column）与行（row）**，以及行与行、列与列之间的间隙。
 
-一个网格通常具有许多的**列（column）与行（row）**，以及行与行、列与列之间的间隙，这个间隙一般被称为**沟槽（gutter）**。
-
-首先，我们通过把容器的 [`display`](https://developer.mozilla.org/zh-CN/docs/Web/CSS/display) 属性设置为 `grid` ,来定义一个网格。与弹性盒子一样，将父容器改为网格布局后，他的直接子项会变为网格项。
+首先，我们通过把容器的 `display` 属性设置为 `grid` ,来定义一个网格。与弹性盒子一样，将父容器改为网格布局后，他的直接子项会变为网格项。
 
 与弹性盒子不同的是，在定义网格后，网页并不会马上发生变化。因为 `display: grid` 的声明只创建了一个只有一列的网格，所以子项还是会像正常布局流那样，自上而下、一个接一个的排布。
 
-[网格间隙](https://developer.mozilla.org/zh-CN/docs/Learn_web_development/Core/CSS_layout/Grids#%E7%BD%91%E6%A0%BC%E9%97%B4%E9%9A%99)
+在开始创建网格之前，先介绍几个grid的概念：
 
-使用 [`grid-column-gap`](https://developer.mozilla.org/zh-CN/docs/Web/CSS/grid-column-gap) 属性来定义列间隙；使用 [`grid-row-gap`](https://developer.mozilla.org/zh-CN/docs/Web/CSS/grid-row-gap) 来定义行间隙；使用 [`grid-gap`](https://developer.mozilla.org/zh-CN/docs/Web/CSS/grid-gap) 可以同时设定两者。
+**网格间隙**
+
+使用 `grid-column-gap` 属性来定义列间隙；使用 `grid-row-gap` 来定义行间隙；使用 `grid-gap` 可以同时设定两者。
 
 ```css
 .container {
     display: grid;
     grid-template-columns: 2fr 1fr 1fr;
     grid-gap: 20px;
+  	gap: 20px; /* 新版本取代grid-gap的写法，推荐 */
+  	gap: 20px 3em; /* 分别指定行与列的间距 */
 }
 ```
 
-[minmax() 函数](https://developer.mozilla.org/zh-CN/docs/Learn_web_development/Core/CSS_layout/Grids#minmax_%E5%87%BD%E6%95%B0)
+**`minmax()` 函数**
 
-[`minmax()`](https://developer.mozilla.org/zh-CN/docs/Web/CSS/minmax) 函数为一个行/列的尺寸设置了取值范围。比如设定为 `minmax(100px, auto)`，那么尺寸就至少为 100 像素，并且如果内容尺寸大于 100 像素则会根据内容自动调整。
+grid布局专用的函数，为一个行/列的尺寸设置了取值范围。比如设定为 `minmax(100px, auto)`，那么尺寸就至少为 100 像素，并且如果内容尺寸大于 100 像素则会根据内容自动调整。
+
+**`fr`单位**
+
+`fr`是Grid布局独有的单位，全称fraction，它的意义是 **可用空间的分数**，用来表示分配剩余空间的比例。
+
+
 
 ### 显式网格
 
-**Grid布局独有的单位fr**
+显式网格通过 CSS 属性明确指定行和列的数量及大小来创建grid。
 
-fraction，它的意义是 **“可用空间的分数”**，用来表示分配剩余空间的比例。
+- 关键属性：
+  - `grid-template-columns`: 定义列的数量和宽度。
+  - `grid-template-rows`: 定义行的数量和高度。
+  - `grid-template-areas`: 通过命名区域定义网格结构。
 
 ```css
 .container {
   display: grid;
-  grid-template-columns: 1fr 1fr 1fr; /* 大小相同3列，每列占三分之一空间 */
+  /* 固定3列布局 */
+  grid-template-columns: 1fr 1fr 1fr; /* 每列占三分之一空间 */
   grid-template-columns: 2fr 1fr 1fr; /* 第一列占2/4，后两列宽度相同各占1/4 */
   grid-template-columns: 200px 1fr 2fr; /*第一列固定 200px，剩下的空间分成 3 份，第二列 1/3，第三列 2/3 */
-
 }
 ```
 
-可以使用repeat[**重复构建轨道组](https://developer.mozilla.org/zh-CN/docs/Learn_web_development/Core/CSS_layout/Grids#%E9%87%8D%E5%A4%8D%E6%9E%84%E5%BB%BA%E8%BD%A8%E9%81%93%E7%BB%84)：**
+可以使用`repeat()`重复构建
 
 ```css
 .container {
   display: grid;
   grid-template-columns: repeat(3, 1fr); /* 大小相同3列，每列占三分之一空间 */
   grid-gap: 20px;
-}
+} 
 ```
 
-[**自动使用多列填充**](https://developer.mozilla.org/zh-CN/docs/Learn_web_development/Core/CSS_layout/Grids#%E8%87%AA%E5%8A%A8%E4%BD%BF%E7%94%A8%E5%A4%9A%E5%88%97%E5%A1%AB%E5%85%85)
+**使用自动填充**
 
-某些情况下，我们需要让网格自动创建很多列来填满整个容器。通过设置`grid-template-columns`属性，我们可以实现这个效果，不过这一次我们会用到 [`repeat()`](https://developer.mozilla.org/zh-CN/docs/Web/CSS/repeat) 函数中的一个关键字`auto-fill`来替代确定的重复次数。而函数的第二个参数，我们使用[`minmax()`](https://developer.mozilla.org/zh-CN/docs/Web/CSS/minmax)函数来设定一个行/列的最小值，以及最大值 `1fr`。
+非常强大的一个定义方式，可以直接实现响应式布局而无需多余的媒体查询代码。
+
+使用`auto-fill`和`auto-fit`关键字来替代确定的重复次数，然后使用[`minmax()`函数等方式来设定一个行/列的最小值最大值属性，由浏览器自动计算不同尺寸下的网格行列。
 
 ```css
 .container {
@@ -1379,48 +1394,48 @@ fraction，它的意义是 **“可用空间的分数”**，用来表示分配
 }
 ```
 
-### 隐式网格
+两者在空间不足时都会自动换行/创建新轨道，在空间很大超过网格需要时有明显区别：
 
-显式网格是我们用 `grid-template-columns` 或 `grid-template-rows` 属性创建的。而隐式网格则是当有内容被放到网格外时才会生成的。
+- **`auto-fill`**：**填满**。即使没有内容，也会创建尽可能多的列轨道来填满容器，会导致出现“幽灵列”（空的格子）
+  - 适合严格的网格背景/图案，或希望预留出位置给未来可能动态加载的内容，保持布局稳定性，防止页面抖动 
 
-隐式网格中生成的行/列大小是参数默认是 `auto` ，大小会根据放入的内容自动调整。当然，你也可以使用[`grid-auto-rows`](https://developer.mozilla.org/zh-CN/docs/Web/CSS/grid-auto-rows)和[`grid-auto-columns`](https://developer.mozilla.org/zh-CN/docs/Web/CSS/grid-auto-columns)属性手动设定隐式网格轨道的大小。下面的例子将`grid-auto-rows`设为了`100px`，然后你可以看到那些隐式网格中的行（因为这个例子里没有设定[`grid-template-rows`](https://developer.mozilla.org/zh-CN/docs/Web/CSS/grid-template-rows)，因此，所有行都位于隐式网格内）现在都是 100 像素高了。
+- **`auto-fit`**：**适应**。它会合并那些没有内容的空轨道，让**有内容的轨道增加新的单元格**以填满剩余空间
+  - 用于最常见的响应式卡片布局：卡片在屏幕变宽时自动变大、填满屏幕，而非右边留白，这也是大多数现代网页设计的需求
 
-```css
-.container {
-  display: grid;
-  grid-template-columns: repeat(3, 1fr);
-  grid-auto-rows: 100px;
-  grid-gap: 20px;
-}
-```
 
-其本质是不像显式那样明确规定格子的行列，仅仅给出必要参数让浏览器自动排布。
 
-### [**基于线的元素放置**](https://developer.mozilla.org/zh-CN/docs/Learn_web_development/Core/CSS_layout/Grids#%E5%9F%BA%E4%BA%8E%E7%BA%BF%E7%9A%84%E5%85%83%E7%B4%A0%E6%94%BE%E7%BD%AE)
 
-我们的网格有许多分隔线，我们根据这些分隔线来放置元素，通过以下属性来指定从哪条线开始到哪条线结束。
+**基于线的元素放置**
 
-- [`grid-column-start`](https://developer.mozilla.org/en-US/docs/Web/CSS/grid-column-start)
-- [`grid-column-end`](https://developer.mozilla.org/en-US/docs/Web/CSS/grid-column-end)
-- [`grid-row-start`](https://developer.mozilla.org/en-US/docs/Web/CSS/grid-row-start)
-- [`grid-row-end`](https://developer.mozilla.org/en-US/docs/Web/CSS/grid-row-end)
+网格有许多分隔线，可根据这些分隔线来放置元素，分隔线的号码从1开始。通过以下属性来指定从哪条线开始到哪条线结束。
 
-这些属性的值均为分隔线序号，你也可以用以下缩写形式来同时指定开始与结束的线。
+- grid-column-start
+- grid-column-end
+- grid-row-start
+- grid-row-end
 
-- [`grid-column`](https://developer.mozilla.org/zh-CN/docs/Web/CSS/grid-column)
-- [`grid-row`](https://developer.mozilla.org/zh-CN/docs/Web/CSS/grid-row)
+以上属性的缩写形式如下，可同时指定开始与结束的线。
 
-注意开始与结束的线的序号要使用`/`符号分开
+- grid-column
+- grid-row
+
+注意开始与结束的线的序号要使用`/`符号分开 
 
 ```css
 header {
-  grid-column: 1 / 3; /* 第一列和第二列 */
+  grid-column: 1 / 3; /* 占据的是第一列和第二列 */
   grid-row: 1; /* 等于grid-row-start:1; 从第一行开始 */
 }
 
 article {
   grid-column: 2;
   grid-row: 2;
+}
+
+/* 不明确指定开始结束位置 */
+main {
+  grid-column: span 2; /* 从当前位置开始，占据两列 */
+  grid-row: span 2;
 }
 
 aside {
@@ -1434,21 +1449,25 @@ footer {
 }
 ```
 
-### [**grid-template-areas**](https://developer.mozilla.org/zh-CN/docs/Learn_web_development/Core/CSS_layout/Grids#%E4%BD%BF%E7%94%A8_grid-template-areas_%E5%B1%9E%E6%80%A7%E6%94%BE%E7%BD%AE%E5%85%83%E7%B4%A0)
+这种方式有一个妙用，当需要堆叠/重叠一些元素时，可以将需要重叠的元素根据需要设定一些重复的网格单元格位置，再配合z-index就能实现复杂的堆叠关系。有效避免绝对定位导致的容器高度塌陷。
+
+**grid-template-areas**
+
+还有一种比基于分隔线放置更加语义化的方式，借助`grid-template-areas`属性实现。
 
 ```css
 .container {
   display: grid;
   grid-template-areas:
-    "header header"  /* 横跨第一列和第二列 */
-    "sidebar content" /* 第二行两个容器 */
+    "header header"  /* header在第一行，横跨第一列和第二列 */
+    "sidebar content" /* 第二行放置两个元素 */
     "footer footer"; /* footer在第三行，横跨第一列和第二列 */
   grid-template-columns: 1fr 3fr;
   gap: 20px;
 }
 
 header {
-  grid-area: header; /* 规定对应的区域名 */
+  grid-area: header; /* 在网格项中，填写对应的区域名 */
 }
 
 article {
@@ -1464,13 +1483,43 @@ footer {
 }
 ```
 
-`grid-template-areas`属性的使用规则如下：
+`grid-template-areas`属性有一些使用规则：
 
 - 你需要填满网格的每个格子
 - 对于某个横跨多个格子的元素，重复写上那个元素`grid-area`属性定义的区域名字
 - 所有名字只能出现在一个连续的区域，不能在不同的位置出现
 - 一个连续的区域必须是一个矩形
 - 使用`.`符号，让一个格子留空
+
+
+
+### 隐式网格
+
+显式网格是我们用 `grid-template-columns` 等属性创建的指定数量行列的网格，而隐式网格则是，网格单元数量超过了显式网格定义的轨道数量，或者你明确将某个项目放置到了显式网格范围之外（例如 `grid-column: 5` 但只定义了 4 列）时，浏览器自动计算创建的网格。
+
+以下两个属性控制这一行为：
+
+- `grid-auto-rows`和`grid-auto-columns`：设定隐式网格轨道的大小，默认值auto
+- `grid-auto-flow`：隐式创建的新轨道类型。默认为row，也就是超出指定的行列数时，新建一行；若为column则新建一列
+
+```css
+.container {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  grid-auto-rows: 100px; /* 未明确指定行数，但指定新建的行为100px高 */
+  grid-gap: 20px;
+}
+```
+
+本质是不像显式那样明确规定格子的行列，仅仅给出必要参数让浏览器自动排布。
+
+
+
+### 对齐行为
+
+类似flex，grid也具有`justify-content`和`align-items`属性控制元素在水平和竖直方向上的对齐行为，属性值与flex略有不同。
+
+
 
 ## 响应式设计
 
