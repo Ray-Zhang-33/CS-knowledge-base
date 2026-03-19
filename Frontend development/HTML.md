@@ -1,23 +1,44 @@
-# HTML结构和元信息
+# HTML结构
 
-- head标签内的标签
-    - meta
-        - keyword
-        - description
-        - Viewport
-        - charset
-- Body的自带属性，影响全页面
-- 两种常用的中文Charset
-    - UTF-8
-    - GB2312
-- HTML对换行，tab不敏感，只关心嵌套关系
-- HTML 中的标签不区分大小写，例如，[`<title>`](https://developer.mozilla.org/zh-CN/docs/Web/HTML/Reference/Elements/title) 标签可以写成 `<title>、<TITLE>、<TiTlE>` 等，并且都能正常工作。
-    - 但是，为了保持一致性和可读性，最佳实践是所有标签都用小写书写。
-- HTML将元素间的空行，换行，tab折叠为一个空格
+![HTML_structure](../Assets/HTML_assets/HTML_structure.jpg)
+
+- Body是网页可见范围
+- HTML对换行，tab不敏感，只关心嵌套关系。元素间的空行，换行，tab会被折叠为一个空格。
+- HTML 中的标签不区分大小写，例如，`<title>`标签可以写成 `<title>、<TITLE>、<TiTlE>` 等，并且都能正常工作。
+  - 但是，为了保持一致性和可读性，最佳实践是所有标签都用小写书写。
+
+# HTML元信息
+
+Meta标签内的标签：
+- charset：最重要的 meta 标签之一，应尽可能放在 `<head>` 的最前面，以防止出现乱码。
+
+  - 两种常用的中文Charset：`UTF-8`，`GB2312`
+
+- SEO相关标签，帮助搜索引擎理解页面内容
+
+  - description：页面的简短描述，常显示在搜索结果摘要中
+  - keyword：页面关键词
+  - author：文档作者
+
+- Viewport：控制视口大小和缩放比例，确保页面在移动设备上正确显示。
+
+- robots: 指示搜索引擎爬虫如何索引页面
+
+- Http-Equiv：行为类似于服务器发送的 HTTP 响应头，用途有定义文档的 MIME 类型和字符集，定时刷新页面或重定向到另一个 URL以及强制 IE 浏览器使用最新的渲染引擎。
+
+- Open Graph：用于控制链接在 Facebook、微信、Twitter 等平台分享时的展示效果。
+
+  - ```html
+    <meta property="og:title" content="页面标题">
+    <meta property="og:description" content="页面描述">
+    <meta property="og:image" content="https://example.com/image.jpg">
+    <meta property="og:url" content="https://example.com/page.html">
+    <meta property="og:type" content="website">
+    ```
 
 ### 为文档设定主语言
 
-最后，值得一提的是可以（而且有必要）为站点设定语言，这个可以通过添加 [lang 属性](https://developer.mozilla.org/zh-CN/docs/Web/HTML/Reference/Global_attributes/lang)到 HTML 开始的标签中来实现（就像 [meta-example.html](https://github.com/mdn/learning-area/blob/main/html/introduction-to-html/the-html-head/meta-example.html) 那样），如下所示：
+最后，值得一提的是可以（而且有必要）为站点设定语言，这个可以通过添加 lang 属性到 HTML 开始的标签中来实现：
 
 ```html
 <html lang="zh-CN">
@@ -25,13 +46,15 @@
 </html>
 ```
 
-这在很多方面都很有用。如果你的 HTML 文档的语言设置好了，那么你的 HTML 文档就会被搜索引擎更有效地索引（例如，允许它在特定于语言的结果中正确显示），对于那些使用屏幕阅读器的视障人士也很有用（例如，法语和英语中都有“six”这个单词，但是发音却完全不同）。
+这在很多方面都很有用。如果你的 HTML 文档的语言设置好了，那么你的 HTML 文档就会被搜索引擎更有效地索引，对于那些使用屏幕阅读器的视障人士也很有用。
 
 
+
+# 引入CSS和JS
 
 ### 在html中添加 CSS
 
-使用 [`<link>`](https://developer.mozilla.org/zh-CN/docs/Web/HTML/Reference/Elements/link) 元素，其经常位于文档的头部，它有 2 个属性，`rel="stylesheet"` 表明这是文档的样式表，而 `href` 包含了样式表文件的路径：
+使用 `<link>` 元素，其经常位于文档的头部，它有 2 个属性，rel="stylesheet" 表明这是文档的样式表，而 href 包含了样式表文件的路径：
 
 ```html
 <link rel="stylesheet" href="my-css-file.css">
@@ -154,15 +177,15 @@ var myVar = 'global scope'; // 会污染 window 对象
 
 ### HTML底层标签
 
-[`<html>`](https://developer.mozilla.org/zh-CN/docs/Web/HTML/Reference/Elements/html) ：这个元素包裹了页面上的所有内容。它有时被称为根元素
+`<html>` ：这个元素包裹了页面上的所有内容。它有时被称为根元素
 
-[`<head>`](https://developer.mozilla.org/zh-CN/docs/Web/HTML/Reference/Elements/head) ：元素。这个元素充当一个容器，用于存放你想包含在 HTML 页面中但**不向**页面浏览者显示的内容。这包括会出现在搜索结果中的关键字和页面描述、用于样式化内容的 CSS、字符集声明等等。
+`<head>` ：元素。这个元素充当一个容器，用于存放你想包含在 HTML 页面中但不向页面浏览者显示的内容。这包括会出现在搜索结果中的关键字和页面描述、用于样式化内容的 CSS、字符集声明等等。
 
-[`<title>`](https://developer.mozilla.org/zh-CN/docs/Web/HTML/Reference/Elements/title) 元素。它设置了页面的标题，这个标题会出现在加载该页面的浏览器标签页中。当页面被收藏为书签时，页面标题也用于描述该页面。
+`<title>` 元素。它设置了页面的标题，这个标题会出现在加载该页面的浏览器标签页中。当页面被收藏为书签时，页面标题也用于描述该页面。
 
-[`<body>`](https://developer.mozilla.org/zh-CN/docs/Web/HTML/Reference/Elements/body) 元素。它包含了在页面上显示的*所有*内容，包括文本、图像、视频、游戏、可播放的音轨或其他任何东西。
+`<body>` 元素。它包含了在页面上显示的所有内容，包括文本、图像、视频、游戏、可播放的音轨或其他任何东西。
 
-### **标题和段落**
+### 标题和段落
 
 - `<h1>` - `<h6>`：
     - 最好只对每个页面使用一次 `<h1>`——这是顶级标题，所有其他标题位于层次结构中的下方。
@@ -286,20 +309,6 @@ HTML 有个用于标记联系方式的元素——[`<address>`](https://develope
   月在法国巴黎举行。
 </p>
 ```
-
-### 列表标签
-
-- <ul>: unordered list
-    - <li>: 列表项
-- <li>是块级（容器级）标签，内部可以放的元素类型很多
-- <ol>可以更改起其编号的格式（1，a, vi, VI)
-
-- **定义列表`<dl>` ：**definition list。同样是块级容器
-  
-    > 定义列表的作用非常大。没有属性。dl的子元素只能是dt和dd，dl里面只能有dt、dd。
-    > 
-- `<dt>`：definition title 列表的标题，这个标签是必须的
-- `<dd>`：definition description 列表的列表项，如果不需要它，可以不加
 
 ### H5语义化标签
 

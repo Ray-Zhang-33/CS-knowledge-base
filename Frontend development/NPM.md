@@ -117,3 +117,57 @@ npm run hayden
 ```
 
 其中key是npm命令参数，value是shell脚本
+
+
+
+# PNPM
+
+pnpm 也是 Node.js 的包管理工具，用于安装、管理项目依赖。但在**依赖安装方式、磁盘占用、性能和依赖隔离机制**上和npm有明显区别。从 Node 生态发展角度看，可以看作一个演化路线，本质上是在修复 node_modules 的历史设计缺陷。
+
+```
+npm (最早)
+   ↓
+yarn (解决npm慢的问题)
+   ↓
+pnpm (解决node_modules设计问题)
+```
+
+与npm总体对比：
+
+| 维度         | npm        | pnpm     |
+| ------------ | ---------- | -------- |
+| 依赖存储     | 每项目一份 | 全局共享 |
+| node_modules | 扁平结构   | 严格依赖 |
+| 磁盘占用     | 较大       | 非常小   |
+| 安装速度     | 一般       | 更快     |
+| 幽灵依赖     | 可能存在   | 避免     |
+| Monorepo     | 一般       | 很好     |
+
+常见命令对比：
+
+| 功能     | npm                 | pnpm              |
+| -------- | ------------------- | ----------------- |
+| 安装依赖 | npm install         | pnpm install      |
+| 安装包   | npm install react   | pnpm add react    |
+| 删除包   | npm uninstall react | pnpm remove react |
+| 全局安装 | npm i -g            | pnpm add -g       |
+
+
+
+## 与NPM的不同
+
+### NPM
+
+- 每个项目独立存储依赖，所以如果多个项目使用同一个依赖会重复下载，磁盘占用大
+- 依赖树扁平，会出现“幽灵依赖”的问题
+- 安装速度比较慢
+- 对Monorepo（多包仓库）支持较弱
+
+
+
+### PNPM
+
+- 依赖只会在磁盘中保存一份，所有项目共享依赖。项目中的 node_modules 只是 硬链接（hard link）或符号链接（symlink）。
+- 依赖关系严格，项目只能访问package.json 中声明的依赖，避免幽灵依赖的问题
+- 安装速度更快
+- 对 monorepo支持更好

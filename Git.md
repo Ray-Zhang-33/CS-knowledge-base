@@ -122,6 +122,8 @@ git push
 
 `git pull` 默认会做`git fetch`和`git merge`
 
+`git pull`将远程仓库的最新提交、分支等数据下载到本地仓库，**不会**改变你正在工作的代码。
+
 
 
 # 分支管理

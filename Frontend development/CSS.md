@@ -1,21 +1,35 @@
 # 基本格式
 
 ```html
+<!-- 引入html文件 -->
 <link rel="stylesheet" href="CSS/styles.css">
 ```
 
 ```css
-/* 选择器 {属性:值; 属性:值 ...} */ 
+/* CSS内容 */
 
+/* 选择器 {属性:值; 属性:值 ...} */ 
 p {
     color:red;
     text-align:center;
 }
 ```
 
-## CSS重设
+# CSS重设
 
-去除元素的自带样式
+不同浏览器对 HTML 元素有自己的默认样式，在开发中会带来困扰（如body默认自带8px的margin）。重设的目的就是把这些默认样式统一“归零”或“标准化”，让页面在不同浏览器中呈现一致的效果。
+
+最简单直接的方案：
+
+```css
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+```
+
+现代方案一般使用Normalize.css，很多库如tailwind CSS中也自带重设的功能。
 
 # CSS基础
 
@@ -728,31 +742,36 @@ a[href^="http"] {
 
 如果你正确编写你的 [HTML 链接](https://developer.mozilla.org/zh-CN/docs/Learn_web_development/Core/Structuring_content/Creating_links)，你应该只会在外部链接上使用绝对 URL，如果链接是链接你的站点的其他部分，那么使用相对链接是更加高效的。因此“http”文本应该只出现在外部链接上，为此我们可以使用一个[属性选择器](https://developer.mozilla.org/zh-CN/docs/Learn_web_development/Core/Styling_basics/Basic_selectors#%E6%A0%87%E7%AD%BE%E5%B1%9E%E6%80%A7%E9%80%89%E6%8B%A9%E5%99%A8)——`a[href^="http"]`——选中 [`<a>`](https://developer.mozilla.org/zh-CN/docs/Web/HTML/Reference/Elements/a) 元素，但是这样只会选中那些拥有 [`href`](https://developer.mozilla.org/zh-CN/docs/Web/HTML/Reference/Elements/a#href) 属性，且属性的值以“http”开头的 [`<a>`](https://developer.mozilla.org/zh-CN/docs/Web/HTML/Reference/Elements/a) 元素。
 
+
+
 # 盒模型
 
-## [**盒模型的构成**](https://developer.mozilla.org/zh-CN/docs/Learn_web_development/Core/Styling_basics/Box_model#%E7%9B%92%E6%A8%A1%E5%9E%8B%E7%9A%84%E5%90%84%E4%B8%AA%E9%83%A8%E5%88%86)
+## 盒模型的构成
 
 其构成包含如下部分
 
-- **内容盒子（content)**：显示内容的区域；使用 [`inline-size`](https://developer.mozilla.org/zh-CN/docs/Web/CSS/inline-size) 和 [`block-size`](https://developer.mozilla.org/zh-CN/docs/Web/CSS/block-size) 或 [`width`](https://developer.mozilla.org/zh-CN/docs/Web/CSS/width) 和 [`height`](https://developer.mozilla.org/zh-CN/docs/Web/CSS/height) 等属性确定其大小。
-- **内边距**：填充位于内容周围的空白处；使用 [`padding`](https://developer.mozilla.org/zh-CN/docs/Web/CSS/padding) 和相关属性确定其大小。
-- **边框**：边框盒子包住内容和任何填充；使用 [`border`](https://developer.mozilla.org/zh-CN/docs/Web/CSS/border) 和相关属性确定其大小。
-- **外边距**：外边距是最外层，其包裹内容、内边距和边框，作为该盒子与其他元素之间的空白；使用 [`margin`](https://developer.mozilla.org/zh-CN/docs/Web/CSS/margin) 和相关属性确定其大小。
+- **内容盒子（content)**：显示内容的区域；使用 `inline-size` 和` block-size` 或 width 和 height 等属性确定其大小。
+- **内边距**：填充位于内容周围的空白处；使用 `padding` 和相关属性确定其大小。
+- **边框**：边框盒子包住内容和任何填充；使用 `border` 和相关属性确定其大小。
+- **外边距**：外边距是最外层，其包裹内容、内边距和边框，作为该盒子与其他元素之间的空白；使用 `margin` 和相关属性确定其大小。
 
 ---
 
-## [**外边距、内边距和边框**](https://developer.mozilla.org/zh-CN/docs/Learn_web_development/Core/Styling_basics/Box_model#%E5%A4%96%E8%BE%B9%E8%B7%9D%E3%80%81%E5%86%85%E8%BE%B9%E8%B7%9D%E5%92%8C%E8%BE%B9%E6%A1%86)
+## 外边距、内边距和边框
 
-[**外边距**](https://developer.mozilla.org/zh-CN/docs/Learn_web_development/Core/Styling_basics/Box_model#%E5%A4%96%E8%BE%B9%E8%B7%9D)
+**外边距**（margin）
 
 > 外边距是盒子周围一圈看不到的空间。它会把其他元素退推离盒子。外边距属性值可以为正也可以为负。在盒子一侧设置负值会导致盒子和页面上的其他内容重叠。
 > 
 - **外边距折叠**
+    - **仅发生在垂直方向上的外边距**，在水平方向上（`margin-left` 和 `margin-right`），不会发生 margin 折叠。
     - 两个正外边距将合并为一个外边距。其大小等于最大的单个外边距。
     - 两个负外边距会折叠，并使用最小（离零最远）的值。
     - 如果其中一个外边距为负值，其值将从总值中*减去*。
 
-[边框](https://developer.mozilla.org/zh-CN/docs/Learn_web_development/Core/Styling_basics/Box_model#%E8%BE%B9%E6%A1%86)
+
+
+**边框**（border）
 
 边框是在边距和填充盒子之间绘制的。
 
@@ -760,93 +779,147 @@ a[href^="http"] {
 
 如果你使用的是替代盒模型，边框越大会使内容框越小，因为它会占用一些可用的宽度和高度。
 
-[内边距](https://developer.mozilla.org/zh-CN/docs/Learn_web_development/Core/Styling_basics/Box_model#%E5%86%85%E8%BE%B9%E8%B7%9D)
+
+
+**内边距**（padding)
 
 内边距位于边框和内容区域之间，用于将内容推离边框。与外边距不同，**内边距不能为负数**。任何应用于元素的背景都会显示在内边距后面。
-
-**PS**
 
 - 使用百分比作为元素外边距（margin）或填充（padding）的单位时，值是以包含块的**内联尺寸**进行计算的，也就是块的的水平宽度（**width**）。无论方向（水平或垂直）。
 - 可以指定min-和max-来给出元素固定尺寸限制
 
----
-
-## [盒子两种显示类型](https://developer.mozilla.org/zh-CN/docs/Learn_web_development/Core/Styling_basics/Box_model#%E5%8C%BA%E5%9D%97%E7%9B%92%E5%AD%90%E4%B8%8E%E8%A1%8C%E5%86%85%E7%9B%92%E5%AD%90)
-
-[外部显示类型](https://developer.mozilla.org/zh-CN/docs/Learn_web_development/Core/Styling_basics/Box_model#%E5%A4%96%E9%83%A8%E6%98%BE%E7%A4%BA%E7%B1%BB%E5%9E%8B)
-
-1.一个拥有 `block` 外部显示类型的盒子会表现出以下行为：
-
-- 盒子会产生换行。
-- [`width`](https://developer.mozilla.org/zh-CN/docs/Web/CSS/width) 和 [`height`](https://developer.mozilla.org/zh-CN/docs/Web/CSS/height) 属性可以发挥作用。
-- 内边距、外边距和边框会将其他元素从当前盒子周围“推开”。
-- 如果未指定 [`width`](https://developer.mozilla.org/zh-CN/docs/Web/CSS/width)，方框将沿行向扩展，以填充其容器中的可用空间。在大多数情况下，盒子会变得与其容器一样宽，占据可用空间的 100%。
-- 纵向方向`height` 会随着内容增加自动拓展，除非指定固定值
-
-某些 HTML 元素，如 `<h1>` 和 `<p>`，默认使用 `block` 作为外部显示类型。
-
-2.一个拥有 `inline` 外部显示类型的盒子会表现出以下行为：
-
-- 盒子不会产生换行。
-- [`width`](https://developer.mozilla.org/zh-CN/docs/Web/CSS/width) 和 [`height`](https://developer.mozilla.org/zh-CN/docs/Web/CSS/height) 属性将不起作用。
-- 垂直方向的内边距、外边距以及边框会被应用但是不会把其他处于 `inline` 状态的盒子推开。
-- 水平方向的内边距、外边距以及边框会被应用且会把其他处于 `inline` 状态的盒子推开。
-
-某些 HTML 元素，如 `<a>`、 `<span>`、 `<em>` 以及 `<strong>`，默认使用 `inline` 作为外部显示类型。
-
-3.[**display: inline-block**](https://developer.mozilla.org/zh-CN/docs/Learn_web_development/Core/Styling_basics/Box_model#%E4%BD%BF%E7%94%A8_display_inline-block)
-
-`display: inline-block` 是 `display` 的一个特殊值，它提供了介于 `inline` 和 `block` 之间的中间位置。如果不希望项目换行，
-
-使用 `width` 和 `height`值，但是不换行，避免inline的重叠现象
-
-[内部显示类型](https://developer.mozilla.org/zh-CN/docs/Learn_web_development/Core/Styling_basics/Box_model#%E5%86%85%E9%83%A8%E6%98%BE%E7%A4%BA%E7%B1%BB%E5%9E%8B)
-
-盒子还有*内部*显示类型，它决定了盒子内元素的布局方式。
-
-区块和行内布局是网络上的默认行为方式。默认情况下，在没有任何其他指令的情况下，方框内的元素也会以[**标准流**](https://developer.mozilla.org/zh-CN/docs/Learn_web_development/Core/CSS_layout/Introduction)的方式布局，并表现为区块或行内盒子。
-
-可以通过设置 `display: flex;` 来更改内部显示类型。该元素仍将使用外部显示类型 `block` 但内部显示类型将变为 `flex`。该方框的任何直接子代都将成为弹性（flex）项，并按照[弹性盒子](https://developer.mozilla.org/zh-CN/docs/Learn_web_development/Core/CSS_layout/Flexbox)规范执行。
-
----
-
-## [**CSS的两种基本盒模型**](https://developer.mozilla.org/zh-CN/docs/Learn_web_development/Core/Styling_basics/Box_model#%E4%BB%80%E4%B9%88%E6%98%AF_css_%E7%9B%92%E6%A8%A1%E5%9E%8B%EF%BC%9F)
-
-[**CSS 标准盒模型**](https://developer.mozilla.org/zh-CN/docs/Learn_web_development/Core/Styling_basics/Box_model#css_%E6%A0%87%E5%87%86%E7%9B%92%E6%A8%A1%E5%9E%8B)
-
-- Content + padding + border 构成盒子大小
-    - 设置的`inline-size` 和 `block-size`（或 `width` 和 `height`）属性值定义的是内容盒子（content）的大小
-- 外边距不计入盒子的实际大小，只影响盒子外的空间
-
-[**CSS 替代盒模型**](https://developer.mozilla.org/zh-CN/docs/Learn_web_development/Core/Styling_basics/Box_model#css_%E6%9B%BF%E4%BB%A3%E7%9B%92%E6%A8%A1%E5%9E%8B)
+**语法**
 
 ```css
 .box {
-  box-sizing: border-box;
+  /* 单边属性 */
+  padding-top: 1px;
+  padding-right: 2px;
+
+  /* 多值用法 */
+  padding: 10px, 20px, 30px, 40px;  /* 上, 右，下，左 */
 }
 ```
 
-- 任何宽度都是页面上可见方框的宽度。内容区域的宽度是该宽度减去填充和边框的宽度。无需将边框和内边距相加，即可获得盒子的实际大小。
-    - 设置的`inline-size` 和 `block-size`（或 `width` 和 `height`）属性值定义的是盒子的实际大小，任何borde，padding都是在可见范围上占用，挤占conten盒子的空间
-    - 盒子的大小保持固定
+多值用法的对应关系是，**从上开始，以顺时针方向设置**。
+
+如果某方向值缺失，会复用对面方向的值
+
+```css
+.box {
+  padding: 10px, 20px, 30px, 40px;  /* 上10, 右20，下30，左40 */
+	
+  padding: 10px, 20px, 30px;   /* 上10, 右20，下30，左 = 右 = 20 */
+
+	padding: 10px, 20px;   /* 上10, 右20，下 = 上 = 10，左 = 右 = 20 */
+
+	padding: 10px, 20px, 30px, 40px;   /* 上10, 其余3个方向复用上均为10 */
+}
+```
+
+以上方式是CSS中多值赋值的通用原则，在`margin`、`border-width`、`border-style`、`border-color`等属性中也是如此。
+
+## 盒子两种显示类型
+
+**外部显示类型**
+
+决定**该盒子自身**在父容器中的布局行为 —— 也就是“这个盒子怎么跟兄弟盒子相处”。有以下3种：
+
+1. `block`（块级盒子）
+
+一个拥有 `block` 外部显示类型的盒子会表现出以下行为：
+
+- **换行**：盒子会产生换行，独自占满一行（即使宽度没占满，后面也不允许其他元素跟在同一行）。
+- **尺寸设置**：`width` 和 `height` 属性可以正常发挥作用。
+- **空间占据**：内边距、外边距和边框都会**增加盒子的总尺寸**，从而将其他元素“推开”。
+- **水平填充**：如果未指定 `width`，盒子会沿行向扩展，填满父容器的可用宽度（默认 `width: auto` 表现为 100% 宽）。
+- **垂直自适应**：如果未指定 `height`，高度会随着内容自动拓展。
+
+**默认元素**：`<h1>`、`<p>`、`<div>`、`<section>` 等。
+
+
+
+2. `inline`（内联盒子）
+
+一个拥有 `inline` 外部显示类型的盒子会表现出以下行为：
+
+- **不换行**：盒子不会产生换行，多个内联盒子会在同一行水平排列，直到空间不够才换行。
+- **尺寸限制**：`width` 和 `height` 属性**不起作用**（尺寸由内容决定）。
+- **垂直方向**：垂直方向的内边距（`padding-top/bottom`）、外边距（`margin-top/bottom`）以及边框**会被应用**（在背景上能看到效果），**但不会影响行高，也不会把其他内联元素推开**（可能发生重叠）。
+- **水平方向**：水平方向的内边距（`padding-left/right`）、外边距（`margin-left/right`）以及边框**会被应用**，并且**会把其他内联元素推开**。
+
+**默认元素**：`<a>`、`<span>`、`<em>`、`<strong>` 等。
+
+
+
+3.`inline-block`（内联块级盒子）
+
+`isplay: inline-block` 是一个**混合型**显示模式，它结合了 `inline` 和 `block` 的特点：
+
+行为特征：
+
+- **对外（外部显示类型）**：像 `inline` - 盒子不会换行，多个 `inline-block` 可以在一行显示 （也就是说不会充满父元素100%宽度）
+- **对内（内部显示类型）**：像 `block` - 可以设置 `width`/`height`，内外边距和边框的行为和块级盒子一样 
+
+
+
+**内部显示类型**
+
+决定**该盒子内部**的子元素如何布局 —— 也就是“这个盒子怎么安排自己的孩子们”。
+
+- **`flow`**：默认的标准流布局（块级和内联盒子正常排列）
+  - 块级子元素从上往下堆叠
+  - 内联子元素从左往右排列
+  - 也就是所谓的的“标准文档流”
+- **`flex`**：子元素按弹性盒子布局
+- **`grid`**：子元素按网格布局
+- **`flow-root`**：创建块级格式化上下文（BFC）
+
+---
+
+## CSS的两种基本盒模型
+
+```css
+/* 标准盒模型（内容盒子）*/
+* {
+  box-sizing: content-box
+}
+
+/* 替代盒模型 */
+* {
+  box-sizing: border-box
+}
+```
+
+CSS 标准盒模型
+
+- 盒子的大小由Content + padding + border 构成
+    -  `width` 和 `height`（`inline-size` 和 `block-size`）属性值指定的是内容盒子（Content）的大小。
+    - 外边距不计入盒子的实际大小，只影响盒子外的空间，这一点在替代盒模型亦是如此。
+
+CSS 替代盒模型
+
+-  `width` 和 `height`属性指定的盒子大小从边框外边缘开始计算，所以它们设定的是盒子的实际大小。
+- 添加/更改border，padding不会影响盒子的大小，而是挤占content部分的空间
+- 更直观，无需将边框和内边距相加，即可获得盒子的实际大小。
 
 # CSS 布局
 
-CSS的布局技术概一览，对应MDN链接：
+CSS布局技术概一览：
 
-- [正常布局流](https://developer.mozilla.org/zh-CN/docs/Learn_web_development/Core/CSS_layout/Introduction#%E6%AD%A3%E5%B8%B8%E5%B8%83%E5%B1%80%E6%B5%81)
-- [display 属性](https://developer.mozilla.org/zh-CN/docs/Learn_web_development/Core/CSS_layout/Introduction#display_%E5%B1%9E%E6%80%A7)
-- [弹性盒子](https://developer.mozilla.org/zh-CN/docs/Learn_web_development/Core/CSS_layout/Introduction#%E5%BC%B9%E6%80%A7%E7%9B%92%E5%AD%90)
-- [Grid 布局](https://developer.mozilla.org/zh-CN/docs/Learn_web_development/Core/CSS_layout/Introduction#grid_%E5%B8%83%E5%B1%80)
-- [浮动](https://developer.mozilla.org/zh-CN/docs/Learn_web_development/Core/CSS_layout/Introduction#%E6%B5%AE%E5%8A%A8)
-- [定位技术](https://developer.mozilla.org/zh-CN/docs/Learn_web_development/Core/CSS_layout/Introduction#%E5%AE%9A%E4%BD%8D%E6%8A%80%E6%9C%AF)
-- [表格布局](https://developer.mozilla.org/zh-CN/docs/Learn_web_development/Core/CSS_layout/Introduction#%E8%A1%A8%E6%A0%BC%E5%B8%83%E5%B1%80)
-- [多列布局](https://developer.mozilla.org/zh-CN/docs/Learn_web_development/Core/CSS_layout/Introduction#%E5%A4%9A%E5%88%97%E5%B8%83%E5%B1%80)
-- [总结](https://developer.mozilla.org/zh-CN/docs/Learn_web_development/Core/CSS_layout/Introduction#%E6%80%BB%E7%BB%93)
+- 正常布局流
+- display 属性
+- 弹性盒子
+- Grid 布局
+- 浮动
+- 定位技术
+- 表格布局
+- 多列布局
+- 总结
 
-## [**正常布局流**](https://developer.mozilla.org/zh-CN/docs/Learn_web_development/Core/CSS_layout/Introduction#%E6%AD%A3%E5%B8%B8%E5%B8%83%E5%B1%80%E6%B5%81)
+## 正常布局流
 
-正常布局流（normal flow）是指在不对页面进行任何布局控制时，浏览器默认的 HTML 布局方式。
+正常布局流（normal flow）也叫标准文档流，是指在不对页面进行任何布局控制时，浏览器默认的 HTML 布局方式。
 
 块元素内容的布局方向被描述为**块方向**。块方向在英语等具有水平书写模式(writing mode) 的语言中垂直运行。
 
