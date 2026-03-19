@@ -21,6 +21,4 @@
 ## 💻 计算机科学 (Computer science)
 
 - 计算机网络：[**`Computer-network.md`**](./Computer-network.md)
-- 数据结构与算法：[**`Data-structure-and-Algorithm.md`**](./Data-structure-and-Algorithm.md)
 - Git 版本控制系统：[**`Git.md`**](./Git.md)
-- Linux 命令行基础及脚本编写：[**`Linux.md`**](./Linux.md)
