@@ -173,42 +173,28 @@ print('Hello     world') # Output 'Hello     world'
 
 
 
-## 2.Object types
+# 常见数据类型
 
-- **Integer (int)**
-  
-    A whole number, positive or negative, including zero (i.e. ..., -2, -1, 0, 1, 2, ...).
-    
-- **Floating-point number (float)**
-A positive or negative number, not necessarily whole, including zero (e.g. 3.14, -0.12, 89.56473).
-- **String (str)**
-A sequence of characters (e.g. 'Hello', 'we34t&2*').  Used to store text.
-- **Boolean (bool)**
-A truth value, either true or false.
-- **List (list)**
-An ordered container of objects.
-- **Tuple (tuple)**
-  
-    An immutable list (i.e. one that cannot be changed).
-    
-- **Set (set)**
-  
-    An unordered container of unique objects.
-    
-- **Dictionary (dict)**
-A set of key-object pairs.
-- **Function**
-A piece of code that can be run by calling it.
-- **Class**
-A user-defined type of object.
-- **none**
-  
-    the absence of an object
-    
+- **整数 (int)**：整数，可以是正数、负数，包括零
+  - 例如：...，-2，-1，0，1，2，...
+- **浮点数 (float)**：正数或负数，不一定是整数，包括零
+  - 例如：3.14，-0.12，89.56473
+- **字符串 (str)**：一个字符序列，用于存储文本
+  - 例如：'Hello'，'we34t&2*'
+- **布尔值 (bool)**：真值，要么为真（true），要么为假（false）
+- **列表 (list)**：一个有序的对象容器
+- **元组 (tuple)**：一个一个**有序的、不可变**的序列容器，就像是一个**不能修改的列表**
+- **集合 (set)**：一个由唯一对象组成的无序容器
+- **字典 (dict)**：内容是键值对的容器
+- **函数**：一段可以通过调用（函数名）来运行的代码
+- **类 (class)**：一种用户定义的对象类型
+- **none**：表示没有对象
 
-## 3.Basic **Expressions**
 
-- Objects can change its type without any operation.
+
+# 基本表达式
+
+- python在声明变量时不需要声明类型，变量的类型也可以直接改变
 
 ```python
 message = 'Hello there'
@@ -216,26 +202,14 @@ message = 3.14
 message = True
 ```
 
-- String literals: `'Hello'`, `"Goodbye"` (you can use single or double quotes, they are same but they must match)
-- If you change the object a variable is assigned to, it does not affect other variables that were assigned to the original object.
-
-```python
-message = 'Hello there'
-new_message = message
-print(new_message) # Hello there
-message = 'Goodbye'
-print(new_message) # Hello there
-```
-
-- If you want to introduce a variable without giving it a value then you can assign it the `None`
- object.
+- 如果想引入一个变量但不给它赋值，可以将其赋值为 `None` 
 
 ```python
 var = None
 print(var) # None
 ```
 
-- You can also assign values to multiple variables at the same time.
+- 可以同时给多个变量赋值
 
 ```python
 hello, goodbye = 'Hello', 'Goodbye'
@@ -243,110 +217,112 @@ print(hello) # Hello
 print(goodbye) # Goodbye
 ```
 
-- When naming variables the first character cannot be a digit.
-- variables names are *case sensitive. (e.g.*`Message` not equal to `message`)
+- 命名变量时，第一个字符不能是数字。
+- 变量名是*区分大小写的。（例如，*`Message` 不等于 `message`）
 
-- **Choose object type**
-  
-    Use the functions int(), float(), str(), bool(), list(), tuple(), set(), and dict(). 
-    
+**选择对象类型**
+
+使用函数 `int()`、`float()`、`str()`、`bool()`、`list()`、`tuple()`、`set()` 和 `dict()`设定/转换对象的类型
 
 ```python
-var = float(1) # var refers to the floating point number 1.0
+var = float(1) # var 指向浮点数 1.0
 print(var, type(var)) # 1.0 <class 'float'>
 
-number = input('Enter a number: ') # number will be a string
-number = int(input('Enter a number: ')) # number will be an integer
-number = float(input('Enter a number: ')) # number will be a float
+number = input('Enter a number: ') # number 将是一个字符串
+number = int(input('Enter a number: ')) # number 将是一个整数
+number = float(input('Enter a number: ')) # number 将是一个浮点数
 
-var = 2 # var refer to the integer 2, by default
-var = float(var) # var now refers to the floating-point number 2.0
-var = str(var) # var now refers to the string '2.0'
+var = 2 # var 默认指向整数 2
+var = float(var) # var 现在指向浮点数 2.0
+var = str(var) # var 现在指向字符串 '2.0'
 ```
 
-- when it operates on a floating-point number the `int()` function truncates all decimal places（see code below) .
-- Note that the python input function takes input as a 'string', If the string you input which convert to int does contain any non-digit character (other than 0-9 digits) including dot ('.'), it will fail and report error.
+- 当 `int()` 函数作用于浮点数时，它会截断所有小数位（见下面的代码）。
+- 注意 Python 的 input 函数将输入作为'字符串'接收。如果你输入的字符串包含任何非数字字符（除了 0-9 数字之外的其他字符），包括点号（'.'），尝试将其转换为 int 将会失败并报错。
 
 ```python
 print(int(1.9)) # 1
 print(int(-2.6)) # -2
 
-fahrenheit = Celsius*9/5 + 32 # example output : 32.0
-fahrenheit = int (fahrenheit) # example output : 32
+fahrenheit = Celsius*9/5 + 32 # 示例输出：32.0
+fahrenheit = int (fahrenheit) # 示例输出：32
 ```
 
-- ***constant***
-  
-    It is conventional to indicate this by naming it using all capital letters, with underscores separating the words, e.g. `MAX_INT.`
-    
+**常量**
+
+按照惯例，常量通过使用全大写字母命名来标识，单词之间用下划线分隔，例如 `MAX_INT`。
 
 ```python
 HOURS_PER_DAY = 24
 MINUTES_PER_HOUR = 60
 ```
 
-## 4.Number operation
 
-- You can add, subtract, multiply, divide numbers by using the *operators* `+` , `-` , `*` , `/`, respectively, and combinations of them.
-- You can raise one number to the **power** of another number by using the *exponentiation operator* `**` .
+
+# 数值运算
+
+- 你可以分别使用**运算符** `+`、`-`、`*`、`/` 以及它们的组合来对数字进行加、减、乘、除运算。
+- 你可以使用**幂运算符** `**` 将一个数字**求幂**于另一个数字。
 
 ```python
-print(10**2) # 10 to the power 2 (100)
-print(2**3)  # 2 to the power 3 (8)
-# 还可以通过指数运算来开方
+print(10**2) # 10 的 2 次方 (100)
+print(2**3)  # 2 的 3 次方 (8)
+# 也可以通过指数运算来开方
 print(25 ** 0.5) # 5.0
 ```
 
-- By using the *integer division operator* `//` ，执行除运算后舍弃所有浮点数，仅保留整数位 （俗称地板除法）。但是如果操作数中包含浮点数则返回浮点数
-    - 可以利用这个特性在程序中截取整数部分
+- 使用**整数除法运算符** `//`，执行除法运算后舍弃所有小数位，仅保留整数部分（俗称地板除法）。但是如果操作数中包含浮点数则返回浮点数。
+  - 可以利用这个特性在程序中截取整数部分
 
 ```python
-print(10//3) # 10 divided by 3 and rounded down (3)
-print(-10//3) # -10 divided by 3 and rounded down (-4)
-4.0//2 #2.0
+print(10//3) # 10 除以 3 并向下取整 (3)
+print(-10//3) # -10 除以 3 并向下取整 (-4)
+4.0//2 # 2.0
 ```
 
-- (取余数）Divide one number by another number and get the remainder by using the *modulus operator* `%` .
+- 取余数：使用**取模运算符** `%` 将一个数除以另一个数并得到余数。
 
 ```python
-print(10 % 3) # The remainder when 10 is divided by 3 (1)
+print(10 % 3) # 10 除以 3 的余数 (1)
 ```
 
-**Order of operations**
+**运算优先级**
+
+从高到低：
 
 1. `**`
 2. `*` `/` `//` `%`
 3. `+` `-`
 
-**Augmented assignment operators**
+**增强赋值运算符**
 
-- `x += 2` is equivalent to `x = x + 2`
-- `x -= 2` is equivalent to `x = x - 2`
-- `x *= 2` is equivalent to `x = x * 2`
-- `x /= 2` is equivalent to `x = x / 2`
-- `x //= 2` is equivalent to `x = x // 2`
-- `x %= 2` is equivalent to `x = x % 2`
+- `x += 2` 等价于 `x = x + 2`
+- `x -= 2` 等价于 `x = x - 2`
+- `x *= 2` 等价于 `x = x * 2`
+- `x /= 2` 等价于 `x = x / 2`
+- `x //= 2` 等价于 `x = x // 2`
+- `x %= 2` 等价于 `x = x % 2`
 
-**Comparing numbers**
+**数值比较**
 
-- `num1 == num2` is `True` if the value of `num1` **equals** the value of `num2`, otherwise it is `False`
-- `num1 is num2` is `True` if the value of `num1` **equals** the value of `num2`, and `num1` and `num2` **have the same type**, otherwise it is `False`
-- `num1 != num2` is `True` if the value of `num1` **does not equal** the value of `num2`, otherwise it is `False`
-- `num1 is not num2` is `True` if the value of `num1` **does not** **equal** the value of `num2`, or `num1` and `num2` **have different types**, otherwise it is `False`
-- `num1 < num2` is `True` if the value of `num1` **is less than** the value of `num2`, otherwise it is `False`
-- `num1 <= num2` is `True` if the value of `num1` **is less than or equal to** the value of `num2`, otherwise it is `False`
-- `num1 > num2` is `True` if the value of `num1` **is greater than** the value of `num2`, otherwise it is `False`
-- `num1 >= num2` is `True` if the value of `num1` **is greater than or equal to** the value of `num2`, otherwise it is `False`
+- `num1 == num2` 如果 `num1` 的值**等于** `num2` 的值则为 `True`，否则为 `False`
+- `num1 is num2` 如果 `num1` 的值**等于** `num2` 的值，且 `num1` 和 `num2` **具有相同的类型**则为 `True`，否则为 `False`
+- `num1 != num2` 如果 `num1` 的值**不等于** `num2` 的值则为 `True`，否则为 `False`
+- `num1 is not num2` 如果 `num1` 的值**不等于** `num2` 的值，或者 `num1` 和 `num2` **具有不同的类型**则为 `True`，否则为 `False`
+- `num1 < num2` 如果 `num1` 的值**小于** `num2` 的值则为 `True`，否则为 `False`
+- `num1 <= num2` 如果 `num1` 的值**小于或等于** `num2` 的值则为 `True`，否则为 `False`
+- `num1 > num2` 如果 `num1` 的值**大于** `num2` 的值则为 `True`，否则为 `False`
+- `num1 >= num2` 如果 `num1` 的值**大于或等于** `num2` 的值则为 `True`，否则为 `False`
 
-**Floating-point numbers comparation**
+**浮点数比较**
 
-When you compare floating point numbers using `==` or  `!=` you should always round them float to a specified precision, using the `round()`function: `round(x, n)`rounds the value of `x`to n decimal places.
+当你使用 `==` 或 `!=` 比较浮点数时，应该始终使用 `round()` 函数将它们四舍五入到指定的精度：`round(x, n)` 将 `x` 的值四舍五入到 `n` 位小数。
 
 ```python
 print(round(0.1 + 0.2, 1) == round(0.3, 1)) # True
 ```
 
-the `round()`function implements [round half to even](https://en.wikipedia.org/wiki/Rounding#Round_half_to_even). 四舍五入，遇到0.5的情况时取最近的偶数整数
+`round()` 函数使用[银行家舍入法](https://en.wikipedia.org/wiki/Rounding#Round_half_to_even)（四舍六入五成双）。遇到 .5 的情况时，取最近的偶数整数。
 
 ```python
 print(round(4.5,0)) # 4.0
@@ -355,51 +331,53 @@ print(round(-4.5,0)) # -4.0
 print(round(-5.5,0)) # -6.0
 ```
 
-**Numeric functions**
+**数值函数**
 
-Python has the functions `int()`, `float()`,  `abs()`, `pow()`, `round()` that you can use to manipulate numbers.
+Python 提供了函数 `int()`、`float()`、`abs()`、`pow()`、`round()`来处理数字
 
 ```python
-print(int('3') + float('2.0')) # Convert strings to numbers and add them
-print(abs(-5)) # Absolute value of -5
-print(pow(2, 4)) # 2 to the power of 4.  This is the same as **
-print(round(3.567, 2)) # Round 3.567 to 2 decimal places
-5.0
-5
-16
-3.57
+# 将字符串转换为数字并相加
+print(int('3') + float('2.0')) # 5.0
+
+# -5 的绝对值
+print(abs(-5)) # 5
+
+# 2 的 4 次方，与2 ** 4相同
+print(pow(2, 4)) # 16
+
+# 将 3.567 四舍五入到 2 位小数
+print(round(3.567, 2)) # 3.57
 ```
 
 **进制转换**
 
-- 十进制转其他——调用进制函数
+- 十进制转其他进制——调用进制转换函数
 
 ```python
-print(bin(10))#0b1010
-print(oct(100))#0o144
-print(hex(1033))#0x409
+print(bin(10)) # 0b1010
+print(oct(100)) # 0o144
+print(hex(1033)) # 0x409
 
 E = '0256'
-E = oct(int(code))#0o400
+E = oct(int(code)) # 0o400
 ```
 
-- 其他进制转十进制——使用int()函数
+- 其他进制转十进制——使用 `int()` 函数
 
 ```python
-#二进制转十进制
+# 二进制转十进制
 s = '1001'
-print(int(s,2)) #9
-#八进制转十进制
+print(int(s,2)) # 输出9
+
+# 八进制转十进制
 s = '1001'
-print(int(s,8)) #513
+print(int(s,8)) # 输出513
 ```
 
-**最大最小值函数min(), max()**
-
-第三条思路是很有用的字典操作，与zip()函数综合应用
+**最大值最小值函数 min(), max()**
 
 ```python
-# 常规用法,对可迭代对象求最小值
+# 常规用法，对可迭代对象求最小值
 a = min(1, 2, 3)
 print(a)
 
@@ -407,79 +385,81 @@ b = [1, 2, 3]
 res = min(b)
 print(res)
 
-# 当第二参数key不为空时,以key的函数对象为依据进行判断
+# 当第二参数 key 不为空时，以 key 的函数对象为依据进行判断
 a = [1, 2, 3, -4]
 res1 = min(a)
 res2 = min(a, key=lambda x: abs(x))
 print(res1)
 print(res2)
-# 输出结果-4    1
+# 输出结果 -4    1
 
-# 对字典进行数据操作时,默认只会对key,而不是value,
-#若是想求得字典中值最大的那组数据需要先用zip函数进行翻转
+# 翻转字典
+# 对字典进行数据操作时，默认只会对 key，而不是 value
+# 若是想求得字典中值最大的那组数据需要先用 zip 函数进行翻转
 dict = {1: 'c', 2: 'b', 3: 'a'}
 min_dict1 = min(dict)
 min_dict = min(zip(dict.values(), dict.keys()))
 print(min_dict1)
 print(min_dict)
 
-# 输出结果1    ('a', 3)
+# 输出结果 1    ('a', 3)
 ```
 
-## 5.Things about string
 
-- Python does not separate `' '`  and `" "` , they are same in output.
-    - You can avoid having to escape single quote marks by enclosing the whole string in double quotes. Similarly, you can avoid having to escape double quote marks by enclosing the whole string in single quotes.
-      
-        ```python
-        print("Penny's dog") # Penny's dog
-        print('Penny said, "This is my dog".') # Penny said, "This is my dog".
-        ```
-    
-- **Escape :** Prefixing them with a backsting literal that contains quote marks or other special characters as syntactical elements.
 
-```python
-print('Penny\'s dog') 
-# Penny's dog
+# 字符串操作
 
-print('This is one line.\nThis is a second line')
-# This is one line.
-# This is a second line
+- Python 不区分 `' '` 和 `" "`，输出结果相同。在引号包裹的内部使用同样的引号会导致错误，使用不同类型的引号来表示引号字符。
 
-print('Here\tThere') # \t equals 4 whiltespaces, it also called 'tab'
-#Here    There
-```
+  ```python
+  print("Penny's dog") # Penny's dog
+  print('Penny said, "This is my dog".') # Penny said, "This is my dog".
+  ```
+  
+  - **转义：** 在包含引号或其他特殊字符的字符串字面量中，使用反斜杠对这些字符进行转义，使其作为字符被处理。
 
-- you can also use triple quotes to create a new line
+  ```python
+  print('Penny\'s dog') 
+  # Penny's dog
 
-```python
-text = '''This is one line.
-This is a second line.'''
-print(text)
-# This is one line.
-# This is a second line.
+  print('This is one line.\nThis is a second line')
+  # This is one line.
+  # This is a second line
 
-text = """This is one line.
-This is a second line."""
-print(text)
-# This is one line.
-# This is a second line.
-```
+  print('Here\tThere') # \t 等于 4 个空格，也称为 '制表符'
+  #Here    There
+  ```
 
-Tips: It keeps  the formation of characters inside quotes, and single quotes work as well.
+- 使用三引号可创建多行字符串
 
-```python
-print('''line1
-line2
-   line3''')
-#line1
-#line2
-#   line3
-```
+  ```python
+  text = '''This is one line.
+  This is a second line.'''
+  print(text)
+  # This is one line.
+  # This is a second line.
+  
+  text = """This is one line.
+  This is a second line."""
+  print(text)
+  # This is one line.
+  # This is a second line.
+  ```
+  
+  - 它会保留引号内的字符格式
 
-S**tring operation**
+    ```python
+    print('''line1
+    line2
+       line3''')
+    #line1
+    #line2
+    #   line3
+    ```
 
-You can also use some numerical action such as `+` ,  `*` , `+=` with string.
+**向数字一样操作字符串**
+
+一些数值操作例如 `+`、`*`、`+=`在Python中可以对字符串使用
 
 ```python
 first_name = 'Leo'
@@ -495,25 +475,25 @@ print(name) # Leo Tolstoy
 print('a' * 10) # aaaaaaaaaa
 ```
 
-**Comparing strings**
+**字符串比较**
 
-- `str1 == str2` is `True` if `str1` and `str2` are the same sequence of characters, otherwise it is `False`
-- `str1 != str2` is `True` if `str1` and `str2` are not the same sequence of characters, otherwise it is `False`
-- `str1 in str2` is `True` if `str1` appears as a substring in `str2`, otherwise it is `False`
-- `str1 not in str2` is `True` if `str1` does not appear as a substring in `str2`, otherwise it is `False`
-- `str1 < str2` is `True` if `str1` **is lexicographically less than** (i.e. would appear earlier in the dictionary) the value of `str2`, otherwise it is `False`
-- Similarly we have `str1 <= str2`, `str1 > str2`, and `str1 >= str2`
+- 如果 `str1` 和 `str2` 的字符序列相同，则 `str1 == str2` 为 `True`，否则为 `False`
+- 如果 `str1` 和 `str2` 的字符序列不相同，则 `str1 != str2` 为 `True`，否则为 `False`
+- 如果 `str1` 作为子串出现在 `str2` 中，则 `str1 in str2` 为 `True`，否则为 `False`
+- 如果 `str1` 不作为子串出现在 `str2` 中，则 `str1 not in str2` 为 `True`，否则为 `False`
+- 如果 `str1` 在字典顺序上小于 `str2`（即会出现在字典中更早的位置），则 `str1 < str2` 为 `True`，否则为 `False`
+- 类似地，我们还有 `str1 <= str2`、`str1 > str2` 和 `str1 >= str2`
 
 ```python
 print('fish' in 'selfishness') # True
-print('fine' in 'selfishness') # false
-print('AA' < 'AB') # Ture
+print('fine' in 'selfishness') # False
+print('AA' < 'AB') # True
 print('A' < 'AA') # True
 ```
 
-**String functions**
+**转换为字符串**
 
-- `str()`function: to convert a non-string object into a string.
+- `str()` 函数：将非字符串对象转换为字符串。
 
 ```python
 num = 3
@@ -522,112 +502,127 @@ print(message) # 9
 print(type(message)) # <class 'str'>
 ```
 
-- `len()`function: to find the length of a string.
+**获取字符串的长度**
+
+- 使用`len()` 函数：
 
 ```python
 print(len('abcde')) # 5
 ```
 
-- **字符串查找**
-    1. `str.find()`
-       
-        ```python
-        str.find(sub,start,end)
-        ```
-        
-        `str.find(“an”)`返回子字符串`an`的最低索引，如果没有找到子字符串，它将返回-1
-        
-        搜索的字符串必须是紧挨着的字符，有间隔搜不到
-        
-    2. `str.rfind()`
-       
-        ```python
-        str.rfind(sub,start,end)
-        ```
-        
-        `str.rfind()`返回在`slice s[start:end]`找到子字符串`sub`的字符串中的最高索引。 如果找不到该子项，则返回`-1`。 `start`和`end`是可选参数。
-        
-    3. `str.index()`
-       
-        与`find()`类似， `str.index()`返回字符串中找到的子字符串的最低索引。当找不到子字符串时，它将引发`ValueError`。
-        
-    4. `str.rindex()`
-       
-        与`find()`类似， `str.rindex()`返回在字符串中找到的子字符串的最高索引。 当找不到子字符串时，它将引发`ValueError`。
-        
-    5. `re.search()`
-       
-        ```python
-        re.search(pattern, string, flags=0)
-        ```
-        
-        扫描字符串以查找正则表达式模式产生匹配项的第一个位置，然后返回相应的匹配对象。 如果字符串中没有位置与模式匹配，则返回`None`否则，返回`None。`请注意，这不同于在字符串中的某个位置找到零长度匹配。
-        
-        ```python
-        import re
-        string = 'banana'
-        pattern = 'no'
-        match=(re.search(pattern, string))# Returns match objectprint (match)
-        #Output: None
-        ```
-        
-        实例化的匹配结果可以调用.start(), .end(), .span()来获得匹配的开始和结束索引
-        
+**字符串查找**
 
-- **字符串替换**
-  
-    ```python
-    str.replace(old, new, [count])
-    ```
-    
-    返回字符串的副本，其中出现的所有子字符串 *old*都将被替换为 *new*。 如果给出了可选数 *count*
-    ，则只替换前 *count* 次出现。
-    
-    **注意原字符串并未更改，仅生成了一个更改后的实例**
-    
+1. `str.find()`
 
-**More string functions**
+   ```python
+   str.find(sub,start,end)
+   ```
 
-- `str.capitalize()` - Returns `str` with the first character uppercase and the rest lowercase
-- `str.count()` - Returns the number of times a specified value occurs in `str`
-- `str.endswith()` - Returns true if `str` ends with the specified value
-- `str.find()` - Searches `str` for a specified value and returns the index at which it is first found (or -1 if it was not found)
-- `str.format()` - Returns `str` formatted as specified
-- `str.isalpha()` - Returns true if all characters in `str` are from the alphabet
-- `str.isdigit()` - Returns true if all characters in `str` are digits
-- `str.islower()` - Returns true if all characters in `str` are lower case
-- `str.isspace()` - Returns true if all characters in `str`are whitespace characters (i.e. space, tab, or new line)
-- `str.isupper()` - Returns true if all characters in `str` are upper case
-- `str.lower()` - Returns `str` converted to lower case（**所有的**大写字母都将被转换成小写字母）
-- `str.strip()` - Returns `str` with whitespace stripped from the left end
-- `str.replace(old, new)` - Returns `str` with `old` replaced by `new`
-- `str.rfind()` - Searches `str` for a specified value and returns the index at which it is last found (or -1 if it was not found)
-- `str.rstrip()` - Returns `str` with whitespace stripped from the right end
-- `str.split()` - Splits `str` using a specified delimiter and returns the result as a list
-- `str.startswith()` - Returns true if `str` starts with the specified value
-- `str.strip()` - Returns `str` with whitespace stripped from both ends
-- `str.title()` - Returns `str` with the first character of each word in upper case
-- `str.upper()` - Returns `str` with every character in upper case
+   - `str.find("an")` 返回子字符串 "an" 的最低索引，如果没有找到子字符串，则返回 -1。
 
-## 6.**Booleans in Python**
+   - 搜索的字符串必须是连续的字符，有间隔则搜索不到。
 
-Example:
+2. `str.rfind()`
+
+   ```python
+   str.rfind(sub,start,end)
+   ```
+
+   - `str.rfind()` 返回在切片 `s[start:end]` 中找到子字符串 `sub` 的最高索引。如果找不到该子项，则返回 `-1``
+   - ``start` 和 `end` 是可选参数。
+
+3. `str.index()`
+
+   - 与 `find()` 类似，`str.index()` 返回字符串中找到的子字符串的最低索引。当找不到子字符串时，它会引发 `ValueError`。
+
+4. `str.rindex()`
+
+   - 与 `find()` 类似，`str.rindex()` 返回在字符串中找到的子字符串的最高索引。当找不到子字符串时，它会引发 `ValueError`。
+
+5. `re.search()`
+
+   ```python
+   re.search(pattern, string, flags=0)
+   ```
+
+   - 扫描字符串，查找正则表达式模式产生匹配项的第一个位置，并返回相应的匹配对象。如果字符串中没有位置与模式匹配，则返回 `None`。请注意，这不同于在字符串中的某个位置找到零长度匹配。
+
+   ```python
+   import re
+   string = 'banana'
+   pattern = 'no'
+   match = re.search(pattern, string) # 返回匹配对象
+   print(match)
+   # 输出: None
+   ```
+
+   实例化的匹配结果可以调用 `.start()`、`.end()`、`.span()` 来获得匹配的开始和结束索引。
+
+**字符串替换**
 
 ```python
-print(3<5 and'a'<'b' ) # True
+str.replace(old, new, [count])
+```
+
+- 返回字符串的副本，其中所有出现的子字符串 *old* 都将被替换为 *new*。如果给出了可选参数 *count*，则只替换前 *count* 次出现
+
+- 注意：原字符串并未更改，仅生成了一个更改后的实例
+
+**常见字符串函数一览**
+
+- `str.capitalize()` - 返回字符串，其首字母大写，其余字母小写
+- `str.count()` - 返回指定值在字符串中出现的次数
+- `str.endswith()` - 如果字符串以指定值结尾，则返回 True
+- `str.find()` - 在字符串中搜索指定值，并返回首次找到时的索引（如果未找到则返回 -1）
+- `str.format()` - 返回按指定格式格式化的字符串
+- `str.isalpha()` - 如果字符串中的所有字符都是字母，则返回 True
+- `str.isdigit()` - 如果字符串中的所有字符都是数字，则返回 True
+- `str.islower()` - 如果字符串中的所有字符都是小写，则返回 True
+- `str.isspace()` - 如果字符串中的所有字符都是空白字符（即空格、制表符或换行符），则返回 True
+- `str.isupper()` - 如果字符串中的所有字符都是大写，则返回 True
+- `str.lower()` - 返回转换为小写的字符串（**所有**的大写字母都将被转换成小写字母）
+- `str.lstrip()` - 返回从左侧去除空白字符后的字符串
+- `str.replace(old, new)` - 返回将 `old` 替换为 `new` 后的字符串
+- `str.rfind()` - 在字符串中搜索指定值，并返回最后找到时的索引（如果未找到则返回 -1）
+- `str.rstrip()` - 返回从右侧去除空白字符后的字符串
+- `str.split()` - 使用指定的分隔符拆分字符串，并将结果作为列表返回
+- `str.startswith()` - 如果字符串以指定值开头，则返回 True
+- `str.strip()` - 返回从两端去除空白字符后的字符串
+- `str.title()` - 返回将每个单词的首字母大写的字符串
+- `str.upper()` - 返回将每个字符都转换为大写的字符串
+
+
+
+# 布尔值
+
+Python中的各种变量和对象具有布尔值
+
+```python
+print(bool(''))     # False —— 空字符串的布尔值为 False
+print(bool(' '))    # True  —— 只要有内容即为 True，比如空格
+print(bool('abc'))  # True
+
+print(bool(0))      # false -- 数字0的布尔值是false
+print(bool('0'))    # True —— '0' 是一个包含字符 `'0'` 的非空字符串，所以为 True
+
+bool([])            # False -- 空列表是false
+bool([0])           # True -- 有元素的列表为True
+```
+
+布尔运算：
+
+```python
+# ‘与’ 和 ‘或’关系
+print(3<5 and 'a'<'b' ) # True
 print((3<5) or (1+1==3)) # True
 
+# 示例
 guess = int(input('Enter a number: '))
 print('Your number is between 2 and 5?')
 print(guess>2 and guess<5)
 ```
 
-```python
-print(bool('')) #F 空字符串布林值为False
-print(bool(' ')) #T ，只要有内容即为True，比如空格
-print(bool('abc')) #T 
-print(bool('0')) #F 0以外的数值为True
-```
+
 
 ## 7.**If statements**
 
@@ -719,14 +714,7 @@ For 'Var' in [sequence]:
 
 range函数参考列表章节。
 
-**规避查重**
 
-```python
-for i in rang(n):
-for i in (iterable item):
-# 以上是两种不同的语法，占用内存也不同，可用于规避代码查重问题
-# for语句也可以改成while解决查重，但是while语句不一定能改成for语句
-```
 
 **for - else：**
 
@@ -3314,12 +3302,3 @@ print(d)
 **`hash()`** 函数的主要应用是在数据存储和查找方面。在 Python 中，字典和集合都是基于哈希表实现的，所以 **`hash()`** 函数被广泛地用于字典和集合中的键值对的存储和查找。它可以将任意长度的输入（比如字符串和元组）转换为一个固定长度的哈希值，这个哈希值可以用于快速比较和查找。
 
 另外， **`hash()`** 函数也常用于密码学中，比如将密码哈希化之后再存储到数据库中，可以提高安全性，防止密码被直接存储到数据库中，降低被攻击的风险
-
-## 改代码的几种方式
-
-- for和while相互改
-- 改数据结构
-- 封装函数
-- 拆分函数
-- 封装class
-- 拆分class
