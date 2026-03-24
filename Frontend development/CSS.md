@@ -742,8 +742,6 @@ a[href^="http"] {
 
 如果你正确编写你的 [HTML 链接](https://developer.mozilla.org/zh-CN/docs/Learn_web_development/Core/Structuring_content/Creating_links)，你应该只会在外部链接上使用绝对 URL，如果链接是链接你的站点的其他部分，那么使用相对链接是更加高效的。因此“http”文本应该只出现在外部链接上，为此我们可以使用一个[属性选择器](https://developer.mozilla.org/zh-CN/docs/Learn_web_development/Core/Styling_basics/Basic_selectors#%E6%A0%87%E7%AD%BE%E5%B1%9E%E6%80%A7%E9%80%89%E6%8B%A9%E5%99%A8)——`a[href^="http"]`——选中 [`<a>`](https://developer.mozilla.org/zh-CN/docs/Web/HTML/Reference/Elements/a) 元素，但是这样只会选中那些拥有 [`href`](https://developer.mozilla.org/zh-CN/docs/Web/HTML/Reference/Elements/a#href) 属性，且属性的值以“http”开头的 [`<a>`](https://developer.mozilla.org/zh-CN/docs/Web/HTML/Reference/Elements/a) 元素。
 
-
-
 # 盒模型
 
 ## 盒模型的构成
@@ -1102,10 +1100,10 @@ fixed类型不需要将父元素position改为非静态
 
 ## 弹性盒子（Flex）
 
-> 长久以来，CSS 布局中唯一可靠且跨浏览器兼容的创建工具只有 [floats](https://developer.mozilla.org/zh-CN/docs/Learn_web_development/Core/CSS_layout/Floats) 和 [positioning](https://developer.mozilla.org/zh-CN/docs/Learn_web_development/Core/CSS_layout/Positioning)。这两个工具大部分情况下都很好使，但是在某些方面它们具有一定的局限性，让人难以完成任务。
+> 长久以来，CSS 布局中唯一可靠且跨浏览器兼容的创建工具只有 floats 和 positioning。这两个工具大部分情况下都很好使，但是在某些方面它们具有一定的局限性，让人难以完成任务。
 > 
 
-### [**Flex 模型说明**](https://developer.mozilla.org/zh-CN/docs/Learn_web_development/Core/CSS_layout/Flexbox#flex_%E6%A8%A1%E5%9E%8B%E8%AF%B4%E6%98%8E)
+### Flex 模型说明
 
 采用Flex布局的元素，称为Flex容器（flex container），简称”容器”。它的所有子元素自动成为容器成员，称为Flex项目（flex item），简称”项目”。
 
@@ -1145,8 +1143,8 @@ fixed类型不需要将父元素position改为非静态
       flex-wrap: nowrap | wrap | wrap-reverse;
     }
     
-    /* nowrap（默认）：不换行。
-    wrap：换行，第一行在上方。
+    /* nowrap（默认）：不换行，此时容器内元素会随着容器大小变化而缩放。
+    wrap：换行，此时容器内元素大小固定，空间不足时自动排列到下一行。这个属性是实现响应式布局的关键
     wrap-reverse：换行，第一行在下方。 */
     ```
     
@@ -1199,32 +1197,39 @@ fixed类型不需要将父元素position改为非静态
     ```
     
 - align-content
-    - align-content属性定义了多根轴线的对齐方式（并非上文的属性组合简写）
-    - 在处理多行内容在交叉轴上的排列方式时，与align-items有不同的表现
+    
+    - 当flex项目产生了换行时，每一行有自己独立的主轴，此时align-items控制的是自己这行主轴的布局方式。如果需要把所有行作为一个整体来控制交叉轴行为，就需要用到align-content属性。
+    
+    
     - **前提条件**：
         - 容器必须允许换行（flex-wrap: wrap 或 wrap-reverse）。
         - 子项确实分成了**多行**。
         - 如果只有一行，align-content **不会生效**（这时用 align-items）。
     
-    ```css
-    .box {
-      align-content: flex-start | flex-end | center | space-between | space-around | stretch;
-    }
-    
-    /* 
-    stretch（默认值）：轴线占满整个交叉轴。
-    flex-start：与交叉轴的起点对齐。
-    flex-end：与交叉轴的终点对齐。
-    center：与交叉轴的中点对齐。
-    space-between：与交叉轴两端对齐，轴线之间的间隔平均分布。
-    space-around：每根轴线两侧的间隔都相等。所以，轴线之间的间隔比轴线与边框的间隔大一倍。
-    space-evenly: 任意两个item之间（以及与边缘之间的）间距相等。
-    */
-    
-    ```
-    
+
+```css
+.box {
+  align-content: flex-start | flex-end | center | space-between | space-around | str etch;
+}
+
+/* 
+stretch（默认值）：轴线占满整个交叉轴。
+flex-start：与交叉轴的起点对齐。
+flex-end：与交叉轴的终点对齐。
+center：与交叉轴的中点对齐。	
+space-between：与交叉轴两端对齐，轴线之间的间隔平均分布。
+space-around：每根轴线两侧的间隔都相等。所以，轴线之间的间隔比轴线与边框的间隔大一倍。
+space-evenly: 任意两个item之间（以及与边缘之间的）间距相等。
+*/
+
+```
+
+- gap
+  - 控制 在flex项目之间的间距大小
 
 ### **项目属性（item）**
+
+当一个容器的`display`属性被设置为`flex`时，其子元素自动成为Flex项目（flex item），一下是控制flex item行为的属性。
 
 - order
     - order属性定义项目的排列顺序。数值越小，排列越靠前，默认为0
@@ -1283,7 +1288,7 @@ fixed类型不需要将父元素position改为非静态
     
 - align-self
     - align-self属性可覆盖align-items属性，允许单个项目有与其他项目不一样的对齐方式。默认值为auto，表示继承父元素的align-items属性，如果没有父元素，则等同于stretch。
-    - 该属性可能取6个值，除了auto，其他都与align-items属性完全一致。
+    - 该属性可以取6个值，除了auto，其他都与align-items属性完全一致。
     
     ```
     .item {
@@ -1294,25 +1299,16 @@ fixed类型不需要将父元素position改为非静态
 
 ### 小技巧
 
-```css
-flex:1; /* 所有项目等分空间*/
-```
-
-等价于flex: 1 1 0%
-
-核心是**`flex-basis: 0%`** 这意味着浏览器在分配空间之前，会将这个项目的**初始大小视为 0**。它完全放弃了项目本身内容大小（如 `width`）或 `auto` 时的默认大小。
-
-效果是让一个 Flex 项目忽略其自身内容大小，并与其兄弟姐妹一起，按 `flex-grow` 的比例瓜分 Flex 容器的全部可用空间。
-
-当容器内只有两个元素时，space-between可以让这两个元素紧贴两边
+**所有项目等分空间**
 
 ```css
-        header {
-            display: flex;
-            justify-content: space-between; /* 关键 */
-            align-items: center;
-        }
+flex:1;
+
+/* 等价于 */
+flex: 1 1 0%；
 ```
+
+核心是**`flex-basis: 0%`** 这意味着浏览器在分配空间之前，会将这个项目的**初始大小视为 0**。它完全放弃了项目本身内容大小（如 `width`）或 `auto` 时的默认大小。效果是让一个 Flex 项目忽略其自身内容大小，并与其兄弟姐妹一起，按 `flex-grow` 的比例瓜分 Flex 容器的全部可用空间。
 
 
 
@@ -1399,9 +1395,8 @@ grid布局专用的函数，为一个行/列的尺寸设置了取值范围。比
 - **`auto-fill`**：**填满**。即使没有内容，也会创建尽可能多的列轨道来填满容器，会导致出现“幽灵列”（空的格子）
   - 适合严格的网格背景/图案，或希望预留出位置给未来可能动态加载的内容，保持布局稳定性，防止页面抖动 
 
-- **`auto-fit`**：**适应**。它会合并那些没有内容的空轨道，让**有内容的轨道增加新的单元格**以填满剩余空间
+- **`auto-fit`**：**适应**。它会将那些内容的空轨道宽度直接压缩成 0，剩余的有内容的轨道会自动拉伸变宽，均匀地填满整个容器的剩余空间
   - 用于最常见的响应式卡片布局：卡片在屏幕变宽时自动变大、填满屏幕，而非右边留白，这也是大多数现代网页设计的需求
-
 
 
 
