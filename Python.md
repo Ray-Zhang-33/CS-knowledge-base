@@ -624,57 +624,59 @@ print(guess>2 and guess<5)
 
 
 
-## 7.**If statements**
+# if 语句
 
-The syntax for an if statement is:
+if 语句的语法如下：
 
 ```python
-if # <expression>:
-	# <statement(s)>  
-else # <expression>:
-	# <statement(s)>  
+if # <表达式>:
+	# <语句块>  
+else # <表达式>:
+	# <语句块>  
 
-if # <expression>:
-	# <statement(s)>  
-elif # <expression>: # short for else if
-	# <statement(s)> 
+if # <表达式>:
+	# <语句块>  
+elif # <表达式>: # 即 else if 的缩写
+	# <语句块> 
 ```
 
-Indentations are necessary for the body and you can use either the tab character or the space character to create the indentation. The way you create it must be consistent otherwise Python will issue an error.
+代码块必须通过**缩进**来表示，可以使用制表符或空格符进行缩进。**缩进方式必须保持一致**，否则 Python 会报错。
 
 ```python
-# wrong example
+# 错误示例
 if True:
-	print('Hello') # Indentation using a tab
-  print('Hello') # Indentation using 4 spaces
-   print('Hello') # Indentation using 5 spaces
+	print('Hello') # 使用制表符缩进
+  print('Hello') # 使用 4 个空格缩进
+   print('Hello') # 使用 5 个空格缩进
 ```
 
-Tip: 
+提示：
 
-1. It is standard to use 4 spaces for indentation.
+1. 标准做法是使用 4 个空格进行缩进。
 
-2. The statement block after `if` must contain at least one statement. It is common use the `pass` statement as a placeholder for unfinished code - it is a statement that does nothing.
+2. `if` 后面的语句块必须至少包含一条语句。通常使用 `pass` 语句作为未完成代码的占位符——它是一个什么都不做的语句。
 
 ```python
 if True:
-	pass # There must be at least one statement in the body
+	pass # 代码块中必须至少有一条语句
 ```
 
-3. If you introduce a variable inside the block of an if statement then that variable will only be defined if the block is executed. This might cause you some unexpected errors.
+3. 如果在 if 语句块内部定义变量，那么该变量仅在执行该语句块时才会被定义。这可能会导致一些意想不到的错误。
 
-4.  If you only have one statement in an `if` body then you can put it on the same line as the header. The same applies to `elif`and `else`. Don’t miss colon (”:”) .
+4. 如果 `if` 代码块中只有一条语句，可以将其与头部放在同一行。`elif` 和 `else` 也同样适用。不要忘记冒号（“:”）。
 
 ```python
-number = int(input('What is your favourite number? '))
-if number == 42: print('That is my favourite number too!')
-elif number == 21: print('That is my second favourite number')
-else: print('That is neither of my favourite numbers.')
+number = int(input('你最喜欢的数字是多少？ '))
+if number == 42: print('那也是我最喜欢的数字！')
+elif number == 21: print('那是我第二喜欢的数字')
+else: print('那不是我最喜欢的数字。')
 ```
 
-## 8.**While statements**
 
-example:
+
+# while 语句
+
+示例：
 
 ```python
 string = 'The quick brown fox jumped over the lazy dog'
@@ -683,42 +685,44 @@ i = 0
 while i < len(string):
     if string[i] == 'e':
         occurrences += 1
-            i += 1
-print("The letter 'e' occurs", occurrences, "times") # The letter 'e' occurs 4 times
+    i += 1
+print("字母 'e' 出现了", occurrences, "次") # 字母 'e' 出现了 4 次
 ```
 
-- You can use a `continue`statement to skip to the next iteration of a loop. (Skip next lines of code once and continue iterate)
-- You can use a `break`statement to break out of a loop entirely.
-- You can also use the `pass` in while statements.
+- 可以使用 `continue` 语句跳转到循环的下一次迭代。（跳过本次循环中剩余代码，继续下一次迭代）
+- 可以使用 `break` 语句完全跳出循环。
+- 也可以在 while 语句中使用 `pass`。
 
-**while - else:**
+**while - else：**
 
 ```python
-while condition:
-	statement
+while 条件:
+	语句
 	break
 else:
-	statement
+	语句
 ```
 
-与for - else一致，没有跳出就执行else中的语句。
+与 for - else 类似，如果循环正常执行结束（没有被 break 中断），则会执行 else 中的语句。
 
-## 9.For statements
+
+
+# for 语句
 
 ```python
-For 'Var' in [sequence]:
-	# code block
+for '变量' in [序列]:
+	# 代码块
 ```
 
-[sequence]可以是数字和字符串。
+- [序列] 可以是数字和字符串。
 
-range函数参考列表章节。
-
-
+- range 函数参考列表章节。
 
 **for - else：**
 
-当for循环正常执行完后执行else，如果中途break(注意continue算执行完了，不执行else）就不会执行else里的语句
+- 当 for 循环正常执行完毕（即没有被 `break` 中断），则执行 `else` 中的语句
+- 如果中途遇到 `break`，则不会执行 `else` 中的语句
+- `continue` 不影响 `else` 的执行
 
 ```python
 for n in range(10, 20):
@@ -729,238 +733,234 @@ for n in range(10, 20):
 		print(f'{n} 是一个质数')
 ```
 
-## 10.**Working with files**
 
-- The Python [`open`](https://docs.python.org/3/library/functions.html#open) function returns a file object that represents the file that we have opened.
-- We are expected to close files after opening them.
+
+# 文件操作
+
+- Python 的 `open` 函数返回一个文件对象，代表我们打开的文件。
+- 打开文件后，我们需要关闭文件。
 
 ```python
-# Open a file for writing
+# 以写入模式打开文件
 f = open('myfile', 'w')
 
-# Write to the file
+# 写入文件
 f.write('some text')
 
-# Close the file after we are done
+# 使用完毕后关闭文件
 f.close()
 
-# Open the file again for reading
+# 再次以读取模式打开文件
 f = open('myfile', 'r')
 
-# read returns all the data in the file
+# read 返回文件中的所有数据
 data = f.read()
 
-# Close the file after we are done
+# 使用完毕后关闭文件
 f.close()
 
 print(data)
 ```
 
-- Two most commonly used parameters
-    - Filename
-      
-        open的第一个，也是唯一必须的参数是要打开的文件的名称。可以以绝对文件名或相对文件名的形式给出。如果以相对文件名的形式给出，则它相对于Python所执行的目录——在这种情况下，它总是与程序相同的目录。
-        
-    - Mode
-      
-        The second argument for open is the mode - indicating whether the file is being opened for reading or writing or… If we don't specify the mode, Python assumes that the file is text, and we want to open the file for reading.
-        
-        | Character | Meaning |
-        | --- | --- |
-        | `'r'` | open for reading (default) |
-        | `'w'` | open for writing, truncating the file first |
-        | `'a'` | open for writing, appending to the end of file if it exists |
-        | `'x'` | open for exclusive creation, failing if the file already exists |
-        | `'b'` | binary mode |
-        | `'t'` | text mode (default) |
-        | `'+'` | open for updating (reading and writing) |
-    
-- Other functions
+- 两个最常用的参数
+
+  - 文件名：open 的第一个参数也是唯一必须的参数是要打开的文件名。可以使用绝对路径或相对路径。如果使用相对路径，则相对于 Python 执行目录——通常情况下，该目录与程序所在目录相同。
+
+  - 模式：open 的第二个参数是模式——指明文件是以读取还是写入等模式打开。如果不指定模式，Python 默认文件是文本文件，且以读取模式打开。
+
+    | 字符  | 含义                           |
+    | ----- | ------------------------------ |
+    | `'r'` | 读取（默认）                   |
+    | `'w'` | 写入，会先清空文件             |
+    | `'a'` | 写入，如果文件存在则追加到末尾 |
+    | `'x'` | 独占创建，如果文件已存在则失败 |
+    | `'b'` | 二进制模式                     |
+    | `'t'` | 文本模式（默认）               |
+    | `'+'` | 打开用于更新（读写）           |
+  
+- 其他方法
 
 ```python
-
-# Write to the file
+# 写入文件
 f.write('some text')
 
-# Close the file after we are done
+# 使用完毕后关闭文件
 f.close()
 
-# read returns all the data in the file
+# read 返回文件中的所有数据
 data = f.read()
 ```
 
-- Attention that we should use ‘a’ mode to write if content already exists in file otherwise it will erase the content inside then write new content.
+- 注意：如果文件中已有内容，应使用 `'a'` 模式进行写入，否则会先清空文件内容再写入新内容。
 
-- With blocks
 
-`with` blocks always ensure the resource is closed, even if an exception occurs inside it. As soon as the control exits the block, the resource will be closed.
+
+
+**使用 `with` 方法打开文件**
+
+`with` 代码块始终确保资源被关闭，即使代码块内发生异常也是如此。当控制流退出代码块时，资源会被自动关闭。
 
 ```python
-# Open a file for writing
+# 以写入模式打开文件
 with open('myfile', 'w') as f:
     f.write('some text')
 
-# f is automatically closed when control exits the with block
+# 控制流退出 with 代码块时，f 自动关闭
 
-# Open the file again for reading
+# 再次以读取模式打开文件
 with open('myfile', 'r') as f:
-	# read returns all the data in the file
-	data = f.read()
+    # read 返回文件中的所有数据
+    data = f.read()
 
 print(data)
 ```
 
-- Reading from text files
-    - The `read()` method of a file object will return a `string`(in the case of text file) or a sequence of `bytes`(in the case of a binary file) that contains the entire contents of the file.
-    - If the file being accessed is a text file, the `readline()` method allows the program to access content up to (and including) the next newline ('\n') character. (read one line by one line,)
-        - It also works with triple using quote mark method to change line.
-    
-    ```python
-    # Set up a file for reading
-    with open('myfile', 'w') as file:
-        file.write('Line 1: Some text\n') # Note: you have to include the newline character when writing to the file
-        file.write('Line 2: Some more text')
-        
-    # Demonstrate the readline() method
-    with open('myfile', 'r') as file:
-        line_one = file.readline()
-        line_two = file.readline()
-        
-    print(line_two) # Just print the second line of the file
-    print(line_one.endswith('\n')) # The last character of line_one is the newline character
-    print(line_two.endswith('\n')) # line_two does not end in a newline character
-    # Line 2: Some more text
-    # True
-    # False
-    ```
-    
-    Tip:`endswith()`  function: 
-    
-    If it match return True, else False.
-    
-    ```
-    str.endswith(str[, start[, end]])
-    ```
-    
-     
-    
-    - Note that The `read()` and `readline()` methods are cumulative - until the file is closed the read methods will skip over any content that has been already read using an earlier call to either `read()` or `readline()` . So if `read()` accesses the entire file, any subsequent `read()` or `readline()` call will simply return the empty string.
-    
-    ```python
-    # Set up a file for reading
-    with open('myfile', 'w') as file:
-        file.write('Line 1: Some text\n') 
-        file.write('Line 2: Some more text')
-    
-    # Demonstrate using readline() and read() after a previous read() call
-    with open('myfile', 'r') as file:
-        content = file.read() # this reads the entire contents of the file, so
-        next_line = file.readline() # this call to readline() will not return any content
-        more_content = file.read() # and this call to read() will not return any content
-        
-    print(next_line == "")
-    print(more_content == "")
-    ```
-    
-    # 二. 数据结构
-    
-    > A **data structure** is the means by which a program stores pieces of information (i.e., *data*) in a systematic way (i.e., *structured*) so that it can be handled and processed during the program's execution.
-    > 
-    
-    | 格式 | 可修改 | 可索引 | 顺序 | 可重复 |
-    | --- | --- | --- | --- | --- |
-    | list | 是 | 是 | 有 可更改 | 是 |
-    | tuple | 否 | 是 | 有 不可更改 | 是 |
-    | set | 是 | 否 | 无 全随机 | 否 |
-    | dictionary | 是 | 是（通过Key） | 有（v.3.7之后） | KEY否，Value是 |
+- 读取文本文件
 
-## 1. lists（列表）
+  - 文件对象的 `read()` 方法返回一个字符串（对于文本文件）或字节序列（对于二进制文件），包含文件的全部内容。
+  - 如果操作的是文本文件，`readline()` 方法允许程序读取到（包括）下一个换行符（`'\n'`）为止的内容。（逐行读取）
+    - 该方法也可与三引号换行方式配合使用。
 
-### Lists basic
+  ```python
+  # 设置一个用于读取的文件
+  with open('myfile', 'w') as file:
+      file.write('Line 1: Some text\n') # 注意：写入文件时需要包含换行符
+      file.write('Line 2: Some more text')
+      
+  # 演示 readline() 方法
+  with open('myfile', 'r') as file:
+      line_one = file.readline()
+      line_two = file.readline()
+      
+  print(line_two) # 只打印文件的第二行
+  print(line_one.endswith('\n')) # line_one 的最后一个字符是换行符
+  print(line_two.endswith('\n')) # line_two 不以换行符结尾
+  # Line 2: Some more text
+  # True
+  # False
+  ```
 
-A list is an ordered container of objects, possibly empty. The objects can be of any type, and they need **not** all be of the same type. Each is called an *item* of the list.
+- 注意：`read()` 和 `readline()` 方法是累积的——在文件关闭之前，这些读取方法会跳过之前已通过 `read()` 或 `readline()` 调用读取过的内容。因此，如果 `read()` 读取了整个文件，后续任何 `read()` 或 `readline()` 调用都只会返回空字符串。
 
-**List literals**
+  ```python
+  # 设置一个用于读取的文件
+  with open('myfile', 'w') as file:
+      file.write('Line 1: Some text\n') 
+      file.write('Line 2: Some more text')
+  
+  # 演示在调用 read() 之后再调用 readline() 和 read()
+  with open('myfile', 'r') as file:
+      content = file.read() # 这读取了文件的全部内容
+      next_line = file.readline() # 这次 readline() 调用不会返回任何内容
+      more_content = file.read() # 这次 read() 调用也不会返回任何内容
+      
+  print(next_line == "")
+  print(more_content == "")
+  ```
 
-You can specify a list using a list literal, which is a sequence of expressions, each of which refers to an object, separated by commas, and surrounded by square brackets. For example:
+
+
+# 内置数据结构
+
+> A **data structure** is the means by which a program stores pieces of information (i.e., *data*) in a systematic way (i.e., *structured*) so that it can be handled and processed during the program's execution.
+
+Python内置的常见容器类型数据结构特点对比：
+
+| 格式 | 可修改 | 可索引 | 顺序 | 可重复 |
+| --- | --- | --- | --- | --- |
+| list | 是 | 是 | 有，可更改 | 是 |
+| tuple | 否 | 是 | 有，不可更改 | 是 |
+| set | 是 | 否 | 无，全随机 | 否 |
+| dictionary | 是 | 是（通过Key） | 有（v.3.7之后） | KEY不可重复，Value可重复 |
+
+
+
+## list（列表）
+
+### 基本概念
+
+列表是一个有序的对象容器，每个对象称为列表的一个*元素*，可以为空。其**包含的元素可以是任何类型**，且**不必全部是同一类型**。
+
+列表是由一系列表达式组成的序列，每个表达式引用一个对象，用逗号分隔，并用方括号括起来。例如：
 
 - `[2, 4, 6, 8]`
 - `['cat', 'mouse', 'cat', 'mouse']`
 - `[1, 3.14, 'a', True]`
-- `[]` (the empty list)
+- `[]`（空列表）
 
-**Note that the same object can be included more than once in a list.**
+**Python列表的独特之处**
 
-### list functions
+Python 的`list` 是“最灵活”的容器型数据结构之一。在其他编程语言中，类似的结构是数组，其定义使用及常见的操作，相比python都更为繁琐；而且不支持python列表的动态扩容**，**异构存储等特性，没有丰富的诸如切片、推导式、内置的排序反转插入等语法糖。
 
-**Getting the length:** `len()` function
+不过，Python是以牺牲性能为代价，换取的这些强大的功能。从**性能（速度）**和**内存效率**的角度来看，Python 的 `list` 是主流编程语言中**效率较低**的数据结构之一。其底层实现是一个**存储对象指针（引用）的数组**，导致内存开销大，且数据在内存中分散储存，以及每次访问元素进行运算时，解释器都要动态检查类型。
 
-**Accessing items:** indexing operator `[]` 
+- 如果追求**开发效率**和**代码灵活性**，处理小规模数据或逻辑控制，Python `list` 是**最好用**的工具之一。
+- 然而如果需要**运行速度**和**内存节省**（特别是处理百万级以上数据），Python `list` 是**最差**的选择之一。此时应使用 **NumPy**、**C扩展**，或者直接使用 **C++/Rust/Go**。
 
-**Checking for an item:** using the `in` keyword
+### 常用的列表方法
 
-**Changing items:  x[0] = 'z’**
+- **获取长度：** `len()` 函数
+- **访问元素：** 索引运算符 `[]`
+- **检查元素是否存在：** 使用 `in` 关键字
+- **修改元素：** `x[0] = 'z'`
+- **反转元素：** `reverse()`
+- **添加元素：** `append()`、`insert()`、`extend()`、`+` 运算符
+- **删除元素：** `pop()`、`del`、`remove()`、`clear()`
+- **其他：** `count()`、`index()`、`sum()`、`all()`、`any()`、`join()`
+- **函数式编程：** Python 3 还提供了 `map()`、`reduce()` 和 `filter()` 函数。
 
-**Reversing items:** `reverse()`
+**获取长度：**
 
-**Adding items:** `append()` , `insert()` , `extend()`, `+` operator 
-
-**Removing items:** `pop()` , `del` , `remove()`, `clear()` 
-
-**Others:** `count()` , `index()` , `sum()` , `all()` , `any()` ,
-
-join() 
-
-**For functional programming python3 also has** `map()`, `reduce()`, **and**  `filter()` **functions**.
-
-**Getting the length:** 
-
-Use  `len()` function to find the number of items in a list: 
+使用 `len()` 函数获取列表中的元素个数：
 
 ```python
-print(len([1, 2, 3])) # 3 items
-print(len(['12', '45'])) # 2 items
-print(len([1, 3.14, 'hello', True])) # 4 items
-print(len([])) # 0 items
+print(len([1, 2, 3])) # 3 个元素
+print(len(['12', '45'])) # 2 个元素
+print(len([1, 3.14, 'hello', True])) # 4 个元素
+print(len([])) # 0 个元素
 ```
 
-**Accessing items:** 
+**访问元素和切片：**
 
-1. Each item in a list has a unique index, **starting from 0**. So, the first item has index 0, the second item has index 1, and so on. You can refer to the items in a list by using the indexing operator `[]`
-2. Indexes call also be negative. The last item has index -1, the second last item has index -2, and so on.
-3. You can also use the indexing operator to get a *slice* of a list. The syntax for slicing is `list[begin:end]`, where `begin` is the start index and `end` is the end index. The `end`
- index is non-inclusive. (`x[0:3]` returns items with index 0 to 2)
-4. You can also use negative indices when slicing
-    1. If you don't specify a start index then it is assumed to be zero. If you don't specify an end index then it is assu\med to be the length of the list. If you don't specify either then the whole list is returned.
-5. Python allows you to add a third parameter to the slice to control the *step*. The syntax for slicing with a step is `list[begin:end:step]`, where `step` is an integer.
+1. 列表中的每个元素都有一个唯一的索引，**从 0 开始**。因此，第一个元素的索引为 0，第二个元素的索引为 1，依此类推。可以使用索引运算符 `[]` 来引用列表中的元素。
+2. 索引也可以是负数。最后一个元素的索引为 -1，倒数第二个元素的索引为 -2，依此类推。
+3. 还可以使用索引运算符获取列表的*切片*。切片的语法是 `list[begin:end]`，其中 `begin` 是起始索引，`end` 是结束索引。`end` 索引不包含在内。（`x[0:3]` 返回索引 0 到 2 的元素）
+4. 切片时也可以使用负索引
+   - 如果不指定起始索引，则默认为 0。如果不指定结束索引，则默认为列表的长度。如果两者都不指定，则返回整个列表。
+5. Python 允许在切片中添加第三个参数来控制*步长*。带步长的切片语法是 `list[begin:end:step]`，其中 `step` 是一个整数。
 
 ```python
-# 1
+# 索引
 x = ['a', 'b', 'c', 'd', 'e']
 print(x[0])# a
 print(x[3])# d
-# 2
+
+# 负index索引
 x = ['a', 'b', 'c', 'd', 'e']
 print(x[-1])# e
 print(x[-2])# d
-# 3
+
+# 切片，从开头到第三个元素
 x = ['a', 'b', 'c', 'd', 'e']
 print(x[0:3])# ['a', 'b', 'c']
-# 4
+
+# 切片，从第二个到倒数第二个元素。注意`end` 索引不包含在内
 x = ['a', 'b', 'c', 'd', 'e']
 print(x[1:-1])# ['b', 'c', 'd']
-# 5
+
+# 切片，缺少begin和end的情况
 x = ['a', 'b', 'c', 'd', 'e']
-print(x[:3])# ['a', 'b', 'c'] 与range一样，不包含最后一个索引值
+print(x[:3])# ['a', 'b', 'c'] 与 range 一样，不包含最后一个索引值
 print(x[1:])# ['b', 'c', 'd', 'e']
 print(x[:])# ['a', 'b', 'c', 'd', 'e']  # 切片整个列表时，结束值可以大于列表长度
-# 6
+
+# 切片，控制步长
 x = ['a', 'b', 'c', 'd', 'e']
-print(x[::2]) # Every second element
-print(x[::3]) # Every third element
-print(x[::-1]) # Every element in reverse
-print(x[::-2]) # Every second element in reverse
-# result for 6
+print(x[::2]) # 每隔一个元素
+print(x[::3]) # 每隔两个元素
+print(x[::-1]) # 反转所有元素
+print(x[::-2]) # 反转后每隔一个元素
+# 结果
 ['a', 'c', 'e']
 ['a', 'd']
 ['e', 'd', 'c', 'b', 'a']
@@ -975,22 +975,30 @@ print(x[::-2]) # Every second element in reverse
 
 >>> [1,2] + [1] + [36]
 [1, 2, 1, 36]
-
 ```
 
-**Checking for an item:**
+**检查元素是否存在：**
 
 ```python
 x = ['a', 'b', 'c', 'd', 'e']
 if 'c' in x:
-    print("'c' is in the list")# 'c' is in the list
+    print("'c' 在列表中")# 'c' 在列表中
 else:
-    print("'c' is not in the list")
+    print("'c' 不在列表中")
 ```
 
-**Changing items:**
+**查找元素索引**
 
-You can change the value of an item by referring to it using the indexing operator and then assigning it a value: 
+- 可以使用 `index()` 方法查找指定值第一次出现的索引。如果值不存在，Python 会引发 ValueError。
+
+```python
+x = [1, 3, 7, 8, 7, 5, 4, 6, 8, 5]
+print(x.index(7))# 2
+```
+
+**修改元素：**
+
+可以通过索引运算符引用元素，然后赋值来修改元素的值：
 
 ```python
 x = ['a', 'b', 'c', 'd', 'e']
@@ -998,9 +1006,9 @@ x[0] = 'z'
 print(x)# ['z', 'b', 'c', 'd', 'e']
 ```
 
-**Reversing items:**
+**反转元素：**
 
-You can reverse the order of items in a list by using the `reverse()`method:
+可以使用 `reverse()` 方法反转列表中元素的顺序：
 
 ```python
 x = ['dog', 'cat', 'mouse', 'horse', 'goat']
@@ -1008,12 +1016,11 @@ x.reverse()
 print(x)# ['goat', 'horse', 'mouse', 'cat', 'dog']
 ```
 
-**Adding items:**
+**添加元素：**
 
-- You can add an item to the end of a list by using the `append()` method:
+- 可以使用 `append()` 方法在列表末尾添加一个元素：
+  - 当append对象是列表时，这个列表将作为单个元素插入到现在的列表，形成列表嵌套
   
-    此函数可以完美地在一个列表中插入一个列表
-    
 
 ```python
 x = ['a', 'b', 'c', 'd', 'e']
@@ -1021,10 +1028,9 @@ x.append('f')
 print(x)# ['a', 'b', 'c', 'd', 'e', 'f']
 ```
 
-- You can insert an item at a specified index by using the `insert()` method:
+- 可以使用 `insert()` 方法在指定索引处插入一个元素：
+  - 同样可以在列表中插入列表
   
-    此函数有一个应用，可以在list中插入list
-    
 
 ```python
 x = ['a', 'b', 'c', 'd', 'e']
@@ -1032,10 +1038,9 @@ x.insert(2, 'x')
 print(x)# ['a', 'b', 'x', 'c', 'd', 'e']
 ```
 
-- You can extend a list with the items from another list by using the `extend()` method:
+- 可以使用 `extend()` 方法将另一个列表中的元素扩展到当前列表中：
+  - 与 append 的不同之处是：extend 要求的参数是列表，且插入的列表不是单独的元素，而是“粘合”到当前列表的末尾
   
-    与append的不同之处是：extend要求的变量是list。
-    
 
 ```python
 x = ['a', 'b', 'c', 'd', 'e']
@@ -1044,7 +1049,7 @@ x.extend(y)
 print(x)# ['a', 'b', 'c', 'd', 'e', 'x', 'y', 'z']
 ```
 
-- You can join two lists by using the `+` operator:
+- 可以使用 `+` 运算符连接两个列表：
 
 ```python
 x = ['a', 'b', 'c', 'd', 'e']
@@ -1052,10 +1057,10 @@ y = ['f', 'g', 'h']
 print(x + y)# ['a', 'b', 'c', 'd', 'e', 'f', 'g', 'h']
 ```
 
-**Removing items:**
+**删除元素：**
 
-- You can remove an item by index by using the  `()` method
-- if `pop()` isn't given an index then the last index will be removed, the removed element will be returned
+- 可以使用 `pop()` 方法通过索引删除元素
+- 如果 `pop()` 没有指定索引，则删除最后一个元素，被删除的元素会被返回
 
 ```python
 x = ['a', 'b', 'c', 'd', 'e']
@@ -1063,14 +1068,14 @@ print(x.pop(2))
 print(x)
 print(x.pop())
 print(x)
-# result 
+# 结果 
 c
 ['a', 'b', 'd', 'e']
 e
 ['a', 'b', 'd']
 ```
 
-- You can remove any item by its index with the `del` keyword:
+- 可以使用 `del` 关键字通过索引删除任意元素：
 
 ```python
 x = ['a', 'b', 'c', 'd', 'e']
@@ -1078,10 +1083,9 @@ del x[1]
 print(x)# ['a', 'c', 'd', 'e']
 ```
 
-- You can remove the first item with a given value by using the `remove()` method:
+- 可以使用 `remove()` 方法删除第一个匹配给定值的元素：
+  - remove 方法会先遍历列表找到元素，再执行删除
   
-    remove实例会先遍历列表找到元素，再执行去除
-    
 
 ```python
 x = ['a', 'b', 'c', 'd', 'e', 'c']
@@ -1089,7 +1093,7 @@ x.remove('c')
 print(x)# ['a', 'b', 'd', 'e', 'c']
 ```
 
-- You can remove all items from a list by using the `clear()` method:
+- 可以使用 `clear()` 方法删除列表中的所有元素：
 
 ```python
 x = ['a', 'b', 'c', 'd', 'e']
@@ -1097,98 +1101,27 @@ x.clear()
 print(x)# []
 ```
 
-**others:**
+**统计元素出现次数**
 
-- You can use the `count()` method to find the number of times a specified value appears in a list:
+- 可以使用 `count()` 方法统计指定值在列表中出现的次数：
 
 ```python
 x = [1, 3, 7, 8, 7, 5, 4, 6, 8, 5]
 print(x.count(7))# 2
 ```
 
-- You can use the `index()` method to find the index of the first occurrence of a value. If the value is not found then Python raises an ValueError.
+**计算列表所有元素之和**
 
-```python
-x = [1, 3, 7, 8, 7, 5, 4, 6, 8, 5]
-print(x.index(7))# 2
-```
+- 使用`sum()` 计算列表的总和。其可以接受浮点值。但如果列表包含字符串会报错。
 
-- `sum()` computes the sum of a list:
-  
-    接受浮点值。如果list包含字符串会报错。
-    
 
 ```python
 print(sum([1, 3, 7, 8, 7, 5, 4, 6, 8, 5]))# 54
 ```
 
-- `all()` returns `True` if `all` items evaluate to `True` using the `bool()` function.
+**列表排序**
 
-```python
-print(all([True, True, True]))# T
-print(all(['a', 'a', 'a']))# T
-print(all(['', 'a', 'b']))# F
-print(all([' ', 'a', 'b']))# T 注意空字符串布林值为False，只要有内容即为True，即使是空格。例子在布林章节
-```
-
-[](data:image/svg+xml;base64,PD94bWwgdmVyc2lvbj0iMS4wIiBlbmNvZGluZz0idXRmLTgiPz4NCjwhLS0gR2VuZXJhdG9yOiBBZG9iZSBJbGx1c3RyYXRvciAxNi4wLjQsIFNWRyBFeHBvcnQgUGx1Zy1JbiAuIFNWRyBWZXJzaW9uOiA2LjAwIEJ1aWxkIDApICAtLT4NCjwhRE9DVFlQRSBzdmcgUFVCTElDICItLy9XM0MvL0RURCBTVkcgMS4xLy9FTiIgImh0dHA6Ly93d3cudzMub3JnL0dyYXBoaWNzL1NWRy8xLjEvRFREL3N2ZzExLmR0ZCI+DQo8c3ZnIHZlcnNpb249IjEuMSIgaWQ9IkxheWVyXzEiIHhtbG5zPSJodHRwOi8vd3d3LnczLm9yZy8yMDAwL3N2ZyIgeG1sbnM6eGxpbms9Imh0dHA6Ly93d3cudzMub3JnLzE5OTkveGxpbmsiIHg9IjBweCIgeT0iMHB4Ig0KCSB3aWR0aD0iMTJweCIgaGVpZ2h0PSIxMnB4IiB2aWV3Qm94PSIwIDAgMTIgMTIiIGVuYWJsZS1iYWNrZ3JvdW5kPSJuZXcgMCAwIDEyIDEyIiB4bWw6c3BhY2U9InByZXNlcnZlIj4NCjxsaW5lIGZpbGw9Im5vbmUiIHN0cm9rZT0iIzAwMDAwMCIgc3Ryb2tlLW1pdGVybGltaXQ9IjEwIiB4MT0iOS4yMDMiIHkxPSIyLjc5NyIgeDI9IjIuNzk3IiB5Mj0iOS4yMDMiLz4NCjxsaW5lIGZpbGw9Im5vbmUiIHN0cm9rZT0iIzAwMDAwMCIgc3Ryb2tlLW1pdGVybGltaXQ9IjEwIiB4MT0iOS42MjUiIHkxPSI2LjM3NSIgeDI9IjYuMzc1IiB5Mj0iOS42MjUiLz4NCjwvc3ZnPg0K)
-
-- `any()` returns `True` if `any` items evaluate to `True` using the `bool()` function.
-
-```python
-print(any([False, True, True]))# T
-print(any(['a', 'a', 'a']))# T
-print(any(['', 'a', 'b']))# T
-print(any([False]))# F
-```
-
-[](data:image/svg+xml;base64,PD94bWwgdmVyc2lvbj0iMS4wIiBlbmNvZGluZz0idXRmLTgiPz4NCjwhLS0gR2VuZXJhdG9yOiBBZG9iZSBJbGx1c3RyYXRvciAxNi4wLjQsIFNWRyBFeHBvcnQgUGx1Zy1JbiAuIFNWRyBWZXJzaW9uOiA2LjAwIEJ1aWxkIDApICAtLT4NCjwhRE9DVFlQRSBzdmcgUFVCTElDICItLy9XM0MvL0RURCBTVkcgMS4xLy9FTiIgImh0dHA6Ly93d3cudzMub3JnL0dyYXBoaWNzL1NWRy8xLjEvRFREL3N2ZzExLmR0ZCI+DQo8c3ZnIHZlcnNpb249IjEuMSIgaWQ9IkxheWVyXzEiIHhtbG5zPSJodHRwOi8vd3d3LnczLm9yZy8yMDAwL3N2ZyIgeG1sbnM6eGxpbms9Imh0dHA6Ly93d3cudzMub3JnLzE5OTkveGxpbmsiIHg9IjBweCIgeT0iMHB4Ig0KCSB3aWR0aD0iMTJweCIgaGVpZ2h0PSIxMnB4IiB2aWV3Qm94PSIwIDAgMTIgMTIiIGVuYWJsZS1iYWNrZ3JvdW5kPSJuZXcgMCAwIDEyIDEyIiB4bWw6c3BhY2U9InByZXNlcnZlIj4NCjxsaW5lIGZpbGw9Im5vbmUiIHN0cm9rZT0iIzAwMDAwMCIgc3Ryb2tlLW1pdGVybGltaXQ9IjEwIiB4MT0iOS4yMDMiIHkxPSIyLjc5NyIgeDI9IjIuNzk3IiB5Mj0iOS4yMDMiLz4NCjxsaW5lIGZpbGw9Im5vbmUiIHN0cm9rZT0iIzAwMDAwMCIgc3Ryb2tlLW1pdGVybGltaXQ9IjEwIiB4MT0iOS42MjUiIHkxPSI2LjM3NSIgeDI9IjYuMzc1IiB5Mj0iOS42MjUiLz4NCjwvc3ZnPg0K)
-
-- join( ) statement **(重要列表操作)**
-    - If join() is applied to the empty string, then all those characters are “glued” together
-        - 常用于将列表转换成字符串，列表内容需为数字否则会报错。
-    
-    ```python
-    list_duplicate = [1,1,0,0,1,1,0,0,0,0,1,1]
-    a = ''.join(list_duplicate) # join接受一个序列或者一个生成器
-    
-    [str(symbol) for symbol in tape] # ['0', '0', '1', '1', '1', '0']
-    ''.join([str(symbol) for symbol in tape]) # '001110'
-    '+A+'.join([str(symbol) for symbol in tape]) # '0+A+0+A+1+A+1+A+1+A+0'
-    '|'.join([str(symbol) for symbol in tape]) # '0|0|1|1|1|0'
-    ```
-    
-- split( ) statement
-  
-    通过目标分隔符将字符串变成列表。
-    
-
-```jsx
-print('09.05.1998'.split('.')) # ['09', '05', '1998']
-
-y = 'The cat sat on the mat'
-print(y.split(' '))#['The', 'cat', 'sat', 'on', 'the', 'mat']
-z = '12:30:45'
-print(z.split(':'))#['12', '30', '45']
-
-# 如果分隔符前没有元素，会出现一个空值
-'aXaaXaaaXaaaXaaXaX'.split('a')
-['', 'X', '', 'X', '', '', 'X', '', '', 'X', '', 'X', 'X'] # 注意第一个元素
-```
-
-使用技巧：如果括号里什么都不填，默认分隔符还是空格，而且不管几个空格都会自动分割。
-
-```python
-words = 'we are  the      champine'
-word = words.spilt()
-print(word) # ['we', 'are', 'the', 'champine']
-```
-
-**Sorting lists**
-
-Basic sorting
-
-- You can sort the elements of a list by using the `sort()` method, which orders the items by comparing their values using the `<` operator.
+- 可以使用 `sort()` 方法对列表元素进行排序，该方法使用 `<` 运算符比较元素的值来确定顺序。
 
 ```python
 x = [1, 5, 4, 2, 3]
@@ -1198,10 +1131,10 @@ print(x)# [1, 2, 3, 4, 5]
 x = ['c', 'a', 'e', 'b', 'd']
 x.sort()
 print(x)# ['a', 'b', 'c', 'd', 'e']
-# 如果存在大写字母，则它排在小写字母之前，因为在ascii码表中，大写字母排位在前
+# 如果存在大写字母，则它排在小写字母之前，因为在 ASCII 码表中，大写字母排位在前
 ```
 
-- You can sort the elements in reverse order by passing the keyword argument `reverse=True:`
+- 可以通过传递关键字参数 `reverse=True` 进行降序排序：
 
 ```python
 x = [1, 5, 4, 2, 3]
@@ -1209,10 +1142,9 @@ x.sort(reverse=True)
 print(x)# [5, 4, 3, 2, 1]
 ```
 
-- You can also sort the list by using the function `sorted`:
-  
-    与x.sort()函数的区别是，sorted仅将结果存入变量中而不会改变原始list，上面的sort()会直接改变原list。
-    
+- 也可以使用 `sorted` 函数进行排序：
+  - 与 `x.sort()` 函数的区别是，`sorted` 仅将结果存入变量中而不会改变原列表，而 `sort()` 会直接改变原列表。
+
 
 ```python
 x = [1, 5, 4, 2, 3]
@@ -1225,25 +1157,25 @@ y = sorted(x, reverse=True)
 print(y)# [5, 4, 3, 2, 1]
 ```
 
-Sorting with a function
+**使用函数进行排序**
 
-- Suppose you have a list of words and you want to sort them by length. If you use the sort() method then you will get the wrong result - it will sort them alphabetically.
-- What you need to do is sort using a function that returns, for each item in the list, a value that you would like to sort the item by. In this case we want to sort by length, so we can use the len() function.
+- 假设有一个单词列表，想按长度排序。如果直接使用 sort() 方法，会得到错误的结果——它会按字母顺序排序。
+- 你需要做的是使用一个函数进行排序，该函数为列表中的每个元素返回一个你想要排序依据的值。在这种情况下，我们想按长度排序，所以可以使用 `len()` 函数。
 
 ```python
 x = ['dog', 'chicken', 'mouse', 'horse', 'goat', 'donkey']
 x.sort(key=len)
 print(x)# ['dog', 'goat', 'mouse', 'horse', 'donkey', 'chicken']
 
-# 长度相同的item，不改变其原有顺序
+# 长度相同的元素，不改变其原有顺序
 ```
 
-**Looping through lists**
+**遍历列表**
 
-- It is very common to loop through the items in a list one by one. You could access each element using its index - and use a `while` statement to go through the whole list. But it is better to use a `for` loop, which is custom-made for this kind of thing.
-- `break` and `continue` can also be used inside `for` loops.
+- 逐个遍历列表中的元素是很常见的操作。可以使用索引访问每个元素，并使用 `while` 语句遍历整个列表。但更好的方式是使用 `for` 循环，它正是为此类操作而设计的。
 
 ```python
+# while和for循环遍历
 vowels = ['a', 'e', 'i', 'o', 'u']
 i = 0
 while i < len(vowels):
@@ -1253,83 +1185,122 @@ while i < len(vowels):
 vowels = ['a', 'e', 'i', 'o', 'u']
 for v in vowels:
     print(v)# a e i o u
-
-vowels = ['a', 'e', 'i', 'o', 'u']
-# -----------------------------------------
-print('Everything before o:')
-for v in vowels:
-    if v == 'o':
-        break
-    print(v)
-
-print('Everything except o:')
-for v in vowels:
-    if v == 'o':
-        continue
-    print(v)
 ```
 
-**Enumerating**
+**枚举**
 
-Sometimes when we loop through a list we need to use the **index** of an item and its **value** both. We can do this by using the `enumerate()` function.  （这个函数把每个变量和其索引联系起来）
+有时在遍历列表时，需要同时使用元素的**索引**和**值**。可以通过 `enumerate()` 函数实现。（这个函数将每个变量与其索引关联起来）
 
 ```python
 vowels = ['a', 'e', 'i', 'o', 'u']
-for i, v in enumerate(vowels): # i index\ v variable
-	print('The vowel at index', i, 'is', v)
+for i, v in enumerate(vowels): # i 索引, v 变量
+	print('索引', i, '处的元音是', v)
 
-#The vowel at index 0 is a
-#The vowel at index 1 is e
-#The vowel at index 2 is i
-#The vowel at index 3 is o
-#The vowel at index 4 is u
+#索引 0 处的元音是 a
+#索引 1 处的元音是 e
+#索引 2 处的元音是 i
+#索引 3 处的元音是 o
+#索引 4 处的元音是 u
 ```
 
-### range (important)
 
-- 它会产生一个列表，从给定的第一个数开始，到给定的最后一个数之前结束，也就是说并不包括给定的最后一个数。
-- 可以自定义开始和结束的数值，以及步长，参考代码说明。
+
+### 列表进阶操作
+
+- `all()` 如果使用 `bool()` 函数计算时所有元素都为 `True`，则返回 `True`。
 
 ```python
-range(1,100,2):
-range(start,stop,[step]): # defult step = 1
-# 例如
+print(all([True, True, True]))# T
+print(all(['a', 'a', 'a']))# T
+print(all(['', 'a', 'b']))# F
+print(all([' ', 'a', 'b']))# T 注意空字符串布尔值为 False，只要有内容即为 True，即使是空格。例子在布尔值章节
+```
+
+- `any()` 如果使用 `bool()` 函数计算时有任意元素为 `True`，则返回 `True`。
+
+```python
+print(any([False, True, True]))# T
+print(any(['a', 'a', 'a']))# T
+print(any(['', 'a', 'b']))# T
+print(any([False]))# F
+```
+
+- `join()` 语句：将序列元素元素聚合变成字符串，在字符串上应用
+
+  - join 接受一个序列或者一个生成器
+  - 如果 `join()` 应用于空字符串，则所有字符被“粘合”在一起
+  - 列表内容需为字符串，否则会报错
+
+```python
+tape = [0, 0, 1, 1, 1, 0]
+str_tape = [str(symbol) for symbol in tape] # ['0', '0', '1', '1', '1', '0']
+
+''.join(str_tape) # '001110'
+'+A+'.join(str_tape) # '0+A+0+A+1+A+1+A+1+A+0'
+'|'.join(str_tape) # '0|0|1|1|1|0'
+```
+
+- `split()` 语句：通过指定的分隔符将字符串分割成列表，在字符串上应用
+
+```python
+print('09.05.1998'.split('.')) # ['09', '05', '1998']
+
+z = '12:30:45'
+print(z.split(':')) #['12', '30', '45']
+
+# 如果分隔符前没有元素，会出现一个空值
+'aXaaXaaaXaaaXaaXaX'.split('a')
+['', 'X', '', 'X', '', '', 'X', '', '', 'X', '', 'X', 'X'] # 注意第一个元素
+```
+
+如果括号里什么都不填，默认分隔符是空格，而且不管几个空格都会自动分割。
+
+```python
+words = 'we are  the      champine'
+word = words.split()
+print(word) # ['we', 'are', 'the', 'champine']
+```
+
+- **`range`函数**：它产生一个列表，从给定的起始数字开始，到给定的结束数字之前结束，即不包含给定的结束数字。
+- 可以自定义起始和结束数值，以及步长，参考代码说明。
+
+
+```python
+range(start,stop,[step]) # 默认 step = 1
+range(1,100,2)  # 从1到99，步长为2
+
+# 示例
 print(list(range(0,10,1)))# [0,1,2,3,4,5,6,7,8,9]
 ```
 
-### **List of lists**
 
-列表的组成元素也是列表
 
-- 可单独取出每个列表元素的值（例2）
+### 列表的其他应用
+
+**列表嵌套**
+
+列表的元素也是列，可以单独取出每个列表元素的值
 
 ```python
 numbers = [[1,2,3],[3,4,5],[6,7,8]]
 print(len(numbers)) #3
 print(numbers[0]) #[1,2,3]
+print(numbers[0][0]) #1
 
 numbers.reverse()
 print(numbers)#[[6, 7, 8], [3, 4, 5], [1, 2, 3]]
-#------------------------------------------------
-#例2
-numbers = [[1,2,3],[3,4,5],[5,6,7]]
-print(len(numbers[0])) #3
-print(numbers[0][0]) #1
-
-numbers[0].reverse()
-print(numbers[0]) #[3, 2, 1]
 ```
 
-### **Strings as lists**
+**字符串作为列表**
 
-- In Python we can think of a string as being a list of characters. We can access characters using indices, and we can get slices of strings.
+- 在 Python 中，可以将字符串视为字符列表。可以使用索引访问字符，也可以获取字符串的切片。
 
 ```python
 x = 'abcd'
 print(x[1]) #b
 ```
 
-- the result of the `[]` indexing operator always returns a string. Even on strings with a single element.
+- `[]` 索引运算符的结果始终返回一个字符串。即使对于单个字符的字符串也是如此。
 
 ```python
 x = 'a'
@@ -1338,39 +1309,32 @@ print(x[0] == x) #True
 print(type(x[0])) #<class 'str'>
 ```
 
-- The other major difference between strings and lists is that the values on a particular index cannot be reassigned.
+- 尽管字符串可以使用类似列表的索引，但是字符串是不可变的，不能通过索引重新赋值。
 
 ```python
-# Strings CANNOT be reassigned using the index
+# 字符串不能使用索引重新赋值
 x = 'abcd'
 x[1] = 'X'
 print(x)
 #TypeError: 'str' object does not support item assignment
 ```
 
-- **Slicing strings**
-  
-    The syntax we've seen for slicing lists will also work for strings
-    
-    ```python
-    y = 'abcdef'
-    print(y[1:3])
-    print(y[1:-2])
-    #bc
-    #bcd
-    ```
-    
-
-### **Files as lists**
-
-- **`readlines()` 函数读取**
-
-第一周关于读写文件的函数中，使用 `readline()` 单行读取， read()读取全部内容。`readlines()`
-
-是两者的折中：读取全部内容但逐行返回结果成为列表：
+- **字符串切片**：列表切片的语法同样适用于字符串
 
 ```python
-# Set up the file for reading
+y = 'abcdef'
+print(y[1:3])
+print(y[1:-2])
+#bc
+#bcd
+```
+
+**文件作为列表**
+
+- **`readlines()` 函数读取**： `readline()` 单行读取文件，`read()` 读取全部内容，而`readlines()` 是两者的折中：读取全部内容但逐行返回结果成为列表。
+
+```python
+# 设置用于读取的文件
 with open('myfile', 'w') as file:
     file.write('Line 1: Some content\n')
     file.write('Line 2: ...\n')
@@ -1379,13 +1343,11 @@ with open('myfile', 'w') as file:
 with open('myfile', 'r') as file:
     content = file.readlines()
     
-print(content) # Note that the newline characters are included in the lines that had them
+print(content) # 注意包含换行符的行会保留换行符
 # ['Line 1: Some content\n', 'Line 2: ...\n', 'Line 3: Last line']
 ```
 
-- **`writelines()` 函数写入**
-
-此函数可以一次写入多行内容。但注意给定的内容需为列表格式的字符串，且每行都应以换行符（\n)结尾，否则所有内容会写在同一行。
+- **`writelines()` 函数写入**：一次写入多行内容。但注意给定的内容需为列表格式的字符串，且每行都应以换行符`\n`结尾，否则所有内容会写在同一行。
 
 ```python
 lines = ['Line 1: The cat\n', 'Line 2: sat on\n', 'Line 3:', ' the mat']
@@ -1393,11 +1355,11 @@ lines = ['Line 1: The cat\n', 'Line 2: sat on\n', 'Line 3:', ' the mat']
 with open('myfile', 'w') as file:
     file.writelines(lines)
 
-# Open the file to see the result
+# 打开文件查看结果
 with open('myfile', 'r') as file:
     content = file.readlines()
     for line in content:
-        print(line) #若想消灭下结果中的空行，改为print(line,end=''),end=函数在W1基础函数有介绍
+        print(line) # 若想消除结果中的空行，改为 print(line, end='')
 #Line 1: The cat
 #
 #Line 2: sat on
@@ -1405,35 +1367,34 @@ with open('myfile', 'r') as file:
 #Line 3: the mat
 ```
 
-- 把文件作为列表处理
-
-Because processing files one line at a time is a very common task, Python allows you to use the `for` command to iterate through the lines of a file as if a file object were a list of lines. 
+- **将文件作为列表处理**：由于逐行处理文件是非常常见的任务，Python 允许使用 `for` 命令遍历文件的行，就像文件对象是一个行列表一样。
 
 ```python
-# Set up the file for reading
+# 设置用于读取的文件
 with open('myfile', 'w') as file:
     line_one = 'Line 1: Some content\n'
     line_two = 'Line 2: ...\n'
     line_three = 'Line 3: Last line'
     file.writelines([line_one, line_two, line_three])
     
-# Demonstrate using the for command to loop through the lines of a file
+# 演示使用 for 命令遍历文件的行
 with open('myfile', 'r') as file:
     for line in file:
         print(line)
         print(line.endswith('\n'))
 ```
 
-## 2. **Tuples（元组）**
 
-> 不可修改的列表，数据库基本概念
-> 
 
-**Tuple literals**
+## Tuple（元组）
 
-A tuple is a list that is *immutable*, which means that it cannot be modified.
+> 不可修改的列表，数据库的基本概念
 
-Tuple literals are like list literals, except you use round brackets rather than square brackets:
+**基本概念**
+
+元组是*不可变*的列表，意味着它不能被修改。
+
+元组字面量与列表字面量类似，区别在于使用圆括号而不是方括号：
 
 注意可以省去圆括号，数据依然会被识别为元组（见第五行）
 
@@ -1444,15 +1405,15 @@ Tuple literals are like list literals, except you use round brackets rather than
 
 (1, 3.14, 'a', True)
 
-()  #(the empty tuple)
+()  #（空元组）
 
-0,2,3,5  #如果将此行输出结果是：（0，2，3，5），依然是元组
+0,2,3,5  # 如果输出此行结果是：（0，2，3，5），依然是元组
 ```
 
-list的部分函数也适用于Tuple：
+list 的部分函数也适用于 Tuple：
 
-- `len()` 确定长度、
-- `in` 检查元素是否存在， `count` 元素数量计数
+- `len()` 确定长度
+- `in` 检查元素是否存在，`count` 元素数量计数
 
 ```python
 y = (1, 1, 2, 3, 5, 8)
@@ -1477,23 +1438,27 @@ print(x[1:3]) # 切出的序列依然是元组
 ```python
 x = (1, 2, 3)
 y = (4, 5, 6)
-z = x + y # Note this will give a tuple
+z = x + y # 注意这会得到一个元组
 print(z) # (1, 2, 3, 4, 5, 6)
 ```
 
 以及：
 
-- Use `for` to loop through the items
-- Use `sum`, `all`, and `any` to combine items of the appropriate type.
+- 使用 `for` 循环遍历元素
+- 使用 `sum`、`all` 和 `any` 对适当类型的元素进行组合
 
 - 但由于其不变性，一切修改指令都会报错，如赋值语句、append()、remove()、T.sort()。
 
 **属性和用法**
 
-- 元组可以被视为多维字面常量，其包含的各数值联系紧密。数值顺序很重要不可以更改，改变后的元组和原来的不同，如`('John', 'Smith')` and `('Smith', 'John')` are fundamentally different objects.
-- So, it is more sensible to view a tuple as a single, complex, object, rather than as a collection of smaller objects. This makes tuples ideal for representing data where there is a strong connection between the components and where it should be difficult for a programmer to alter one aspect independently of the others.
+- 元组可以被视为多维字面常量，其包含的各数值联系紧密。数值顺序很重要不可以更改，改变后的元组和原来的不同，如 `('John', 'Smith')` 和 `('Smith', 'John')` 是完全不同的对象。
+- 因此，将元组视为一个单一的、复杂的对象，而不是一组较小对象的集合更为合理。这使得元组非常适合表示那些组成部分之间有紧密联系、且程序员很难独立改变其中某一方面的数据。
 
-## 3. **Sets（集合）**
+
+
+
+
+## Set（集合）
 
 > set是一组无序无重复的数据，就像数学中集合的概念。set数据结构最大的作用就是去除重复的元素。
 > 
@@ -1595,8 +1560,6 @@ for vowel in {'a', 'e', 'i', 'o', 'u'}:
 
 - **Union of two sets （并集）**
 
-![Untitled](Principles%20of%20Programming(Python)/Untitled.png)
-
 You can get the union of two sets using either the `|` operator or the `union()` method:
 
 ```python
@@ -1609,8 +1572,6 @@ print(primes.union(evens))
 ```
 
 - **Intersection of two sets（交集）**
-
-![Untitled](Principles%20of%20Programming(Python)/Untitled%201.png)
 
 You can get the intersection of two sets using either the `&` operator or the `intersection()` method:
 
@@ -1649,7 +1610,7 @@ print(primes.difference(evens))
 - 由于python储存方式的不同，可能存在运行效率提升
 - 表明其属性的重要性
 
-## 4. **Dictionaries（字典）**
+## Dictionaries（字典）
 
 dict是另一种可变容器模型，且可存储任意类型对象。
 
