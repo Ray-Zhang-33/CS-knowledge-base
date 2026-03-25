@@ -9,6 +9,7 @@ print('The value is',10*2) # two arguments separated by ","
 print('test',end='')
 print('1111',end='')
 #test1111
+
 print(12,'Python',True.sep='-')
 #12-Python-True
 ```
@@ -650,20 +651,18 @@ if True:
    print('Hello') # 使用 5 个空格缩进
 ```
 
-提示：
+- 标准做法是使用 4 个空格进行缩进。
 
-1. 标准做法是使用 4 个空格进行缩进。
-
-2. `if` 后面的语句块必须至少包含一条语句。通常使用 `pass` 语句作为未完成代码的占位符——它是一个什么都不做的语句。
+- `if` 后面的语句块必须至少包含一条语句。通常使用 `pass` 语句作为未完成代码的占位符——它是一个什么都不做的语句。
 
 ```python
 if True:
 	pass # 代码块中必须至少有一条语句
 ```
 
-3. 如果在 if 语句块内部定义变量，那么该变量仅在执行该语句块时才会被定义。这可能会导致一些意想不到的错误。
+- 如果在 if 语句块内部定义变量，那么该变量仅在执行该语句块时才会被定义。这可能会导致一些意想不到的错误。
 
-4. 如果 `if` 代码块中只有一条语句，可以将其与头部放在同一行。`elif` 和 `else` 也同样适用。不要忘记冒号（“:”）。
+- 如果 `if` 代码块中只有一条语句，可以将其与头部放在同一行。`elif` 和 `else` 也同样适用。不要忘记冒号（“:”）。
 
 ```python
 number = int(input('你最喜欢的数字是多少？ '))
@@ -1273,6 +1272,61 @@ range(1,100,2)  # 从1到99，步长为2
 print(list(range(0,10,1)))# [0,1,2,3,4,5,6,7,8,9]
 ```
 
+**List comprehension（列表推导式）**
+
+列表推导式（list comprehension）提供了一种优雅的生成列表的方法，能用一行代码代替十几行代码，而且不损失任何可读性。**而且，性能还快很多很多。**列表解析是Python迭代机制的一种应用。是一个将一个列表（实际上是任意可迭代对象）转换成另一个列表的工具。在转换时，每个元素都可以按照某个条件被包含在新的列表中，并根据需要做出一些变换。
+
+普通的生成列表方式：
+
+```python
+x = range(5)
+y_list = []
+y_set = set()
+y_dict = {}
+
+for z in x:
+    y_list.append(z*z-z)
+    y_set.add(z*z-z)
+    y_dict[z] = z*z-z
+    
+print(y_list)
+print(y_set)
+print(y_dict)
+#[0, 0, 2, 6, 12]
+#{0, 2, 12, 6}
+#{0: 0, 1: 0, 2: 2, 3: 6, 4: 12}
+```
+
+使用列表推导式的方式：
+
+`new_list = [expression_for_member for member in *iterable/* if *condition*]`
+
+- *expresion_for_member*是表达式
+- *member*是可迭代的对象或值
+- *iterable*是list, set, 序列生成器或可以一次返回其元素的任何其他对象
+- if 是过滤条件
+
+```python
+x = range(5)
+
+y_list = [z*z-z for z in x] #z*z-z 是表达式，z是member，x=range(5)是循环对象
+y_set = {z*z-z for z in x}
+y_dict = {z: z*z-z for z in x}
+
+print(y_list)
+print(y_set)
+print(y_dict)
+#[0, 0, 2, 6, 12]
+#{0, 2, 12, 6}
+#{0: 0, 1: 0, 2: 2, 3: 6, 4: 12}
+```
+
+```python
+>>> my_list = [a * 2 for a in range(5) if a > 0] #限制member大于0
+>>> my_list
+[2, 4, 6, 8]
+```
+
 
 
 ### 列表的其他应用
@@ -1392,11 +1446,9 @@ with open('myfile', 'r') as file:
 
 **基本概念**
 
-元组是*不可变*的列表，意味着它不能被修改。
+元组字的表达式与列表类似，区别在于使用圆括号而不是方括号。元组是*不可变*的列表，声明后不能修改。
 
-元组字面量与列表字面量类似，区别在于使用圆括号而不是方括号：
-
-注意可以省去圆括号，数据依然会被识别为元组（见第五行）
+语法上，省略圆括号依然会被识别为元组
 
 ```python
 (2, 4, 6, 8)
@@ -1451,170 +1503,161 @@ print(z) # (1, 2, 3, 4, 5, 6)
 
 **属性和用法**
 
-- 元组可以被视为多维字面常量，其包含的各数值联系紧密。数值顺序很重要不可以更改，改变后的元组和原来的不同，如 `('John', 'Smith')` 和 `('Smith', 'John')` 是完全不同的对象。
-- 因此，将元组视为一个单一的、复杂的对象，而不是一组较小对象的集合更为合理。这使得元组非常适合表示那些组成部分之间有紧密联系、且程序员很难独立改变其中某一方面的数据。
-
-
+- 元组可以被视为多维常量，其包含的各数值联系紧密。数值的顺序很重要不可以更改，改变后的元组和原来的不同，如 `('John', 'Smith')` 和 `('Smith', 'John')` 是完全不同的对象。
+- 所以将元组视为一个单一的、复杂的对象，而不是一组较小对象的集合更为合理。这使得元组非常适合表示那些组成部分之间有紧密联系、且程序员很难独立改变其中某一方面的数据。
 
 
 
 ## Set（集合）
 
-> set是一组无序无重复的数据，就像数学中集合的概念。set数据结构最大的作用就是去除重复的元素。
-> 
+  > set 是一组无序且不重复的数据，就像数学中的集合概念。set 数据结构最大的作用就是去除重复的元素。
 
-**Set literals**
+  **基本概念**
 
-Set literals are like list literals, except you use curly brackets rather than square brackets:
+  集合的表达式与类似，只是使用花括号而不是方括号：
 
-- {2, 4, 6, 8}
-- {'cat', 'mouse', dog'}
-- {1, 3.14, 'a', True}
-- set() 空集合
-    - {} 空括号默认是字典，所以创建空集合时必须用set（）
+  - `{2, 4, 6, 8}`
+  - `{'cat', 'mouse', 'dog'}`
+  - `{1, 3.14, 'a', True}`
+  - `set()` ：创建空集合
+    - `{}`空花括号默认是字典，所以创建空集合时必须使用 `set()`
 
-**Unordered and unique**
+  **无序且唯一**
 
-- 由于它的无序性，集合不能像列表一样被索引
+  - 由于它的无序性，集合不能像列表一样被索引
+
+  ```python
+  x = {'cat', 'mouse', 'dog'}
+  print(x[0]) # 报错
+  ```
+
+  - 同样由于它的无序性，无法确定 Python 排列元素的顺序
+
+  ```python
+  vowels = {'a', 'e', 'i', 'o', 'u'}
+  print(vowels)
+  # {'e', 'i', 'a', 'o', 'u'}
+  ```
+
+  - 由于元素不会重复，包含多个重复元素时只有第一个保留，其余忽略
+
+  ```python
+  x = {'cat', 'mouse', 'dog', 'cat', 'cat'}
+  print(x) # {'mouse', 'cat', 'dog'}
+  ```
+
+  **通过函数处理**
+
+  - 可以通过 `len()` 获取长度、`in` 检查元素是否存在
+  - 也可以通过 for 循环遍历，但如上所述，循环的顺序是不确定的
+
+  ```python
+  for vowel in {'a', 'e', 'i', 'o', 'u'}:
+      print(vowel.upper()) # U O A E I（顺序不定）
+  ```
+
+**增加与删除**
+
+- 添加单个元素
 
 ```python
-x = {'cat', 'mouse', 'dog'}
-print(x[0]) # Error
+vowels = set()
+vowels.add('a')
+vowels.add('e')
+vowels.add('e') # 不会报错，只是不会被添加
+print(vowels) # {'a', 'e'}
 ```
 
-- 同样由于它的无序性，无法确定python排列元素的顺序
+- 添加多个元素
+
+```python
+vowels = set()
+vowels.update('a', 'e')
+print(vowels) # {'e', 'a'}
+```
+
+- 删除元素
+
+  可以使用集合的 `remove()` 或 `discard()` 方法删除元素。如果元素不在集合中，使用 `remove()` 会报错，但使用 `discard()` 不会：
 
 ```python
 vowels = {'a', 'e', 'i', 'o', 'u'}
+vowels.remove('a')
 print(vowels)
-# {'e', 'i', 'a', 'o', 'u'}
+vowels.discard('f') # 不会报错
+print(vowels)
+vowels.remove('f') # 会在此行报错
 ```
 
-- 由于不会重复，包含多个重复元素时只有第一个保留其余忽略
+- 可以使用集合的 `clear()` 方法清空所有元素：
 
 ```python
-x = {'cat', 'mouse', 'dog', 'cat', 'cat'}
-print(x)# {'mouse', 'cat', 'dog'}
+vowels = {'a', 'e', 'i', 'o', 'u'}
+vowels.clear()
+print(vowels) # set()
 ```
 
-**通过函数处理**
+  **多集合操作**
 
-- 同样
-- 可以通过`len()` 确定长度、`in` 检查元素是否存在
-- 也可以通过For循环，但如上所述，不确定循环的顺序
+  - **并集**
 
-```python
-for vowel in {'a', 'e', 'i', 'o', 'u'}:
-    print(vowel.upper()) # UOAEI
-```
+  可以使用 `|` 运算符或 `union()` 方法获取两个集合的并集：
 
-- 增加与删除
-    - Adding items
-    
-    ```python
-    vowels = set()
-    vowels.add('a')
-    vowels.add('e')
-    vowels.add('e') # No error, just not added
-    print(vowels)# {'a', 'e'}
-    ```
-    
-    - Adding multiple items
-    
-    ```python
-    vowels = set()
-    vowels.update('a', 'e')
-    print(vowels)# {'e', 'a'}
-    ```
-    
-    - Removing items
-      
-        You can remove items from a set using the set's `remove()` or `discard()` methods. If the item is not in the set then using `remove()` will cause an error, but using `discard()` will not:
-        
-    
-    ```python
-    vowels = {'a', 'e', 'i', 'o', 'u'}
-    vowels.remove('a')
-    print(vowels)
-    vowels.discard('f') # No error
-    print(vowels)
-    vowels.remove('f') # 会在此行报Error 
-    ```
-    
-    - You can remove all items from a set by using the set's `clear()` method:
-    
-    ```python
-    vowels = {'a', 'e', 'i', 'o', 'u'}
-    vowels.clear()
-    print(vowels)# set()
-    ```
-    
-    - 上述remove方式，在元素不存在时会报错，而使用`discard()`则不会
-    
-    ```python
-    vowels.discard('a')
-    ```
-    
+  ```python
+  evens = {2, 4, 6, 8}
+  primes = {2, 3, 5, 7}
+  print(evens | primes)
+  print(evens.union(primes))
+  print(primes.union(evens))
+  # {2, 3, 4, 5, 6, 7, 8} 2 重复仅保留一个
+  ```
 
-**多集合操作**
+  - **交集**
 
-- **Union of two sets （并集）**
+  可以使用 `&` 运算符或 `intersection()` 方法获取两个集合的交集：
 
-You can get the union of two sets using either the `|` operator or the `union()` method:
+  ```python
+  evens = {2, 4, 6, 8}
+  primes = {2, 3, 5, 7}
+  print(evens & primes)
+  print(evens.intersection(primes))
+  print(primes.intersection(evens))
+  # {2}
+  ```
 
-```python
-evens = {2, 4, 6, 8}
-primes = {2, 3, 5, 7}
-print(evens | primes)
-print(evens.union(primes))
-print(primes.union(evens))
-# {2, 3, 4, 5, 6, 7, 8} 2重复仅保留一个
-```
+  - **差集**
 
-- **Intersection of two sets（交集）**
+  可以使用 `-` 运算符或 `difference()` 方法获取两个集合的差集：
 
-You can get the intersection of two sets using either the `&` operator or the `intersection()` method:
+  ```python
+  evens = {2, 4, 6, 8}
+  primes = {2, 3, 5, 7}
+  print(evens - primes)
+  print(evens.difference(primes))
+  print(primes - evens)
+  print(primes.difference(evens))
+  # {8, 4, 6}
+  # {8, 4, 6}
+  # {3, 5, 7}
+  # {3, 5, 7}
+  ```
 
-```python
-evens = {2, 4, 6, 8}
-primes = {2, 3, 5, 7}
-print(evens & primes)
-print(evens.intersection(primes))
-print(primes.intersection(evens))
-# {2}
-```
+  **集合相比于列表的特点**
 
-- **Difference between two sets**
+  - 独有的集合操作指令 union / intersection 等
+  - 保证存储的元素独一无二且无序
+  - 基于哈希表（hash table）实现， 可以视为是只有键没有值的dict
+    - 添加、删除、查找元素的平均时间复杂度为O(1)
+    - **元素必须可哈希**：set 中的元素必须是不可变类型（数字、字符串、元组等），因为需要计算哈希值
 
-![Untitled](Principles%20of%20Programming(Python)/Untitled%202.png)
 
-You can get the difference between two sets using either the `-` operator or the `difference()` method:
 
-```python
-evens = {2, 4, 6, 8}
-primes = {2, 3, 5, 7}
-print(evens - primes)
-print(evens.difference(primes))
-print(primes - evens)
-print(primes.difference(evens))
-#{8, 4, 6}
-#{8, 4, 6}
-#{3, 5, 7}
-#{3, 5, 7}
-```
 
-**相比于列表的优点**
-
-- 独有集合操作指令union\intersection
-- 保证存有的元素独一无二且无序
-- 由于python储存方式的不同，可能存在运行效率提升
-- 表明其属性的重要性
-
-## Dictionaries（字典）
+## Dictionary（字典）
 
 dict是另一种可变容器模型，且可存储任意类型对象。
 
-- 字典的每个键值 (`key=>value`) 对用冒号 (**:**) 分割，每个对之间用逗号 (**,**) 分割，整个字典包括在花括号 (**`{}`)** 中
+- 字典的每个键值 (key => value) 对，用冒号 `:`分割，每个对之间用逗号 `,` 分割，整个字典包括在花括号 `{}` 中
 
 ```python
 scores = {
@@ -1626,9 +1669,9 @@ scores = {
 print(scores)# {'Alice': 0, 'Bob': 1, 'Eve': 2, 'Mallory': 3}
 ```
 
-- 在python3.7之后的版本中字典是有序的，之前版本是无序的
-- 键和数值可以是任意类型，键值和数值各自也不需要是同一种类型。不过好的编程习惯是保持类型一致。
-    - 列表的键必须是不可变类型如单个数值变量、元组，如不可以是列表
+- 在Python3.7之后的版本中字典是有序的，之前版本是无序的
+- 键必须是**可哈希的（hashable）**类型：数字、字符串、元组等，列表、字典、集合、可变元素构成的元组可以作为键值。
+- 值可以是任意类型，键和数各自也不需要是同一种类型。不过好的编程习惯是保持类型一致。
 
 ```python
 dictionary = {
@@ -1641,30 +1684,29 @@ print(dictionary)
 # {1: 'one', 'two': 2, 3: 3}
 ```
 
-- **键必须是唯一不重复的**，但值则不必。（many-one relationship）
-  
-    如果存在重复的键值，只有最后一个会被保存
+- **键必须是唯一不重复的**，但值则不必。（类似于数据库ER模型中的many-one relationship）
+  - 如果存在重复的键值，只有最后一个会被保存
     
 
-```jsx
+```python
 scores = {
     'Alice': 1,
     'Bob': 1
 }
 
-print(scores)
+print(scores)  # {Alice': 1,'Bob': 1}
 
 scores = {
     'Alice': 0,
     'Alice': 1
 }
 
-print(scores)
+print(scores)  # {Alice': 1}
 ```
 
 - **索引**
 
-通过键值检索对应数值，键值不必须为整数型数字（可以是字符）。
+通过键检索对应值。
 
 ```python
 scores = {
@@ -1673,7 +1715,7 @@ scores = {
 	'Eve': 2,
 	'Mallory': 3,
 }
-print(scores['Alice'])# 0
+print(scores['Alice'])  # 0
 ```
 
 - **更新数值**
@@ -1692,10 +1734,7 @@ scores['Alice'] += 1
 print(scores)# {'Alice': 1, 'Bob': 900, 'Eve': 2, 'Mallory': 3}
 ```
 
-- **更快更方便创建字典的方法**
-  
-    构造函数 dict() 可以直接从键值对序列中构建字典
-    
+- **更快更方便创建字典的方法**：构造函数 `dict()` 可以直接从键值对序列中构建字典
 
 ```python
 >>> dict([('Runoob', 1), ('Google', 2), ('Taobao', 3)])
@@ -1708,7 +1747,7 @@ print(scores)# {'Alice': 1, 'Bob': 900, 'Eve': 2, 'Mallory': 3}
 {'Runoob': 1, 'Google': 2, 'Taobao': 3}
 ```
 
-- **删除**
+**删除**
 
 同样与列表类似：注意键值和数值会一同删掉
 
@@ -1723,111 +1762,124 @@ del scores['Bob']
 print(scores)# {'Alice': 0, 'Eve': 2, 'Mallory': 3}
 ```
 
-- **迭代**
-    - 与列表相同的方式： (只能打印键值）
-    
-    ```python
-    scores = {
-    	'Alice': 0,
-    	'Bob': 1,
-    	'Eve': 2,
-    	'Mallory': 3,
-    }
-    for key in scores:
-    	print(key)
-    #Alice
-    #Bob
-    #Eve
-    #Mallory
-    ```
-    
-    - 也可以循环打印数值通过value()函数
-    
-    ```python
-    for x in thisdict.values():
-      print(x)
-    ```
-    
-    - 针对于字典的方式： (打印键值和数值）
-    
-    ```python
-    scores = {
-    	'Alice': 0,
-    	'Bob': 1,
-    	'Eve': 2,
-    	'Mallory': 3,
-    }
-    for key, value in scores.items():
-    	print(key, value)
-    #Alice 0
-    #Bob 1
-    #Eve 2
-    #Mallory 3
-    ```
-    
-- **get()函数获取值**
-  
-    语法：
-    
-    ```
-    dict.get(key[, value])
-    ```
-    
-    - key -- 字典中要查找的键。
-    - value -- 可选，如果指定键的值不存在时，返回该默认值。
-    - 返回键对应的值，键不存在不会报错，返回默认值none或者设置的默认值
-    
-    ```python
-    tinydict = {'Name': 'Runoob', 'Age': 27}
-    print ("Age : %s" %  tinydict.get('Age')) # 27
-    print ("Sex : %s" %  tinydict.get('Sex')) # 没有设置 Sex，也没有设置默认的值，输出 None 
-    print ('Salary: %s' % tinydict.get('Salary', 0.0))# 没有设置 Salary，输出默认的值  0.0
-    ```
-    
-    - get() 方法 Vs dict[key] 访问元素区别
-        - **get(key)** 方法在 key（键）不在字典中时，可以返回默认值 **None** 或者设置的默认值。
-        - **dict[key]** 在 key（键）不在字典中时，会触发 **KeyError** 异常。
-    - 对于嵌套字典的使用方法：
-      
-        ```python
-        tinydict = {'RUNOOB' : {'url' : 'www.runoob.com'}}
-        
-        res = tinydict.get('RUNOOB', {}).get('url')
-        print("RUNOOB url 为 :  %s" % str(res)) # RUNOOB url 为 :  www.runoob.com
-        ```
-        
+**迭代**
 
-**字典属性**
-
-- 列表、元组、集合代表一组数据，字典代表键和数据之间的映射关系，常用于需要不断调整索引值来对应两个列表的情况
-- 多键可以同值，但是单键最多连接一个值。若需要单键对应多值，可以在 键-值对 中使用列表作为值
-- 以索引值为键值的情况下，列表也可视为字典。但是在增删元素时其索引值并不恒定，而字典的数值变动不影响键值。两种方式各有优缺点
-
-## 5. **Converting between lists, tuples, sets and dictionaries**
-
-- 使用the `list()`, `tuple()`, `set()` 函数在前三种数据类型之间切换：
+与列表相同的方式： (只能打印键）
 
 ```python
+scores = {
+  'Alice': 0,
+  'Bob': 1,
+  'Eve': 2,
+  'Mallory': 3,
+}
+for key in scores:
+  print(key)
+
+  #Alice
+#Bob
+#Eve
+#Mallory
+```
+
+也可以通过`value()`函数打印值
+
+```python
+for x in thisdict.values():
+  print(x)
+```
+
+使用`items()`函数同时打印键和值
+
+
+```python
+scores = {
+	'Alice': 0,
+	'Bob': 1,
+	'Eve': 2,
+	'Mallory': 3,
+}
+for key, value in scores.items():
+	print(key, value)
+#Alice 0
+#Bob 1
+#Eve 2
+#Mallory 3
+```
+
+**比普通索引更好的获取字典值的方式**
+
+使用`get()`函数获取值
+
+```
+dict.get(key[, value])
+```
+
+- key：字典中要查找的键。
+- value：可选，指定键的值不存在时的默认值。
+
+功能与与普通索引一样，返回键对应的值。不同之处是键不存在的话不会报错，返回默认值none或者设置的默认值
+
+```python
+tinydict = {'Name': 'Runoob', 'Age': 27}
+print ("Age : %s" %  tinydict.get('Age')) # 27
+print ("Sex : %s" %  tinydict.get('Sex')) # 没有设置 Sex，也没有设置默认的值，输出 None 
+print ('Salary: %s' % tinydict.get('Salary', 0.0))# 没有设置 Salary，输出默认的值  0.0
+```
+
+对于嵌套字典的使用方法：
+
+```python
+tinydict = {'RUNOOB' : {'url' : 'www.runoob.com'}}
+
+res = tinydict.get('RUNOOB', {}).get('url')
+print("RUNOOB url 为 :  %s" % str(res)) # RUNOOB url 为 :  www.runoob.com
+```
+
+**字典的属性**
+
+- 基于哈希表（hash table）实现，而且它的实现非常高效和精妙
+  - 查找、插入、删除的平均时间复杂度都是 **O(1)**
+
+- **在Python 3.6 之前：**使用传统的哈希表结构，不保留插入顺序，内存利用率相对较低
+- **在Python 3.6+（尤其是 3.7 正式采用）**
+  - 采用了紧凑的哈希表实现，内存占用减少 20-25%
+  - 保留了插入顺序（在3.7 成为语言规范）
+  - 迭代速度更快
+- 列表、元组、集合代表一组数据，字典代表键和数据之间的映射关系，常用于需要不断调整索引值来对应两个列表的情况
+- 多个键的值可以相同。若需要单键对应多值时，可以在键值对中使用列表作为值
+- 以列表的索引作为键的情况下，列表也可视为字典，不过在增删元素时其索引值并不恒定。
+
+
+
+## 转换数据结构
+
+- 使用`list()`, `tuple()`, `set()` 函数在三种数据类型之间切换：
+
+```python
+# 列表转其他
 x = [1, 1, 1, 2, 3, 4, 5]
 print(tuple(x))
 print(set(x))
+#(1, 1, 1, 2, 3, 4, 5)
+#{1, 2, 3, 4, 5}
 
+# 集合转其他
 x = { 1, 2, 3 }
 print(list(x))
 print(tuple(x))
+#[1, 2, 3]
+#(1, 2, 3)
 
+# 元组转其他
 x = (1, 2, 3)
 print(list(x))
 print(set(x))
-#(1, 1, 1, 2, 3, 4, 5)
-#{1, 2, 3, 4, 5}
-#[1, 2, 3]
-#(1, 2, 3)
 #[1, 2, 3]
 #{1, 2, 3}
 ```
 
-- 将字典以列表形式打印时，仅会返回键值。若想同时返回键-值，使用items()函数：
+- 将字典以列表形式打印时，仅会返回键。若想同时返回键值，使用`items()`函数：
 
 ```python
 scores = {
@@ -1846,7 +1898,7 @@ print(list(scores.items()))
 #[('Alice', 0), ('Bob', 1), ('Eve', 2), ('Mallory', 3)]
 ```
 
-- dict()函数可以将列表形式的键-值对转换为字典：
+- `dict()`函数可以将列表形式的键 - 值对转换为字典：
 
 ```python
 # A list of tuples can also be converted to a dictionary
@@ -1863,75 +1915,13 @@ print(scores_dict.items())
 #dict_items([(1, 'A'), (2, 'B')])
 ```
 
-## 6. **List comprehension（**列表推导式）
 
-> 列表推导式（list comprehension）提供了一种优雅的生成列表的方法，能用一行代码代替十几行代码，而且不损失任何可读性。**而且，性能还快很多很多。**列表解析是Python迭代机制的一种应用。是一个将一个列表（实际上是任意可迭代对象）转换成另一个列表的工具。在转换时，每个元素都可以按照某个条件被包含在新的列表中，并根据需要做出一些变换。
-> 
-- 普通的生成列表方式：
 
-```python
-x = range(5)
-y_list = []
-y_set = set()
-y_dict = {}
+# 代码模块化
 
-for z in x:
-    y_list.append(z*z-z)
-    y_set.add(z*z-z)
-    y_dict[z] = z*z-z
-    
-print(y_list)
-print(y_set)
-print(y_dict)
-#[0, 0, 2, 6, 12]
-#{0, 2, 12, 6}
-#{0: 0, 1: 0, 2: 2, 3: 6, 4: 12}
-```
-
-- 使用列表推导式的方式：
-    - 语法：new_list = [*expression_for_member* for *member* in *iterable/* if *condition*]
-        - 1.*expresion_for_member*是表达式
-        - 2. *member*是可迭代的对象或值
-        - 3. *iterable*是一 list, set, 序列生成器或可以一次返回其元素的任何其他对象
-        - 4. if 是过滤条件
-
-```python
-x = range(5)
-
-y_list = [z*z-z for z in x] #z*z-z 是表达式，z是member，x=range(5)是循环对象
-y_set = {z*z-z for z in x}
-y_dict = {z: z*z-z for z in x}
-
-print(y_list)
-print(y_set)
-print(y_dict)
-#[0, 0, 2, 6, 12]
-#{0, 2, 12, 6}
-#{0: 0, 1: 0, 2: 2, 3: 6, 4: 12}
-```
-
-```python
->>> my_list = [a * 2 for a in range(5) if a > 0] #限制member大于0
->>> my_list
-[2, 4, 6, 8]
-```
-
-```python
-a=[1,2,3,4]
-b=[4,5,6,7]
-[i*j for i,j in zip(a,b)]
-```
-
-> 补充：zip()函数将对象中对位元素打包成元组。如果元素数量不一致，则返回列表长度与最短对象相同。python3.0版本*zip() 返回的是一个对象。如需展示列表，需手动 list() 转换*
-> 
-
-# 三. 代码模块化
-
-> 程序模块化可以将复杂的程序分解成小块，使其更易于理解、方面维护代码（包括易于隔离、修改问题代码）。同时，利于代码重复使用（减少犯错机会、强调项目各部分的联系和整体设计、以及令更新代码更简单（只改一处））。
-> 
-
+> 程序模块化可以将复杂的程序分解成小块，使其更易于理解、方便维护代码，包括易于隔离、修改问题代码。同时，利于代码重复使用，减少犯错机会、强调项目各部分的联系和整体设计、以及令更新代码更简单（只需要改一处）。
+>
 > Python提供多种促进程序模块化的结构：function, objects, libraries.
-> 
 
 ## 1.**Creating functions**
 
@@ -3111,8 +3101,6 @@ f(1)
 要得到自然数n以内的全部素数，必须把不大于根号n的所有素数的倍数剔除，剩下的就是素数。
 
 推导：
-
-![Untitled](Principles%20of%20Programming(Python)/Untitled%203.png)
 
 （黄色部分）所以，如果n可以被一个数整除，那么其中一个数一定小于等于n开方，另一个大于等于n的开方。如果n本身是素数，那么这两个数就是1和n本身。
 
