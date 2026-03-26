@@ -1921,208 +1921,187 @@ print(scores_dict.items())
 
 > 程序模块化可以将复杂的程序分解成小块，使其更易于理解、方便维护代码，包括易于隔离、修改问题代码。同时，利于代码重复使用，减少犯错机会、强调项目各部分的联系和整体设计、以及令更新代码更简单（只需要改一处）。
 >
-> Python提供多种促进程序模块化的结构：function, objects, libraries.
+> Python提供多种促进程序模块化的结构：函数（function）、对象（objects）、库（libraries）。
 
-## 1.**Creating functions**
 
-- **def 函数**
+
+## 函数（function）
+
+### 基本使用
+
+- **定义函数**
 
 ```python
 def say_hello():
     print('Hello')
+
 say_hello() # Hello
 ```
 
-在A函数内嵌入B函数，呼叫A的时候B可以被运行，但是不能在一个函数内定义另一个函数
+在一个函数内调用另一个函数时，被调用的函数会被执行运行。
 
-- **add parameters**
+- **添加参数**
 
 ```python
-
 def say_hello(name):
 	print('Hello,', name)
     
-say_hello('James')#Hello, James
+say_hello('James') # Hello, James
 ```
 
-运行时输入的变量数要和定义的相同，否则报错
+运行时输入的变量数要和定义的相同，否则会报错。
 
-- **Adding default values**
+- **添加默认值**
 
 ```python
 def say_hello(name = 'James'):
 	print('Hello,', name)
-say_hello() # The default value will be used
-say_hello('Sarah') # The default value will not be used
-#output
-	#Hello, James
-	#Hello, Sarah
---------------------------------
+
+say_hello() # 将使用默认值
+say_hello('Sarah') # 将不使用默认值
+# 输出
+# Hello, James
+# Hello, Sarah
+```
+
+```python
+# 使用none类型标明是否有参数传入
 def say_hello(name = None):
     if name is None:
         print('No name was provided')
     else:
         print('Hello,', name)
+
 say_hello()
 say_hello('Sarah')
-#output
-	#No name was provided
-	#Hello, Sarah
+
+# 输出
+# No name was provided
+# Hello, Sarah
 ```
 
-无输入则默认输入是缺省值，防止报错。可以将默认值定义为none来标明是否有值输入。
+无输入则默认输入是缺省值，防止报错。可以将默认值定义为 `None` 来标明是否有值输入。
 
-注意尽可能不要将可变类型（如列表，字典）作为函数的默认参数，调用函数时会改变默认值。正确的方式是默认参数定义为None，在函数中判断如果不给参数就将none替换为想要要定义的值。
+注意尽可能不要将可变类型（如列表、字典）作为函数的默认参数，调用函数时可能会改变默认值。正确的方式是默认参数定义为 `None`，在函数中判断如果不给参数就将 `None` 替换为想要定义的值。
 
-- **Returning values**
+- **返回值**
 
 ```python
 def sum(x, y):
     return x + y
 
-print(sum(1, 2))#3
-------------------------------
-def sum(x, y):
-    return x + y
-    print('Test') # Will not be executed
-    
-print(sum(1, 2))#3
+print(sum(1, 2)) # 3
 ```
 
-注意return指令会终止函数块的运行，所以return之后的代码不会被执行
+```python
+def sum(x, y):
+    return x + y
+    print('Test') # return之后的语句将不会被执行
+    
+print(sum(1, 2)) # 3
+```
 
-利用这个特性，可以在函数内将return 放入if 内来形成两种路径
+注意 `return` 指令会终止函数块的运行，所以 `return` 之后的代码不会被执行。利用这个特性，可以在函数内将 `return` 放入 `if` 语句内来形成两种路径。
+
+用逗号分隔可以返回多个值：
 
 ```python
 def ends(string):
     first_char = string[0]
     last_char = string[-1]
     return first_char, last_char
-print(ends('Australia'))#('A', 'a')
-print(ends('Australia')[0])#A
-print(ends('Australia')[1])#a
+
+print(ends('Australia')) # ('A', 'a')
+print(ends('Australia')[0]) # A
+print(ends('Australia')[1]) # a
 ```
 
-用逗号分隔可以返回多个值
-
-- 多变量输入以及区分
+- **多变量输入以及区分**
 
 ```python
+# 常见的的传参方式，参数根据顺序对应
 def divide(numerator, denominator, num_places):
 	return round(numerator/denominator, num_places)
 
-# Not clear which number is which, and order matters:
-print(divide(5, 6, 3))#0.833
-print(divide(3, 6, 5)) # Different result ：0.5
---------------------------------------
+print(divide(5, 6, 3)) # 0.833
+print(divide(3, 6, 5)) # 不同的结果：0.5
+```
+
+```python
+# 关键字参数，标明输入的数据给到哪个变量，顺序不再重要：
 def divide(numerator, denominator, num_places):
 	return round(numerator/denominator, num_places)
 
-# Clear which number is which, and order doesn't matter:
-print(divide(numerator = 5, denominator = 6, num_places = 3))#0.833
-print(divide(num_places = 3, denominator = 6, numerator = 5)) # Same result：0.833
+print(divide(numerator = 5, denominator = 6, num_places = 3)) # 0.833
+print(divide(num_places = 3, denominator = 6, numerator = 5)) # 相同的结果：0.833
 ```
 
- 变量多了容易分不清彼此。直接标明输入的数据给到哪个变量，则输入顺序不再重要。
-
-- 单变量多值输入
+- **多值输入（可变参数）**
 
 ```python
-def smallest(numbers): # Expects numbers to be a list
+# 接收列表参数
+def smallest(numbers):
     smallest = numbers[0]
     for n in numbers:
         if n < smallest:
             smallest = n
     return smallest
-print(smallest([42, 12])) # Provide a single list of 2 numbers
-print(smallest([4, 11, 15, 2, 3])) # Provide a single list of 5 numbers
-#output
-#12
-#2
--------------------------------------------------------
-def smallest(*numbers):
-    smallest = numbers[0]
+
+print(smallest([42, 12]))  # 传入列表
+# 输出
+# 12
+# 2
+
+# 接收可变参数
+def smallest(*numbers):  # *表示可变参数，接收任意数量的位置参数
+    smallest = numbers[0]  # numbers 实际上是一个元组
     for n in numbers:
         if n < smallest:
             smallest = n
     return smallest
-print(smallest(42, 12)) # Provide 2 arguments
-print(smallest(4, 11, 15, 2, 3)) # Provide 5 arguments
+
+print(smallest(42, 12))  # 直接传入多个参数
+# 输出
+# 12
+# 2
 ```
 
-普通多值输入需要输入列表，加星号后就不用了，程序自动把输入值组成元组
+- **pass占位**
 
-- pass函数用法与for， while一致
+`pass` 语句在函数中的用法与 `for`、`while` 中一致，用作占位符。
 
-- **Variable scope**
+- **变量作用域**
 
-函数内定义变量被称为 ’locally defined’ ，不会传递到函数外：
+函数内定义变量被称为**局部定义**，不会传递到函数外的**全局定义域**：
 
 ```python
-x = 3 # Globally defined x
+x = 3 # 全局定义的 x
 
 def my_func():
-    x = 5 # Locally defined x - changes to this x will not be reflected outside the function
+    x = 5 # 局部定义的 x - 对这个 x 的改变不会反映在函数外部
     
-my_func() # even calling my_func() will not change the global x variable.
-print(x) # Calls print on the global x variable.
-#output
-#3
+my_func() # 即使调用 my_func() 也不会改变全局的 x 变量
+print(x) # 调用 print 打印全局的 x 变量
+
+# 输出
+# 3
 ```
 
-如上所示，即使变量名相同也不会互相影响
+上例中，即使变量名相同也不会互相影响。
 
-如果想使用函数内的变量，可定义为函数的参数并使用return返回这个值
+如果想在函数外部使用并在函数内修改变量，可将其定义为函数的参数并使用 `return` 返回该值进行覆盖：
 
 ```python
 x = 3
 
-def my_func(y):  # y is a locally defined variable
-    return y+2   # make the changes to y and pass them back as the return value
+def my_func(y):  # y 是一个局部定义的变量
+    return y+2   # 对 y 做出改变并将其作为返回值传回
 
-x = my_func(x) # This will update the globally defined variable x
+x = my_func(x) # 这将更新全局定义的变量 x
 print(x) # 5
 ```
 
-## 2.**Recursion**
-
-> 适用于不断重复，且每轮变量都与上次有关的操作。递归可以简化代码（维护简单），强调简单问题与所需解决问题的联系。
-> 
-
-计算阶乘的普通方法：（迭代）
-
-```python
-def factorial(n):
-	result = 1
-	for x in range(1, n+1):
-		result *= x
-	return result
-
-number = int(input('Enter a number: ')) # Must convert the input to an integer
-print('The factorial of', number, 'is', factorial(number))
-#Enter a number: 7
-#The factorial of 7 is 5040
-```
-
-但是由于每轮计算的值都与上次有关，可以是用更简单的递归方式：
-
-```python
-def factorial(n):
-    if n == 1:   #终止迭代的条件，别忘了！！！
-        return 1
-    else:
-        return n * factorial(n-1) # Recursion - the function calls itself
-
-number = int(input('Enter a number: ')) # Must convert the input to an integer
-print('The factorial of', number, 'is', factorial(number))
-```
-
-- 递归的表达更简练容易写，不过迭代内存花费大，可能在大规模循环时用尽内存停止
-    - 所以写迭代语句注意表达正确，避免因死循环导致上述后果
-- 迭代的内存效率更高，一般不会出现次数过多停止的情况
-- 但有些情况，递归的操作不能通过迭代写出来
-
-## 3.**Nested functions**
+- **嵌套函数**
 
 可以在一个函数内定义另一个函数：
 
@@ -2135,229 +2114,288 @@ def acronym(string):
     for word in words:
         result += upper_first(word)
     return result
-print(acronym('world health organisation'))
+
+print(acronym('world health organisation')) # WHO
 ```
 
-- 被嵌套的函数仅属于包含它的函数，不能在外部被呼叫。比如上例，upper_first(string)无法在acronym(string)外被呼叫，会报错显示未定义。
-- 但是外部定义的函数可以在另一个函数的定义内部被呼叫。比如上例，如果upper_first(string)在acronym(string)外部定义，则可以在acronym(string)内部使用定义好的upper_first(string)。
+- 被嵌套的函数仅属于包含它的函数，无法被外部被调用。比如上例，`upper_first(string)` 无法在 `acronym(string)` 外被调用，会报错显示未定义。
+- 但是外部定义的函数可以在另一个函数的定义内部被调用。比如上例，如果 `upper_first(string)` 在 `acronym(string)` 外部定义，则可以在 `acronym(string)` 内部使用定义好的 `upper_first(string)`。
 
-## 4.**Lambda functions**
 
-> Sometimes you might want to define a function without giving it a name. 尤其适合只用一次的函数
-> 
 
-例：使用最后一个字母排序列表，常规方式：
+### 递归
+
+> 适用于不断重复，且每轮变量都与上次有关的操作。递归可以简化代码（维护简单），强调简单问题与所需解决问题的联系。
+
+计算阶乘的普通方法（迭代）：
+
+```python
+def factorial(n):
+	result = 1
+	for x in range(1, n+1):
+		result *= x
+	return result
+
+number = int(input('Enter a number: ')) # 必须将输入转换为整数
+print('The factorial of', number, 'is', factorial(number))
+
+# 输入：
+# Enter a number: 7
+# 输出：
+# The factorial of 7 is 5040
+```
+
+但是由于每轮计算的值都与上次有关，可以使用更简单的递归方式：
+
+```python
+def factorial(n):
+    if n == 1:   # 终止迭代的条件，别忘了！！！
+        return 1
+    else:
+        return n * factorial(n-1) # 递归 - 函数调用自身
+
+number = int(input('Enter a number: ')) # 必须将输入转换为整数
+print('The factorial of', number, 'is', factorial(number))
+```
+
+- 递归的表达更简练容易写，不过递归内存花费大，可能在大规模循环时用尽栈内存导致程序停止运行。所以写递归语句注意表达正确，避免因缺乏终止条件导致死循环。
+- 迭代的内存效率更高，一般不会出现次数过多停止的情况。但有些情况下，递归的操作不能很容易地通过迭代写出来。
+
+
+
+### **匿名函数 (Lambda)**
+
+> 有时你可能想定义一个函数而不给它命名。尤其适合只用一次的函数。
+
+例：使用最后一个字母排序列表。常规方式：
 
 ```python
 def last_letter(name):
     return name[-1]
 
 names = ['Geoff', 'Kim', 'Louise', 'Tam', 'Helen']
-names.sort(key=last_letter) # Use the function defined above
+names.sort(key=last_letter) # 使用上面定义的函数
 print(names) # ['Louise', 'Geoff', 'Kim', 'Tam', 'Helen'] 
-#由于kim, tam尾字母相同，所以两者顺序不发生改变
+
+# 由于 Kim, Tam 尾字母相同，所以两者顺序不发生改变
 ```
 
-另一种方式，在sort()内部定义使用lambda函数：
+另一种方式，在 `sort()` 内部定义使用 lambda 函数：
 
 ```python
 names = ['Geoff', 'Kim', 'Louise', 'Tam', 'Helen']
-names.sort(key=lambda name: name[-1]) # No need to define a function in advance
-print(names)# ['Louise', 'Geoff', 'Kim', 'Tam', 'Helen']
+names.sort(key=lambda name: name[-1]) # 不需要提前定义函数
+print(names) # ['Louise', 'Geoff', 'Kim', 'Tam', 'Helen']
 ```
 
-lambda函数仅在sort内使用一次，省时省力
+lambda 函数仅在 `sort` 内使用一次，省时省力。
 
-- 语法：
-  
-    ```python
-    lambda *parameter(s)*: *expression*
-    
-    可以有多个参数：
-    print((lambda a, b: a + b)(7,8))#15
-    可以直接赋值给变量
-    x = lambda a : a + 10
-    ```
-    
+**语法：**
 
-## 5.**Functions as objects**
+```python
+lambda 参数: 表达式
+```
 
-Functions are objects, and you can use them as values just like other values such as numbers, strings, lists, and so on.
+可以有多个参数：
 
-例：函数作为参数
+```python
+print((lambda a, b: a + b)(7,8)) # 15
+```
+
+可以直接赋值给变量：
+
+```python
+x = lambda a : a + 10
+```
+
+
+
+### 头等函数
+
+函数也是对象，你可以像使用其他值（如数字、字符串、列表等）一样将它们作为值来传递和使用（First-Class Functions）。
+
+函数作为参数使用：
 
 ```python
 def add(x, y):
 	return x + y
+
 def subtract(x, y):
 	return x - y
+
 def apply(f, x, y):
 	return f(x, y)
 
-print(apply(add, 10, 1))# 11
-print(apply(subtract, 10, 1))# 9
+print(apply(add, 10, 1)) # 11
+print(apply(subtract, 10, 1)) # 9
 ```
 
-例：复合函数
+复合函数（高阶函数）：
 
 ```python
 def add1(x):
 	return x + 1
+
 def subtract1(x):
 	return x - 1
+
 def compose(f, g):
-	return lambda x: f(g(x)) #higer order function
+	return lambda x: f(g(x)) # 高阶函数
 
 add2 = compose(add1, add1)
-print(add2(10))# 12
+print(add2(10)) # 12
+
 do_nothing = compose(add1, subtract1)
-print(do_nothing(10))# 10
+print(do_nothing(10)) # 10
 ```
 
-# 四. 创建类和引入模组
 
-## 1.**Creating classes**
 
-- A class is used to define a collection of objects by specifying the attributes (i.e., fields and methods) that each object of that class should contain.
-- You can define your own classes and create instances of those classes.
-- for example:
-    - **class: String**
-    - **instances (object): ‘hello’**
+## 类与面向对象编程（class）
 
-**Defining a class**
+### 创建类与定义
 
-- You can define a class using the `class` statement, and a block of code in which you define attributes and methods of the class.
-- If you don't want to define any attributes or methods, then you can use `pass`.
-  
-    ```python
-    class Person: # 定义class时，按惯例第一个字母应该大写
-        first_name = None # 属于类变量，所有实例共享
-        last_name = None
-    ```
-    
+类用于定义对象的集合，通过指定该类的每个对象应包含的属性（即字段和方法）来实现。你可以定义自己的类并创建这些类的实例。
 
-**Creating instances (object)**
+- 他们的关系例如：
+  - **类**：字符串（String）
+  - **实例（对象）**：`'hello'`
 
-- Once you have defined the class you can create instances of it, by using the class's *constructor*.  In the example above it is the function `Person()`.
-- Each instance is an object, and you can modify its two attributes:
-  
-    ```python
-    class Person:
-        first_name = None
-        last_name = None
-    
-    person = Person() # class's constructor
-    print(person.first_name, person.last_name)
-    #None None
-    
-    person.first_name = 'Brad' #使用‘.’来访问属性
-    person.last_name = 'Pitt'
-    print(person.first_name, person.last_name)
-    #Brad Pitt
-    ```
-    
+**定义类**
 
-**Defining a constructor**
+- 你可以使用 `class` 语句及定义类属性和方法的代码块来定义一个类。
+- 如果你不想定义任何属性或方法，可以使用 `pass` 作为占位符。
 
-- You can define the constructor by creating the special method `__init__` in the class block.
-- The first argument must always be named `self` and represents the newly constructed object. Any other arguments to the constructor can be added as normal.
-  
-    ```python
-    class Person:
-        def __init__(self, first_name, last_name):
-            self.first_name = first_name #self.后面的变量才是真正的属性变量，不是等号右的
-            self.last_name = last_name
-    
-    person = Person('Brad', 'Pitt')
-    print(person.first_name, person.last_name) #Brad Pitt
-    ```
-    
+```python
+class Person: # 定义 class 时，按惯例首字母应该大写
+    first_name = None # 属于类变量，所有实例共享
+    last_name = None
+```
 
-**Defining instance methods**
+**创建实例（对象）**
 
-- We can also define functions in the class block, which can then be called on an object created from the class.
-- The functions we define must have `self` as the first parameter and Python will automatically set it to the instance.
-  
-    ```python
-    class Person:
-        def __init__(self, first_name, last_name):
-            self.first_name = first_name # 实例变量，加self。属于实例自己
-            self.last_name = last_name
-        def full_name(self):
-            return self.first_name + ' ' + self.last_name
-        def reverse_name(self):
-            return self.last_name + ', ' + self.first_name
-    
-    person = Person('Brad', 'Pitt')
-    print(person.full_name())
-    print(person.reverse_name())
-    #Brad Pitt
-    #Pitt, Brad
-    ```
-    
+- 定义类之后，你可以使用类的构造函数来创建它的实例。在上面的例子中，它是函数 `Person()`。
+- 每一个实例都是一个对象，你可以修改它的属性：
 
-**Defining class methods**
+```python
+class Person:
+    first_name = None
+    last_name = None
 
-- Sometimes you might want to add methods to a class itself, rather than to instances of the class. These are called *class methods*.
-- You can make a method a class method by omitting the `self` parameter from the method definition.
-  
-    ```python
-    class MyClass:
-        def myClassMethod():
-            print('Hi from the class')
-            
-        def myInstanceMethod(self):
-            print('Hi from the instance')
+person = Person() # 调用类的构造函数
+print(person.first_name, person.last_name)
+# None None
+
+person.first_name = 'Brad' # 使用 '.' 来访问属性
+person.last_name = 'Pitt'
+print(person.first_name, person.last_name)
+# Brad Pitt
+```
+
+**定义构造函数**
+
+- 你可以通过在类代码块中创建特殊方法 `__init__` 来定义构造函数。
+- 第一个参数必须始终命名为 `self`，它代表新构建的对象。可以通过常规方式添加任何其他构造函数参数。
+
+```python
+class Person:
+    def __init__(self, first_name, last_name):
+        self.first_name = first_name # self 后面的变量才是真正的属性变量，不是等号右侧传进来的参数
+        self.last_name = last_name
+
+person = Person('Brad', 'Pitt')
+print(person.first_name, person.last_name) # Brad Pitt
+```
+
+### 类的方法与继承
+
+**定义实例方法**
+
+- 我们可以在类代码块中定义函数，然后可以在从该类创建的对象上调用这些函数。
+- 我们定义的且属于该类的函数必须将 `self` 作为第一个参数，Python 会自动将其设置为当前实例。
+
+```python
+class Person:
+    def __init__(self, first_name, last_name):
+        self.first_name = first_name # 实例变量，加 self。属于实例自己
+        self.last_name = last_name
         
-    MyClass.myClassMethod()
-    MyClass().myInstanceMethod()
-    #Hi from the class
-    #Hi from the instance
-    ```
-    
-    The method can be invoked by using the class name and the method name. It provides a way of organising methods that are related to the class, but do not belong on the instances themselves.
-    
+    def full_name(self):
+        return self.first_name + ' ' + self.last_name
+        
+    def reverse_name(self):
+        return self.last_name + ', ' + self.first_name
 
-**Adding docstrings**
+person = Person('Brad', 'Pitt')
+print(person.full_name())
+print(person.reverse_name())
+# Brad Pitt
+# Pitt, Brad
+```
 
-本质是字符串。一串可以被程序读取的评论
+**定义类方法**
+
+- 有时你可能希望将方法添加到类本身，而不是类的实例中。这些被称为**类方法**。
+- 可以通过从方法定义中省略 `self` 参数（即不与实例绑定），它提供了一种组织与类相关但不属于实例本身的方法的方式（注：规范的做法通常是使用 `@classmethod` 或 `@staticmethod`）。
+
+```python
+class MyClass:
+    def myClassMethod():
+        print('Hi from the class')
+        
+    def myInstanceMethod(self):
+        print('Hi from the instance')
+    
+MyClass.myClassMethod()
+MyClass().myInstanceMethod()
+# Hi from the class
+# Hi from the instance
+```
+
+**添加文档字符串 (Docstrings)**
+
+- 本质是字符串，提供一串可以被程序或开发者读取的说明与注释。
 
 ```python
 class Person:
-    '''Represents a person''' #对class的评论
+    '''代表一个人（对类的多行注释文档）''' 
     def __init__(self, first_name, last_name):
         self.first_name = first_name
         self.last_name = last_name
+        
     def full_name(self):
-        '''Returns <first_name> <last_name>'''
+        '''返回 <first_name> <last_name>'''
         return self.first_name + ' ' + self.last_name
+        
     def reverse_name(self):
-        '''Returns <last_name>, <first_name>'''
+        '''返回 <last_name>, <first_name>'''
         return self.last_name + ', ' + self.first_name
 ```
 
-**Inheritance**
+**继承**
 
-We do not always have to start from scratch when writing a class. If the class we are writing is a *specialized* version of another class we already wrote, we can use *inheritance*.
-
-- When one class *inherits* from another:
-    - it uses all the attributes and methods of the first class.
-    - The original class is called the *parent* class, and the new class is the *child* class.
-    - The child class can inherit all the attributes and methods of its parent class, but it can also define its own attributes and methods.
+- 在编写类时，我们不一定总是要从头开始。如果我们正在编写的类是我们已经编写的另一个类的特化版本，我们可以使用**继承**。
+- 当一个类继承另一个类时：
+  - 它继承并可以使用第一个类的所有属性和方法。
+  - 原始的类被称为**父类**，新的类被称为**子类**。
+  - 子类可以继承其父类的所有属性和方法，同时也可以定义自己的属性、方法，或覆盖重写父类的方法。
 
 ```python
 class Person:
     def __init__(self, first_name, last_name):
         self.first_name = first_name
         self.last_name = last_name
+        
     def full_name(self):
         return self.first_name + ' ' + self.last_name
+        
     def reverse_name(self):
         return self.last_name + ', ' + self.first_name
 
-class Employee(Person): #子类
+class Employee(Person): # 括号内填写父类名称，即表示继承
     role = None
-    def full_name(self): #与父类函数同名，会覆盖掉父类函数的功能
+    
+    def full_name(self): # 与父类函数同名，会覆盖（Override）掉父类函数的功能
         return self.first_name + ' ' + self.last_name + ', ' + str(self.role)
 
 emp = Employee('John', 'Smith')
@@ -2368,131 +2406,169 @@ print(emp.reverse_name())
 
 e2 = Person('Abc', 'Def')
 print(e2.full_name())
-#output
-#John Smith, None
-#John Smith, Director
-#Smith, John
-#Abc Def
+
+# 输出:
+# John Smith, None
+# John Smith, Director
+# Smith, John
+# Abc Def
 ```
 
-## 2.**Special methods**
+### 类的特殊方法 
 
-**`__str__`**
+可以通过在类中定义特殊的内置方法（魔术方法，两端带有双下划线的方法）来定制类的各种行为。
 
-定义打印时的形式
+**`__str__` 与 `__repr__`：字符串转换**
+
+- `__str__()` 方法定义了对象在被当作字符串使用（如通过 `print()` 打印）时的返回值格式。
+- `__repr__()` 方法是在对象需要被表示为程序员友好的内部字符串时被调用，例如在交互式终端中输出对象名或使用 `repr()` 函数时。
+- 默认情况下，如果一个对象没有定义 `__str__()` 方法，那么在打印对象时会退而求其次调用 `__repr__()` 方法。如果两者都未定义，会输出其在内存中的地址。
 
 ```python
 class Person:
     def __init__(self, first_name, last_name):
         self.first_name = first_name
         self.last_name = last_name
+        
     def __str__(self):
-	    return self.first_name + ' ' + self.last_name
+        return self.first_name + ' ' + self.last_name
 
 person = Person('Brad', 'Pitt')
-print(person) # Brad Pitt
--------------如果不定义的话：
-class Person:
-    def __init__(self, first_name, last_name):
-        self.first_name = first_name
-        self.last_name = last_name
-
-person = Person('Brad', 'Pitt')
-print(person) # <__main__.Person object at 0x7f0f8b69cc70>
+print(person) # 自定义后打印结果：Brad Pitt
 ```
 
-**`__eq__`, `__lt__`, `__le__`, `__ne__`, `__gt__`, `__ge__`**
+**比较运算符重载：`__eq__`, `__lt__`, `__le__`, `__ne__`, `__gt__`, `__ge__`**
 
-分别对应=, <, ≤, ≠, >, ≥
+可以将对象设定为支持直接通过等于 (`==`)、小于 (`<`)、小于等于 (`<=`)、不等于 (`!=`)、大于 (`>`) 以及大于等于 (`>=`) 来进行比较。
 
 ```python
 class MyClass:
-	def __init__(self, x):
-		self.x = x
-		
-	def __eq__(self, other):
-		return self.x == other.x
-	
-	def __ne__(self, other):
-		return self.x != other.x
-	
-	def __lt__(self, other):
-		print('lt called on', self, other)
-		return self.x < other.x
-	
-	def __le__(self, other):
-		return self.x <= other.x
-	
-	def __gt__(self, other):
-		return self.x > other.x
-	
-	def __ge__(self, other):
-		return self.x >= other.x
-	
-	def __str__(self):
-		return 'MyClass<' + str(self.x) + '>'
-	
+    def __init__(self, x):
+        self.x = x
+        
+    def __eq__(self, other):
+        return self.x == other.x
+    
+    def __ne__(self, other):
+        return self.x != other.x
+    
+    def __lt__(self, other):
+        print('lt called on', self, other)
+        return self.x < other.x
+    
+    def __le__(self, other):
+        return self.x <= other.x
+    
+    def __gt__(self, other):
+        return self.x > other.x
+    
+    def __ge__(self, other):
+        return self.x >= other.x
+    
+    def __str__(self):
+        return 'MyClass<' + str(self.x) + '>'
+    
 x = MyClass(1)
 y = MyClass(2)
 
 print(x > y) # False
 ```
 
-**`__bool__`**
+**`__bool__`：转换为布尔值**
 
-You can implement this method if your class has a valid conversion to a Boolean.
+如果你的类具有转换为布尔值的逻辑，你可以实现此方法。
 
 ```python
 class MyClass:
-	def __init__(self, x):
-		self.x = x
-	
-	def __bool__(self):
-		return self.x > 10
-	
-	def __str__(self):
-		return 'MyClass<' + str(self.x) + '>'
-	
+    def __init__(self, x):
+        self.x = x
+    
+    def __bool__(self):
+        return self.x > 10
+    
+    def __str__(self):
+        return 'MyClass<' + str(self.x) + '>'
+    
 x = MyClass(10)
 y = MyClass(20)
 
-if x:
-	print(x) # 无输出，因为if条件不成立
-	
+if x: # x.x 是 10，并不大于 10，所以该项布尔值为 False
+    print(x) # 不会输出任何东西
+    
 if y:
-	print(y) # MyClass<20>
+    print(y) # MyClass<20>
 ```
 
-## 3.**Importing modules**
+**`__len__`：获取长度**
 
-**基本格式：**
+如果对象需要支持 `len()` 内置函数的使用，可以实现 `__len__` 方法并要求其返回一个整数值。
+
+```python
+class Circle:
+    def __init__(self, r, pi = 3.14):
+        self.r = r
+        self.pi = pi
+        self.area = 0.0
+        self.perimeter = 0.0
+        self.compute_area()
+        self.compute_perimeter()
+
+    def compute_area(self):
+        # 计算面积。必须传入 self，不再需要其他参数，因为初始化时已经传进来
+        self.area = self.pi * self.r ** 2 
+
+    def compute_perimeter(self):
+        self.perimeter = self.pi * self.r * 2
+        
+    # 实现 len() 关键字的行为
+    def __len__(self):
+        return self.r * 2
+
+    def __str__(self):
+        return f"This circle circumference is {self.perimeter}"
+
+    def __repr__(self):
+        return f"<Circle radius {self.r}>"
+
+Circle1 = Circle(2)
+print(len(Circle1))  # 4
+print(Circle1)  # This circle circumference is 12.56
+```
+
+
+
+## 引入模组
+
+### 基本格式
 
 ```python
 import math
-print(math.floor(3.14))# 3
+print(math.floor(3.14)) # 3
 ```
 
-上述方式不可以直接使用floor函数，必须是VAR.floor()，除非：
+上述方式不可以直接使用 `floor` 函数，必须是 `VAR.floor()`，除非：
 
 ```python
 from math import floor
-print(floor(3.14))# 3
+print(floor(3.14)) # 3
 
-# 引入多个method
+# 引入多个方法
 from math import floor, ceil
 print(floor(3.14)) # 3
 print(ceil(3.14)) # 4 
-	# ceil：与round、floor相反--向上取整
+# ceil：与 round、floor 相反——向上取整
 
-# 引入所有method并可以直接使用函数名
+# 引入所有方法并可以直接使用函数名
 from math import *
 print(floor(3.14))
 print(ceil(3.14))
 ```
 
-这样就可以直接使用method了
+这样就可以直接使用方法了。
 
-**使用dir()查看模组中所有可用的method**
+### 查看模组中可用的方法
+
+使用 `dir()` 查看模组中所有可用的方法：
 
 ```python
 import math
@@ -2500,108 +2576,89 @@ print(dir(math))
 # ['__doc__', '__file__', '__loader__', '__name__', '__package__', '__spec__', 'acos', 'acosh', 'asin', 'asinh', 'atan', 'atan2', 'atanh', 'ceil', 'comb', 'copysign', 'cos', 'cosh', 'degrees', 'dist', 'e', 'erf', 'erfc', 'exp', 'expm1', 'fabs', 'factorial', 'floor', 'fmod', 'frexp', 'fsum', 'gamma', 'gcd', 'hypot', 'inf', 'isclose', 'isfinite', 'isinf', 'isnan', 'isqrt', 'lcm', 'ldexp', 'lgamma', 'log', 'log10', 'log1p', 'log2', 'modf', 'nan', 'nextafter', 'perm', 'pi', 'pow', 'prod', 'radians', 'remainder', 'sin', 'sinh', 'sqrt', 'tan', 'tanh', 'tau', 'trunc', 'ulp']
 ```
 
-**引入过程中可以给模组重命名**
+### 引入过程中重命名模组
 
 ```python
 import numpy as np
 ```
 
-## 4.**Importing your own code**
+### 引入自定义代码
 
-> 在一个项目中引入其他xxxx.py文件
-> 
-
-**引入和直接运行的区分**
+> 在一个项目中引入其他 `.py` 文件
 
 在引入一个文件时，文件中现存的函数会自动被执行！
 
-为了在不同用途下都能很好地使用现有文件，python存在一个变量__name__
+为了在不同用途下都能很好地使用现有文件，Python 存在一个变量 `__name__`。
 
-- 如果文件被直接运行，此变量被设置为`'__main__'`
-- 如果被引入，被设置为引入项目的名称
+- 如果文件被直接运行，此变量被设置为 `'__main__'`。
+- 如果被引入，被设置为引入项目的名称。
 
 ```python
-#被引入文件my_library.py
+# 被引入文件 my_library.py
 def hello(): 
-    print('This will never be printed unless hello() is called')
+    print('除非调用 hello()，否则这行不会被打印')
     
 if __name__ == '__main__': # 判断放在函数内进行，阻止变量成为全局变量
-    print('This is printed when the code is directly executed')
+    print('当代码被直接执行时打印此行')
 else:
-    print('This is printed when the code is imported')
+    print('当代码被引入时打印此行')
     
-print('This will always be printed')
+print('这行总是会被打印')
 
-# 引入文件my_code.py
+# 引入文件 my_code.py
 import my_library
 
-print('Done')
+print('完成')
 
-# 直接运行my_library.py结果
-#This is printed when the code is directly executed
-#This will always be printed
+# 直接运行 my_library.py 结果
+# 当代码被直接执行时打印此行
+# 这行总是会被打印
 
-# 运行my_code.py结果
-#This is printed when the code is imported
-#This will always be printed
-#Done
+# 运行 my_code.py 结果
+# 当代码被引入时打印此行
+# 这行总是会被打印
+# 完成
 ```
 
-判断__name__的结果，以应用在不同场景
+判断 `__name__` 的结果，以应用在不同场景。`__name__`在 Python 中约定为隐藏变量，不应该直接修改。
 
-补充：被双下划线包围的变量（__name__)在python中约定为隐藏变量，不应该直接修改
 
-<aside>
-💡 注意：如果想重复使用一个项目，则应该使用`if __name__ == '__main__'` 包围执行代码
 
-</aside>
+## Try...except 异常处理
 
-## 5.**Try…except 函数处理异常**
+> 💡 `try...except` 是 Python 为程序员提供处理异常的一种措施，Python 会捕获到 `try` 中的异常，并且当 `try` 中某一行出现异常后，后面的代码将不会再被执行；而是直接调用 `except` 中的代码。这样做能增强程序代码健壮性。
+>
+> 💡 代码健壮性体现在：程序是否有完备的异常处理，能够保证在程序运行时遇到非法输入，系统崩溃，突然断网等意外时可以给出对应的错误提示，使程序正常退出。
 
-<aside>
-💡 `try...except`是python为程序员提供处理异常的一种措施，python会捕获到try中的异常，并且当try中某一行出现异常后，后面的代码将不会再被执行；而是直接调用except中的代码。这样做能增强程序代码健壮性。
-
-</aside>
-
-<aside>
-💡 代码健壮性体现在：程序是否有完备的异常处理，能够保证在程序运行时遇到非法输入，系统崩溃，突然断网等意外时可以给出对应的错误提示，使程序正常退出。
-
-</aside>
-
-<aside>
-💡 还要特别注意的一点是：这种方式仅应该用于处理可以纠正的错误，如输入数据不合规定
-
-</aside>
-
-- **语法**
+### 语法与执行过程
 
 ```python
 try:
-	#可能出现异常的代码
+	# 可能出现异常的代码
 except (Error1, Error2, Error3, ...) as e:
-	#处理异常的代码
+	# 处理异常的代码
 except [Exception]:
-	#处理异常的代码
+	# 处理异常的代码
 
-# -> Error: 异常类型，一个except代码块可以同时处理多种异常类型
-# -> Exception : 表示所有异常类型，一般用在最后一个except块中
-# 注意except和except Exception的作用是一样的，都是处理所有的异常类型
+# -> Error: 异常类型，一个 except 代码块可以同时处理多种异常类型
+# -> Exception : 表示所有异常类型，一般用在最后一个 except 块中
+# 注意 except 和 except Exception 的作用是一样的，都是处理所有的异常类型
 ```
 
-出现异常时，python会自动寻找最近的exception handler
+出现异常时，Python 会自动寻找最近的异常处理器（exception handler）。
 
-实例：
+示例：
 
 ```python
 try:
     print(ss)
 except (ZeroDivisionError, NameError) as e:
-    print('出现了除0错误和访问未声明变量错误中的一种')
+    print('出现了除 0 错误和访问未声明变量错误中的一种')
 except:
     print('其他错误类型')
 
-# output result
-# 出现了除0错误和访问未声明变量错误中的一种
+# 输出结果
+# 出现了除 0 错误和访问未声明变量错误中的一种
 ```
 
 ```python
@@ -2614,60 +2671,59 @@ for x in range(2):
 			1 / 0
 			
 	except ValueError:
-		print('Caught ValueError')
+		print('捕获到 ValueError')
 		
 	except ZeroDivisionError:
-		print('Division by zero')
+		print('除以 0 错误')
 
-# output result:
-# Caught ValueError
-# Division by zero
+# 输出结果:
+# 捕获到 ValueError
+# 除以 0 错误
 ```
 
-如果不设定错误类型，python会抓任意种类的错误。
+如果不设定错误类型，Python 会抓任意种类的错误。
 这样做时应该非常小心，因为意外的编程错误可能被静默消除掉，无法发觉。
 
-- **raise 命令**
+### raise 命令
 
-> As a general rule, your program should "fail early, and fail loudly".
-> 
+> 作为一般规则，你的程序应该“尽早失败，并大声报错”。
 
-使用这个指令直接产生一个错误从而可以直接跳转到except
+使用这个指令直接产生一个错误从而可以直接跳转到 `except`。
 
-可以插到try代码块下用于验证其他条件：
+可以插到 `try` 代码块下用于验证其他条件：
 
 ```python
 while True:
     try:
-        nb_of_games = int(input('How many games should I simulate? '))
+        nb_of_games = int(input('我应该模拟多少场比赛？ '))
         if nb_of_games <= 0:
-            raise ValueError # 增加一个条件，如果不为正整数则产生ValueError
-        print('Ok, will do!')
+            raise ValueError # 增加一个条件，如果不为正整数则产生 ValueError
+        print('好的，马上照做！')
         break
     except ValueError:
-        print('Your input is incorrect, try again.')
+        print('你的输入不正确，请重试。')
 ```
 
 可以后接一串字符作为变量，效果如下：
 
 ```python
-raise ValueError('Number must be > 0')
+raise ValueError('数字必须大于 0')
 
-#--
-Traceback (most recent call last):
-  File "/home/main.py", line 1, in <module>
-    raise ValueError('Number must be > 0')
-ValueError: Number must be > 0
+# --
+# Traceback (most recent call last):
+#   File "/home/main.py", line 1, in <module>
+#     raise ValueError('数字必须大于 0')
+# ValueError: 数字必须大于 0
 ```
 
-- **异常类型查看**
+### 异常类型查看
 
 想看异常的详细信息，有四种方法：
 
-1. e.args : 返回异常信息，元组
-2. str(e)：返回异常信息，字符串
-3. repr(e)：返回异常类型，异常信息
-4. 直接打印e
+1. `e.args` : 返回异常信息，元组
+2. `str(e)`：返回异常信息，字符串
+3. `repr(e)`：返回异常类型，异常信息
+4. 直接打印 `e`
 
 ```python
 try:
@@ -2679,167 +2735,62 @@ except Exception as e:
     print(e)  # name 'ss' is not defined
 ```
 
-- **try…except…else**
+### try...except...else
 
-`try...except..else`的使用和`try...except`相同，只不过多了`else`代码，`else`
-中的代码只有当`try`中的代码块没有发现异常的时候才会调用。
+`try...except...else` 的使用和 `try...except` 相同，只不过多了 `else` 代码，`else` 中的代码只有当 `try` 中的代码块没有发现异常的时候才会调用。
 
-else要和try…except配合使用，如果使用了else，则代码中不能没有except，否则会报错
+`else` 要和 `try...except` 配合使用，如果使用了 `else`，则代码中不能没有 `except`，否则会报错。
 
 ```python
 a = 1
 while True:
     b = int(input('请输入除数：'))
     try:
-        n = a/b
+        n = a / b
     except Exception:
         print('出现异常')
     else:
         print('程序正常执行')
         print(n)
 
-# output result
-#请输入除数：0
-#出现异常
-#请输入除数：1
-#程序正常执行
-#1.0
-#请输入除数：2
-#程序正常执行
-#0.5
-
+# 输出结果
+# 请输入除数：0
+# 出现异常
+# 请输入除数：1
+# 程序正常执行
+# 1.0
+# 请输入除数：2
+# 程序正常执行
+# 0.5
 ```
 
-- **try…except…finally**
+### try...except...finally
 
-finally的功能：不管try中的代码是否有异常，最终都会调用finally中的代码。
+`finally` 的功能：不管 `try` 中的代码是否有异常，最终都会调用 `finally` 中的代码。
 
-finally可以结合`try...except`，`try...except...else`使用，也可以仅有`try`和`finally`。
+`finally` 可以结合 `try...except`，`try...except...else` 使用，也可以仅有 `try` 和 `finally`。
 
 ```python
 a = 1
 b = 0
 try:
-    a/b
+    a / b
 finally:
-    print('finally')
+    print('finally 执行')
 
-# output result
-#finally
-#Traceback (most recent call last):
-#  File "e:\code\python\py_study\tt.py", line 4, in <module>
-#    a/b
-#ZeroDivisionError: division by zero
+# 输出结果
+# finally 执行
+# Traceback (most recent call last):
+#   File "e:\code\python\py_study\tt.py", line 4, in <module>
+#     a/b
+# ZeroDivisionError: division by zero
 ```
 
-由于没有except处理错误，python会抛出异常，但是你会发现，python在抛出异常之前先执行finally中的代码。
+由于没有 `except` 处理错误，Python 会抛出异常，但是你会发现，Python 在抛出异常之前先执行 `finally` 中的代码。
 
-最后，还需要注意一点的是，**一定要避免在finally中编写return，raise等会终止函数的语句**。
+最后，还需要注意一点的是，**一定要避免在 `finally` 中编写 `return`，`raise` 等会终止函数的语句**。
 
-# 五. 类的定义及使用
 
-## 1.**类的基本用法**
-
-```python
-# 定义一个类
-class Circle:
-		def __init__(self, r, pi = 3.14):
-			# 初始化类，必须要有
-			# self指类本身
-			# 如果是类内部的函数，它必须为第一个参数
-			self.r = r
-			self.pi = pi	
-		def compute_area(self):
-			# 必须传入self， 不在需要其他参数，因为初始化时已经传进来
-			return self.pi * self.r ** 2
-
-		def compute_perimteter(self):
-			return self.pi * self.r * 2
-
-# 类的使用
-# 例如字符串
-a = str('This is a string')
-a = 'This is a string'
-
-	# 初始化一个实例
-Circle1 = Circle(2)
-print('Area:' Circle1.compute_area(), 'perimeter:' Circle1.compute_perimteter())
-
-Circle1 = Circle(2023, 3.1415926)
-print('Area:' Circle1.compute_area(), 'perimeter:' Circle1.compute_perimteter())
-
-	# 类的静态调用（一般不这么用）
-Circle.compute_perimeter()
-```
-
-## 2.**类的完全用法**
-
-```python
-# 定义一个类
-class Circle:
-		def __init__(self, r, pi = 3.14):
-			# 初始化类，必须要有
-			# self指类本身
-			# 如果是类内部的函数，它必须为第一个参数
-			self.r = r
-			self.pi = pi
-			self.area = 0.0
-			self.perimeter = 0.0
-			# 计算面积
-			self.compute_area()
-			# 计算面积
-			self.compute_perimeter()
-
-		def compute_area(self):
-			# 必须传入self， 不在需要其他参数，因为初始化时已经传进来
-			self.area = self.pi * self.r ** 2 
-			# 不再需要return
-
-		def compute_perimteter(self):
-			self.perimeter = self.pi * self.r * 2
-		
-		# 实现len()关键字
-		def __len__(self):
-			return self.r * 2
-
-		def __str__(self):
-			return f"The length is {2 * self.pi * self.r}"
-
-		def __repr__(self):
-			return 'This is name'
-
-Circle1 = Circle(2)
-print(len(Circle1))  # 4
-print(Circle1)  # This is name
-```
-
-**`__str__()`** 方法是在对象被当作字符串使用的时候被调用，而 **`__repr__()`** 方法是在对象需要被表
-
-示为程序员友好的字符串时被调用，例如在交互式终端中输出对象名或使用 **`repr()`** 函数时。
-
-默认情况下，如果一个对象没有定义 **`__str__()`** 方法，那么在打印对象时会调用**`__repr__()`** 
-
-方法来输出。在已有__str__情况下，如果调用 **`print()`** 打印对象，则会输出 **`__str__()`** 方法的
-
-结果，如果直接在交互式终端中输入对象名或使用 **`repr()`** 函数，则会输出 **`__repr__()`** 方法的
-
-结果
-
-## 3.类定义exception
-
-```python
-class Example_error(Exception):
-		pass
-
-def function1(a):
-		if a == 1:
-			raise Example_error("出错“）
-
-try:
-	function(1)
-except exception as ex:
-	print(ex)
-```
 
 # Professor Martin
 
@@ -2847,7 +2798,6 @@ except exception as ex:
 
 <aside>
 💡 模拟图灵机(Turing machines)涉及的知识
-
 </aside>
 
 1.**生成器（generator expression）**
