@@ -1704,6 +1704,18 @@ scores = {
 print(scores)  # {Alice': 1}
 ```
 
+- **字典的特点**
+  - 基于哈希表（hash table）实现，而且它的实现非常高效和精妙
+    - 查找、插入、删除的平均时间复杂度都是 **O(1)**
+
+  - **在Python 3.6 之前：**使用传统的哈希表结构，不保留插入顺序，内存利用率相对较低
+  - **在Python 3.6+（尤其是 3.7 正式采用）**
+    - 采用了紧凑的哈希表实现，内存占用减少 20-25%
+    - 保留了插入顺序（在3.7 成为语言规范）
+    - 迭代速度更快
+  - 列表、元组、集合代表一组数据，字典代表键和数据之间的映射关系，常用于需要不断调整索引值来对应两个列表的情况
+  - 多个键的值可以相同。若需要单键对应多值时，可以在键值对中使用列表作为值
+  - 以列表的索引作为键的情况下，列表也可视为字典，不过在增删元素时其索引值并不恒定。
 - **索引**
 
 通过键检索对应值。
@@ -1836,19 +1848,28 @@ res = tinydict.get('RUNOOB', {}).get('url')
 print("RUNOOB url 为 :  %s" % str(res)) # RUNOOB url 为 :  www.runoob.com
 ```
 
-**字典的属性**
+**比普通字典更好用的一个实现**
 
-- 基于哈希表（hash table）实现，而且它的实现非常高效和精妙
-  - 查找、插入、删除的平均时间复杂度都是 **O(1)**
+通常当访问字典中某一个未建立存值的错误键时，会发生 `KeyError` 报警并中断程序。`collections`库的 `defaultdict` 允许为字典提前指定一个如果找不到键时所返回的默认类型的值（如 `int` 默认就是给出 0，`list` 给出空列表等）。
 
-- **在Python 3.6 之前：**使用传统的哈希表结构，不保留插入顺序，内存利用率相对较低
-- **在Python 3.6+（尤其是 3.7 正式采用）**
-  - 采用了紧凑的哈希表实现，内存占用减少 20-25%
-  - 保留了插入顺序（在3.7 成为语言规范）
-  - 迭代速度更快
-- 列表、元组、集合代表一组数据，字典代表键和数据之间的映射关系，常用于需要不断调整索引值来对应两个列表的情况
-- 多个键的值可以相同。若需要单键对应多值时，可以在键值对中使用列表作为值
-- 以列表的索引作为键的情况下，列表也可视为字典，不过在增删元素时其索引值并不恒定。
+其更方便的一个特性是：试图更新一个键值对时，如果这个键并不存在则会自动创建这个键值对，避免在编写代码时需判断键是否存在，可直接进行修改。
+
+```python
+from collections import defaultdict
+
+s = 'abracadabra'
+# 创建一个默认值为整型（即值为 0）的数据字典对象
+d = defaultdict(int)
+
+# 循环检查字符
+for c in s:
+    # 只要字符 c 在字典中不存在，就会先填入默认数字 0 接着再继续运算加法
+    d[c] += 1
+
+print(d)
+# 最终的频率统计输出：
+# defaultdict(<class 'int'>, {'a': 5, 'b': 2, 'r': 2, 'c': 1, 'd': 1})
+```
 
 
 
@@ -2792,22 +2813,112 @@ finally:
 
 
 
-# Professor Martin
+# 进阶概念与模块
 
-## W1 生成器、迭代器、布尔值数值
+## 进阶语法
 
-<aside>
-💡 模拟图灵机(Turing machines)涉及的知识
-</aside>
+**'*' 符号在解包与打包中的应用**
 
-1.**生成器（generator expression）**
+- **解包 (Unpacking)**：
+  如果直接把一个两元素元组作为参数传递给一个需要 2 个参数的函数，往往会报错。在传入的元组实参前加一个星号 `*` 可以将元组拆解。
+
+    ```python
+  def f(a, b):
+      return a + b
+  
+  a = (4, 5) # 此处为元组
+  print(f(*a)) # 9
+    ```
+
+- **打包 (Packing)**：
+  在函数定义时，如果在其形参变量前加一个星号 `*`，它可以把传入的多个实参打包成一个元组。
+
+    ```python
+  def f(*x):
+      return x * 3
+  
+  print(f(1))
+  # (1, 1, 1)
+    ```
+
+**布尔值数值化计算**
+
+在 Python 中，如果布尔值为真（`True`），则其在数学运算中相当于等于数值 `1`；若为假（`False`），则相当于等于数值 `0`。
 
 ```python
-(str(symbol) for symbol in tape)
-# <generator object <genexpr> at 0x10fe900b0>
+direction = 'R'
+print(direction == 'R') # True
+print(2 * (direction == 'R') - 1) # 1
 ```
 
-生成器表达式是一个潜在的元素序列，使用next检索下一项，直到遇到StopIteration exception
+**格式化输出 (f-string) 的高级使用**
+
+- **`f-string` 的基本用法**：
+  在 `print()` 字符串前面加上 `f` 表示格式化字符串。加上 `f` 后，可以在字符串里面使用 `{}` 括起来的变量和表达式。如果没有表达式，加不加 `f` 输出是一样的。`f-string` 也可以与多行文本（三重双引号）完美配合使用。
+
+    ```python
+  name = "Alice"
+  age = 25
+  
+  message = f"""
+  Hello, {name}!
+  您今年 {age} 岁了。
+  """
+  # 输出：
+  # Hello, Alice!
+  # 您今年 25 岁了。
+    ```
+
+- **更灵活的格式设置与精度控制**：
+  可以通过在变量大括号内使用补充属性以定义小数点位数、占位宽度，或是指定浮点数格式。也可以通过数字索引（例如旧版的 `{1}`, `{2}`）给变量显式指代顺序。
+
+    ```python
+  x = 10
+  u = 4.5
+  v = 10
+  print(f'x is equal to {x}. That is not all: {u} divided by {v} equals {u / v}.')
+  # 输出：x is equal to 10. That is not all: 4.5 divided by 10 equals 0.45.
+  
+  # {:10d} 或 {:10}: 将变量变为在宽度为 10 的区域内居右显示的十进制整数。
+  # {:7.1f}: 宽度为 7 的空间且保留小数点后 1 位的浮点数形式。
+  # 例如：print(f'{fahrenheit:10}\t{celsius:7.1f}')
+  
+  num = 123
+  # 格式占 10 位，前面自动补 0
+  print(f"整数是: {num:0{10}}") # 整数是: 0000000123
+  print(f"整数是: {num:010}")   # 等效简介写法
+  
+  # 浮点数保留精度的演示
+  x = 123 / 321
+  y = 12
+  print(f'{x}')       # 0.38317757009345793
+  print(f'{y:10d}')   #         12 (前面补足宽度)
+  print(f'{x:.0f}')   # 0
+  print(f'{x:.1f}')   # 0.4
+  print(f'{x:.2f}')   # 0.38
+  print(f'{x:.3f}')   # 0.383
+  
+  # 早期 Python 版本 (2.x 及旧 3.x) 的 format 语法对照
+  print("xxxxxx{0}xxxxxx{1}xxxxxxxx".format("xx", 18))
+  print("xxxxxx{name}xxxxxx{age}xxxxxxxx".format(name="xx", age=18))
+    ```
+
+- **在 `eval()` 中使用字符串格式化**：
+  格式化不但能在输出中使用，在将字符串作为解析代码的 `eval()` 函数中也同样适用。
+
+    ```python
+  the_input = eval(f'[{input("或者一个严格正整数的非空列表: ")}]')
+  # 输入: 2, 4, 8, 16, 32
+  # the_input 得到: [[2, 4, 8, 16, 32]]，其类型为包含该列表的列表
+    ```
+
+
+
+## 迭代器与生成器
+
+**生成器表达式 (Generator Expression)**
+
+生成器表达式是一个潜在的元素序列，可以使用 `next()` 函数检索下一项，直到遇到 `StopIteration` 异常。
 
 ```python
 E = (str(symbol) for symbol in tape)
@@ -2815,389 +2926,196 @@ next(E)
 next(E)
 ```
 
-使用list()后台呼叫next()直到StopIteration exception出现，自然构成一个列表
+使用 `list()` 函数会在后台持续调用 `next()` 直到出现 `StopIteration` 异常，从而自然地构成一个列表。
 
 ```python
-list(str(symbol) for symbol in tape)
+list((str(symbol) for symbol in tape))
 # ['0', '0', '1', '1', '1', '0']
 ```
 
-**2.迭代器**
+**迭代器基础概念**
 
-Open()返回一个迭代器，即一个与生成器表达式相同类型的对象，可以对其使用next()。本质上，readline()只是next()的另一种语法。最好使用for循环来处理这个迭代器
+`open()` 函数返回一个迭代器，即一个与生成器表达式相同类型的对象，可以对其使用 `next()`。本质上，`readline()` 只是 `next()` 的另一种语法。通常，最好使用 `for` 循环来处理这个迭代器。
 
 ```python
+# 使用 next() 逐行读取
 with open('division_by_2.txt') as TM_program_file:
-	next(TM_program_file)
-	next(TM_program_file)
-	next(TM_program_file)
-	next(TM_program_file)
+    next(TM_program_file)
+    next(TM_program_file)
+    next(TM_program_file)
+    next(TM_program_file)
 
+# 使用 for 循环遍历迭代器
 with open('division_by_2.txt') as TM_program_file:
-	for line in TM_program_file:
-		print(line)
+    for line in TM_program_file:
+        print(line)
 ```
 
-需要注意的是，迭代器生成的每一行都会产生换行符，打印的时候需处理否则有多余空行。
+- **注意**：迭代器生成的每一行都会在末尾产生换行符，打印的时候需要进行处理，否则输出中会出现多余的空行。
 
-**3.布尔值数值**
+**迭代器与生成器表达式的性能对比**
 
-布尔值为真则数值为1
+- **作为可迭代对象的列表（多序列处理）**
+
+  下方代码中，利用列表推导式从筛子 (`sieve`) 中创建了一个列表。筛子会被从头到尾被扫描一次以创建素数列表 (`primes`)。
+
+  ```python
+  sieve = [True, True, True, True, False, True, False, True, False]
+  
+  # 由于列表推导式的特性，sieve 会被完整扫描一次以创建 primes 列表
+  primes = [i for i in range(2, len(sieve)) if sieve[i]]
+  print(primes)  # [2, 3, 5, 7]
+  
+  # 从 primes 创建一个迭代器，以生成 primes 的所有成员并将它们打印出来。
+  # 因此最终，将会处理两个序列。
+  for e in primes:
+      print(e, end=' ')
+  ```
+
+- **生成器表达式（单序列处理，效率更高）**
+
+  若是使用生成器表达，只有一个序列被处理，效率会相对更高。
+
+  ```python
+  sieve = [True, True, True, True, False, True, False, True, False]
+  
+  # 这是一个从 sieve 取值的生成器表达式，此时 sieve 还没有被完整扫描
+  # primes 只是一个从 sieve 动态生成数字的机制
+  primes = (i for i in range(2, len(sieve)) if sieve[i])
+  print(primes)  # <generator object <genexpr> at 0x10dab9970>
+  
+  # 该机制在执行 for 循环时才被激活
+  # 其结果是，sieve 被从头到尾扫描，数字被动态生成并打印出来。
+  # 因此最终只有一个序列被处理过。
+  for e in primes:
+      print(e, end=' ')
+  ```
+
+**iter() 与 chain() 函数的使用**
+
+- **`iter()` 函数**：可以将列表或 `range()` 对象等可迭代对象转化为迭代器。
+
+  ```python
+  a = [3, 4, 5, 6, 7]
+  b = iter(a)
+  print(b)
+  for i in b:
+      print(i) # 3 4 5 6 7
+  
+  # 逐项输出
+  a = [1, 2, 3]
+  it = iter(a) # 创建迭代器对象
+  print(next(it))  # 输出迭代器下一项 (1)
+  print(next(it))  # 输出迭代器下一项 (2)
+  print(next(it))  # 输出迭代器下一项 (3)
+  ```
+
+- **`itertools.chain()` 函数**：可以将多个可迭代对象（如迭代器或列表）连接在一起，形成一个新的迭代器。
+
+  ```python
+  from itertools import chain
+  
+  # 向 list() 提供由两个迭代器创建的迭代器
+  list(chain(iter(range(2)), (i for i in [10, 20, 30])))
+  
+  # 向 list() 提供一个迭代器和一个非迭代器的可迭代对象而创建的迭代器
+  list(chain(range(2), (i for i in [10, 20, 30])))
+  
+  # 向 list() 提供两个非迭代器的可迭代对象而创建的迭代器
+  list(chain(range(2), [10, 20, 30]))
+  
+  # 上述三种情况结果相同：
+  # [0, 1, 10, 20, 30]
+  ```
+
+## 数学模块函数
+
+**divmod() 混合除法**
+
+`divmod()` 会将除法操作与取余操作结合在一起，可以同时返回元组形态的商数和余数。例如在想要把一个三位数按百位、十位、个位分别分拆时，这是较为快速便捷的方法。
 
 ```python
->>>direction = 'R'
->>> direction == 'R'
->>> 2 * (direction == 'R') - 1
+# 取百位数字及其余下的两位数
+n = 435
+a, b = divmod(n, 100)
+print(a, b) # 4, 35
 
-# True
-# 1
+# 取十位数字和个位数字
+c, d = divmod(b, 10)
+print(c, d) # 3, 5
 ```
 
-## W2  随机、迭代器、格式化打印
+**gcd() 最大公约数计算函数**
 
-<aside>
-💡 模拟蒙特霍尔问题(Monty Hall problem)中涉及到的一些有用的函数
-
-</aside>
-
-1.**istitle()函数**
-
-检查一个字符串中**所有单词**的第一个字母是否为大写：
+隶属于标准 `math` 模块，用于获取所提供的数值之间的最大公约数。
 
 ```python
-'Y'.istitle()
-'Yes'.istitle()
-'Yes_'.istitle()
-'Yes_12_'.istitle()
-'yes'.istitle()
-'yEs'.istitle()
-'Yes, by all means, yes!'.istitle() # 字符串中有的单词不是大写，所以F
-#前4个T，后3个F
+from math import gcd
+result = gcd(1234541976, 99999900000)
+print(result) # 24
 ```
 
-2.**randrange() function**
+**round() 取舍函数**
 
-It allows one to randomly generate a number between 0 and the number n provided as argument, with 0 included and n excluded.
+用于对浮点数进行四舍五入。
+注意它是“银行家舍入法”，即在数字遇到结尾刚好为 `0.5`（由于在两整数的精确中间位置）的情况时，会向最近的**偶数**整数方向进行舍入。
 
 ```python
-# Randomly returns one of 0, 1 or 2
-randrange(3)
+# 在没有刚好逢 0.5 的情况下属于普通四舍五入规则
+print(round(2.1)) # 2
+print(round(2.6)) # 3
+
+# 当末尾逢 0.5 会舍入到最近的偶数
+print(round(2.5)) # 2 
+print(round(3.5)) # 4
+
+# 与之相对的概念是 int() 的类型转换。
+# int() 只负责保留整数位，不管小数位是几，皆采用强制向下截断丢弃。
+print(int(2.9)) # 2
 ```
 
-3.**choice() function**
+**randrange() 函数**
 
-It randomly generates a number in a range you set, when working woth list it can returns the member of the list with that index.
+它允许随机生成一条位于 `0` 和作为参数所提供的数字 `n` 之间的数字。所给范围包含 `0`，但**不包含** `x`。
+
+```python
+from random import randrange
+
+# 随机返回 0, 1 或 2 中的任一数字
+# 这实际上等同于 randrange(0, 3) 
+print(randrange(3))
+```
+
+**choice() 获取随机成员**
+
+这个函数可以直接从传递进去的某个有界定的范围、列表或字符串内，随机生成或返回一个该索引范围内的随机元素。
 
 ```python
 from random import choice
-print(choice(range(6))) #0-5之间随机给数
 
-list='abcsdfq'
-print(list[choice(range(7))])# 随机从字符串里拿字母
+# 在 0 到 5 之间随机抽取给出一个数
+print(choice(range(6))) 
+
+my_str = 'abcsdfq'
+# 随机从该字符串列表里抽出一个对应索引成员的英文字母
+print(choice(my_str)) 
 ```
 
-4.**iter()函数**
+**permutations() 的排列操作**
 
-range()返回一个迭代器
-
-```python
-a = [3,4,5,6,7]
-b = iter(a)
-print(b)
-for i in b:
-    print(i) #34567
-
-a=[1,2,3]
-it=iter(a) #创建迭代器对象
-print(next(it))  #输出迭代器下一项
-print(next(it))  #输出迭代器下一项
-print(next(it))  #输出迭代器下一项
-#123
-```
-
-5.**格式化输出**
-
-- print字符串前面加f表示格式化字符串，加f后可以在字符串里面使用 ’{}‘ 括起来的变量和表达式，如果字符串里面没有表达式，那么前面加不加f输出应该都一样
-- 可以与三重双引号配合使用
-  
-    ```python
-    name = "Alice"
-    age = 25
-    
-    message = f"""
-    Hello, {name}!
-    You are {age} years old.
-    """
-    ```
-    
-- 另一格式见示例
-    - 括号内加数字可以给变量编号：{1}，{2}，可用于调换位置
-
-```python
-x = 10
-u = 4.5
-v = 10
-print(f'x is equal to {x}.'
-' That is not all: '
-f'{u} divided by {v} equals {u / v}.'
-)
-#x is equal to 10. That is not all: 4.5 divided by 10 equals 0.45.
-```
-
-变量后+小数点+位数+f  可以控制float输出位数
-
-```python
-# 简介用法
-print(f'{fahrenheit:10}\t{celsius:7.1f}')
-# {:10d} or {:10}: fahrenheit as a decimal number in a field of width 10.
-# {:7.1f}: celsius as a floating point number in a field of width 7 with 1 digit after the decimal point.
-----------
-num = 123
-print(f"整数是: {numb:0{10}}" #整数是0000000123 / 位数前加了0就自动补0
-# 另一种写法
-print(f"整数是:{num:010}") 
-
-# 老版本用法（python2.x)
-print("xxxxxx{0}xxxxxx{1}xxxxxxxx".format("xx",18)
-print("xxxxxx{name}xxxxxx{age}xxxxxxxx".format(name="xx",age = 18)
-```
-
-```python
-x = 123 / 321
-y = 12
-print(f'{x}')
-print(f'{y:10d}') #{:10d} or {:10}:as a decimal number in a field of width 10.
-print(f'{x:.0f}')
-print(f'{x:.1f}')
-print(f'{x:.2f}')
-print(f'{x:.3f}')
-
-#0.38317757009345793
-#       12
-#0
-#0.4
-#0.38
-#0.383
-```
-
-格式化不单能在输出中使用，在eval中也可用
-
-```python
-
-the_input = eval(f'[{input("or a nonempty list of strictly positive integers: ")}]')
-#input [2, 4, 8, 16, 32]
-# the_input >>> [[2, 4, 8, 16, 32]] 类型是列表
-```
-
-## W3  divmod()取数、GCD、*解包打包
-
-**1.divmod()**
-
-—把一个三位数按个、十、百位分开的最快方法
-
-取百位数字，和余数
-
-```python
-a, b = divmod(n, 100) #分别返回商和余数
-```
-
-取十位数字和个位数字
-
-```python
->>> c,d = divmod(435,10)
->>> c, d
-(43, 5)
-```
-
-**2.GCD函数**
-
-隶属于math模块，取最大公约数
-
-```python
->>> from math import gcd
->>> gcd(1234541976, 99999900000)
-24
-```
-
-**3.‘*’在解包和打包中的妙用**
-
-解包：
-
-直接把一个两元素元组作为参数给一个需要2个参数的函数会报错，在元组前加一个星号可以将元组解包
-
-```python
-def f(a,b):
-    return a + b
-a = 4,5
-print(f(*a)) # 9
-```
-
-打包：
-
-在函数定义时变量前加一个星号
-
-```python
-def f(*x):
-    return x * 3
-
-f(1)
->>> (1,1,1)
-```
-
-## W4  埃氏筛，round(), 迭代器, chain(), **prematation**
-
-**1.埃氏筛**
-
-要得到自然数n以内的全部素数，必须把不大于根号n的所有素数的倍数剔除，剩下的就是素数。
-
-推导：
-
-（黄色部分）所以，如果n可以被一个数整除，那么其中一个数一定小于等于n开方，另一个大于等于n的开方。如果n本身是素数，那么这两个数就是1和n本身。
-
-那么最简单的试除法：
-
-```python
-def is_prime(x):
-        for i in range(2, int(sqrt(x))+1):
-            if x % i == 0:
-                return False
-        return True
-```
-
-埃氏筛演示：
-
-```python
-def sieve_of_primes_up_to(n):
-    sieve = [True] * (n + 1)  # 筛子
-    for p in range(2, round(sqrt(n)) + 1):  # 只需要筛到n的平方根+1
-        if sieve[p]:
-            for i in range(p * p, n + 1, p):  # p的平方开始筛
-                sieve[i] = False
-    return sieve
-```
-
-**2.round()函数**
-
-对浮点数四舍五入，遇到0.5时取最近的偶数整数
-
-```python
-# 2.1到3.0的round结果
-2.1 2
-2.2 2
-2.3 2
-2.4 2
-2.5 2 # 取2
-2.6 3
-2.7 3
-2.8 3
-2.9 3
-3.0 3
-
-#3.1到4.0的round结果
-3.1 3
-3.2 3
-3.3 3
-3.4 3
-3.5 4 # 取4
-3.6 4
-3.7 4
-3.8 4
-3.9 4
-4.0 4
-```
-
-与之相对的是，int()不管小数位是几，仅保留整数位（2.9→2)
-
-**3.迭代器（生成器表达）**
-
-这是可迭代对象，下方代码中2个序列被处理
-
-```python
-sieve = [True, True, True, True, False, True, False, True, False]
-# A list created from sieve thanks to a list comprehension.
-# sieve has been scanned from beginning to end to create primes.
-
-primes = [i for i in range(2, len(sieve)) if sieve[i]]
-primes  # [2, 3, 5, 7]
-# An iterator is created from primes, to generate all members of primes
-# and print them out.
-# So eventually, two sequences will have been processed.
-
-for e in primes:
-	print(e, end=' ')
-```
-
-这是生成器表达，只有一个序列被处理，效率更高
-
-```python
-sieve = [True, True, True, True, False, True, False, True, False]
-# A generator expression defined from sieve.
-# sieve has not been scanned from beginning to end to create primes;
-# primes is a mechanism to generate some numbers from sieve.
-
-primes = (i for i in range(2, len(sieve)) if sieve[i])
-primes  # <generator object <genexpr> at 0x10dab9970>
-# The mechanism is activated as the for loop is executed.
-# As an effect, sieve is scanned from beginning to end,
-# numbers are generated and printed out on the fly.
-# So eventually, only one sequence will have been processed.
-
-for e in primes:
-	print(e, end=' ')
-```
-
-**4.chain（）函数**
-
-合并两个迭代器
-
-```python
-# Providing as argument to list() an iterator created from two iterators
-list(chain(iter(range(2)), (i for i in [10, 20, 30])))
-
-# Providing as argument to list() an iterator created from one iterator
-# and one iterable that is not an iterator
-list(chain(range(2), (i for i in [10, 20, 30])))
-
-# Providing as argument to list() an iterator created from two iterables
-# that are not iterators
-list(chain(range(2), [10, 20, 30]))
-
-[26]: [0, 1, 10, 20, 30]
-[26]: [0, 1, 10, 20, 30]
-[26]: [0, 1, 10, 20, 30]
-```
-
-**5.prematation函数**
-
-来自itertool模块，会给出列表、集合中所有元素的排列组合
+隶属于标准内置 `itertools` 模块的 `permutations()` 函数，会穷尽给出目标列表、集合中所有元素的排列组合情况。
 
 ```python
 import itertools
-print(list(itertools.permutations([1,2,3])), len(list(itertools.permutations({1,2,3}))))
-# [(1, 2, 3), (1, 3, 2), (2, 1, 3), (2, 3, 1), (3, 1, 2), (3, 2, 1)] 6
+
+# 对列表内的 [1, 2, 3] 进行所有顺次的完全排列
+# 返回的是组合出的可迭代对象。想要具体读取则需再调用 list()
+perms_list = list(itertools.permutations([1, 2, 3]))
+
+print(perms_list)
+print("所有的组合总数:", len(perms_list))
+# 输出结果: 
+# [(1, 2, 3), (1, 3, 2), (2, 1, 3), (2, 3, 1), (3, 1, 2), (3, 2, 1)]
+# 所有的组合总数: 6
 ```
 
-6.**defaultdict实例**
-
-允许指定一个默认的值类型，以便在访问字典中不存在的键时返回默认值而不是引发**`KeyError`**异常
-
-```python
-from collections import defaultdict
-
-s = 'abracadabra'
-d = defaultdict(int)
-
-for c in s:
-    d[c] += 1
-
-print(d)
-# 输出：defaultdict(<class 'int'>, {'a': 5, 'b': 2, 'r': 2, 'c': 1, 'd': 1})
-```
-
-## W5 哈希值
-
-**哈希函数**
-
-**`hash()`** 函数的主要应用是在数据存储和查找方面。在 Python 中，字典和集合都是基于哈希表实现的，所以 **`hash()`** 函数被广泛地用于字典和集合中的键值对的存储和查找。它可以将任意长度的输入（比如字符串和元组）转换为一个固定长度的哈希值，这个哈希值可以用于快速比较和查找。
-
-另外， **`hash()`** 函数也常用于密码学中，比如将密码哈希化之后再存储到数据库中，可以提高安全性，防止密码被直接存储到数据库中，降低被攻击的风险
