@@ -291,8 +291,6 @@ const add: AddFn = (num1, num2) => {
 - `void` 和 `undefined` 在 `TypeScript` 中并不是一回事，
 - 如果指定返回值类型是 `undefined` 那返回值必须是 `undefined`
 
-
-
 # tsconfig.json
 
 `tsconfig.json`是 TypeScript 项目的配置文件，放在项目的根目录，主要供`tsc`编译器使用。文件的格式，是一个 JSON 对象

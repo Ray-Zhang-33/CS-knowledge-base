@@ -385,6 +385,36 @@ console.log(array.includes(6));  // false
 
 
 
+### 向数组中插入一个元素
+
+**array.splice( )**
+
+语法：
+
+```javascript
+array.splice(start, deleteCount, item1, item2, ...)
+```
+
+- **start**：开始操作的索引位置
+- **deleteCount**（可选）：要删除的元素个数
+- **item1, item2...**（可选）：要添加的元素
+
+splice不仅能用来删除元素，还可以插入元素。
+
+```javascript
+// 添加元素
+const colors = ['red', 'blue'];
+colors.splice(1, 0, 'yellow', 'green');  // 在索引1位置添加元素，deleteCount设为0
+console.log(colors); // ['red', 'yellow', 'green', 'blue']
+
+// 替换元素
+const nums = [10, 20, 30, 40];
+nums.splice(1, 2, 25, 35);  // 从索引1开始，删除2个元素，再添加新元素
+console.log(nums); // [10, 25, 35, 40]
+```
+
+
+
 ### 对数组切片
 
 - 单个参数时，代表从参数对应的索引到数组结束（包含最后一个元素）
@@ -1363,7 +1393,7 @@ callback 参数说明：
 - array（可选）：原数组
 
 
-map和filter在回调函数后的第二个参数一般不用谢，而reduce的第二个参数initialValue一般是要写的。推荐写法是始终提供 initialValue，更安清晰。
+map和filter在回调函数后的第二个参数一般不用写，而reduce的第二个参数initialValue一般是要写的。推荐写法是始终提供 initialValue，更安清晰。
 
 initialValue 表示累积值，
 
