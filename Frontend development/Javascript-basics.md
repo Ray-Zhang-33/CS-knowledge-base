@@ -348,6 +348,28 @@ parseInt("546", 2); // 非有效二进制数字
 
 
 
+### 数字转换为字符串
+
+```javascript
+// 使用 String() 函数
+let num = 123;
+let str = String(num);
+console.log(str); // "123"
+```
+
+```javascript
+// 使用 toString() 方法
+let num = 123;
+let str = num.toString();
+console.log(str); // "123"
+
+// toString可以接收一个参数，用于指定转换的进制
+let hex = num.toString(16);
+console.log(hex); // "7b"
+```
+
+
+
 ## 数组
 
 数组本质上是一种特殊的对象，任何类型的数据都可以放入数组
@@ -369,31 +391,15 @@ JavaScript 数组的存储方式不是固定的，引擎会根据使用模式动
 let shopping = ["bread", "milk", "cheese", "hummus", "noodles"];
 let emptyArray = new Array(); // 等价于 []
 
+// 获取数组长度（length属性）
+shopping.length;    // 返回 5
+```
+
+```javascript
 // 访问和修改元素（通过索引）
 shopping[0];        // 返回 "bread"
 shopping.at(-1);    // 返回 ”noodles“，.at()支持负索引，ES2022最新特性
 shopping[0] = "tahini"; // 修改第一个元素为 "tahini"
-
-// 删除元素
-const arr = [1, 2, 3, 4, 5];
-arr.splice(2, 1);  // [1, 2, 4, 5]， 从索引为2的位置删1个
-arr.splice(1, 2);       // [1, 5]，从索引为1的位置删2个
-// 不推荐使用delete，会在删除元素的位置留下空洞，变成慢数组
-
-// 批量修改数组值
-array.fill(value, start, end);
-  // value：必需，要填充到数组中的值（可以是任意类型：数字、字符串、对象等）。
-  // start：可选，填充的起始索引，默认值为 0。
-  // end：可选，填充的结束索引（不包含该索引），默认值为数组长度。
-
-// 获取数组长度（length属性）
-shopping.length;    // 返回 5
-
-// 排序
-array.sort()
-// 注意是基于字符串顺序排序，原地修改数组
-// 数值升序排序方法
-const triplet = [1, 2, 3].sort((a, b) => a - b);
 
 // 在数组末尾操作：push（添加）和 pop（删除）
 let myArray = ["Manchester", "London", "Liverpool", "Birmingham", "Leeds", "Carlisle"];
@@ -409,6 +415,39 @@ myArray.shift();                        // 删除第一个元素并返回它（"
 // - push() / unshift() 返回新数组的 length
 // - pop() / shift() 返回被移除的元素（空数组调用时返回 undefined）
 // - 所有这四个方法都会原地修改原数组
+```
+
+```javascript
+// 删除元素
+const arr = [1, 2, 3, 4, 5];
+arr.splice(2, 1);  // [1, 2, 4, 5]， 从索引为2的位置删1个
+arr.splice(1, 2);       // [1, 5]，从索引为1的位置删2个
+// 不推荐使用delete，会在删除元素的位置留下空洞，变成慢数组
+
+// 批量修改数组值
+array.fill(value, start, end);
+  // value：必需，要填充到数组中的值（可以是任意类型：数字、字符串、对象等）。
+  // start：可选，填充的起始索引，默认值为 0。
+  // end：可选，填充的结束索引（不包含该索引），默认值为数组长度。
+```
+
+```javascript
+// 排序
+array.sort()
+// 注意是基于字符串顺序排序，原地修改数组
+// 数值升序排序方法
+const triplet = [1, 2, 3].sort((a, b) => a - b);
+
+// ECMAScript 2023 (ES14)中有另一种较新的方法 toSorted() ，它不会修改原始数组，而是返回一个排序后的新数组。
+const sortedArray = array.toSorted([compareFunction]);
+
+// 反转顺序
+array.reverse();
+// 示例
+> newArray = [1,2,3,4];
+[ 1, 2, 3, 4 ]
+> newArray.reverse();
+[ 4, 3, 2, 1 ]
 ```
 
 
