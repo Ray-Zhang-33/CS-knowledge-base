@@ -23,3 +23,6 @@
 - 计算机网络：[**`Computer-network.md`**](./Computer-network.md)
 - Git 版本控制系统：[**`Git.md`**](./Git.md)
 - Python基础与进阶使用：[**`Python.md`**](./Python.md)
+- 命令行界面操作：[**`CLI.md`**](./CLI.md)
+- Vim编辑器：[**`Vim-editor.md`**](./Vim-editor.md)
+- Docker：[**`Docker.md`**](./Docker.md)
