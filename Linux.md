@@ -1,4 +1,26 @@
-## 网络诊断工具
+# 基本操作
+
+```bash
+pwd # 显示当前目录
+cd # 切换工作目录
+ls  -l #列表形式显示，可以查看属性
+		-1 # 以列表形式显示，但不展示属性
+		-a #显示隐藏目录
+mv # 移动文件路径或重命名
+```
+
+**进程管理**
+
+```bash
+jobs #显示后台挂起的任务
+kill -[信号] PID
+		15（默认）：SIGTERM（优雅终止），通知进程自行清理并退出。
+		9：SIGKILL（强制终止），立即终止进程，不给予清理机会。
+```
+
+
+
+# 网络诊断工具
 
 ### nslookup
 
@@ -49,3 +71,31 @@ Domain Information Groper
 ### ping
 
 用于测试主机与目标主机之间的连通性。基于ICMP 协议工作,通过发送 Echo Request（回显请求）数据包并等待 Echo Reply（回显应答）来判断网络是否通畅。
+
+
+
+# SCP传输文件
+
+```bash
+# SCP传输
+
+#上传文件夹
+scp -r directory_name z1234567@cse.unsw.edu.au:~/Documents/
+#-r rerusion
+# a 文件夹名 
+# : 当前主机向后查找
+
+#上传文件
+scp filename.txt z1234567@cse.unsw.edu.au:~/Documents/
+#不再需要-r
+#例如：scp Q3b_fibonacci.c z5436829@cse.unsw.edu.au:~/COMP9024/Week3/
+
+#下载文件夹
+scp -r z1234567@cse.unsw.edu.au:~/Documents/directory_name ./
+
+#下载文件
+scp z1234567@cse.unsw.edu.au:~/Documents/filename.txt ./
+#例如： ➜   scp z5436829@cse.unsw.edu.au:~/cs6991.assign01_rslogo.mrk ./ 
+	#下载根目录下的文件
+```
+
