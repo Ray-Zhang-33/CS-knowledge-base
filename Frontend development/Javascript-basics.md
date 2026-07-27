@@ -1,26 +1,22 @@
 # Javascript历史
 
->1995年5月,Brendan Eich加入Netscape后,被给了个几乎不可能的任务:10天内搞出一门新语言。公司要求这语言得看起来像Java,但要比Java简单。Eich对Java没兴趣,为了应付任务,他只用10天就把JavaScript设计出来了。
+>1995年5月，Brendan Eich 加入 Netscape 后，被指派了一个几乎不可能的任务：在10天内搞出一门新语言。公司要求这语言得看起来像 Java，但要比 Java 简单。Eich对 Java 没兴趣，为了应付任务，他只用10天就把 JavaScript 设计出来了。因为设计时间太短，语言的细节考虑不够严谨，导致后来很长时间里 JavaScript 写出来的程序混乱不堪。这门匆忙诞生的语言，借鉴了C的语法、Java的类型系统、Scheme的函数式编程、Self的原型继承，竟然成了今天的主流。
 >
->因为设计时间太短,语言的细节考虑不够严谨,导致后来很长时间JavaScript写出来的程序混乱不堪。但这门匆忙诞生的语言,借鉴了C的语法、Java的类型系统、Scheme的函数式编程、Self的原型继承,竟然成了今天的主流。
+>1997年,为了让 JavaScript 标准化，Netscape 找到 Ecma 国际组织，组建了 TC39 技术委员会，发布了 ECMA-262 第一版规范，也就是 ECMAScript 1.0。从此 JavaScript 有了正式的标准名字。但标准化进程并不顺利。ES4设计了十年，因为目标太激进，各方分歧严重，最终未能通过。1999年发布ES3后，直到2009年才推出ES5，中间停滞了十年。
 >
->1997年,为了让JavaScript标准化,Netscape找到Ecma国际组织,组建了TC39技术委员会,发布了ECMA-262第一版规范,也就是ECMAScript 1.0。从此JavaScript有了正式的标准名字。
+>2005年Jesse James Garrett提出 Ajax 概念，让网页可以在不重新加载的情况下与服务器通信。
 >
->但标准化进程并不顺利。ES4设计了十年,因为目标太激进,各方分歧严重,最终未能通过。1999年发布ES3后,直到2009年才推出ES5。中间停滞了十年。
+>2009年Ryan Dahl开发出 Node.js，让 JavaScript 可以在服务器端运行，前后端统一语言的梦想实现了。
 >
->2005年Jesse James Garrett提出Ajax概念,让网页可以在不重新加载的情况下与服务器通信。
->
->2009年,Ryan Dahl开发出Node.js,让JavaScript可以在服务器端运行。前后端统一语言的梦想实现了。
->
->2015年,ES6发布,引入了类、箭头函数、Promise等大量新特性。JavaScript从一门十天匆忙设计的脚本语言,进化成了现代编程语言。
+>2015年ES6发布，引入了类、箭头函数、Promise等大量新特性。JavaScript从一门十天匆忙设计的脚本语言，进化成了现代编程语言。
 >
 >知乎@九幽三三
 
 # 运行时环境
 
-Javascript基于ECAM script标准，其语言核心、关键字、语法数据类型来自独立于任何环境的ECAM script
+Javascript基于ECAM script标准，其语言核心、关键字、语法数据类型来自独立于任何环境的ECAM script。
 
-JavaScript Runtime Environment（JS 运行时环境），**是用于执行 JavaScript 代码的完整环境集合**—— 它不仅提供了 JavaScript 代码执行的 “容器”，还补充了 JavaScript 语言本身（ECMAScript 标准）没有包含的各类 API 和配套功能，让 JS 代码能够脱离纯语法层面，真正实现落地可用（比如操作 DOM、读写文件、发起网络请求等）。
+JS 运行时环境（JavaScript Runtime Environment），**是用于执行 JavaScript 代码的完整环境集合**—— 它不仅提供了 JavaScript 代码执行的 “容器”，还补充了 JavaScript 语言本身（ECMAScript 标准下）没有包含的各类 API 和配套功能，让 JS 代码能够脱离纯语法层面，真正实现落地可用（比如操作 DOM、读写文件、发起网络请求等）。
 
 在不同的宿主环境（runtime environments）下可以基于环境提供的API运行，主要有：
 
@@ -69,9 +65,9 @@ JavaScript Runtime Environment（JS 运行时环境），**是用于执行 JavaS
   - `Date` — 日期对象 
   - `RegExp` — 正则表达式 
   - `Map`, `Set`, `WeakMap`, `WeakSet`（ES6 新增） 
-  - `Promise` — 用于异步操作 
+  - `Promise` — 用于异步操作
   - `Error` 及其子类（如 `TypeError`, `ReferenceError` 等） 
-  - `ArrayBuffer`, `TypedArray`（如 `Int8Array`, `Float32Array` 等）—— 用于处理二进制数据 
+  - `ArrayBuffer`, `TypedArray`（如 `Int8Array`, `Float32Array` 等）—— 用于处理二进制数据
   - `Proxy`, `Reflect`（元编程） 
   - `globalThis`（全局对象，如浏览器中的 `window`，Node.js 中的 `global`）
 
@@ -106,7 +102,7 @@ let noExits = undefined;  // 等同于let noExits;
 const existButNothing = null;
 ```
 
-**三种声明方式的的不同：**
+## 三种声明方式
 
 `var`是旧的声明方式
 
@@ -134,7 +130,7 @@ const existButNothing = null;
     example();
     ```
 
-  - 变量提升（hoisting）：JavaScript 引擎的工作方式是，先解析代码，获取所有被声明的变量，然后再一行一行地运行。这造成的结果，就是所有的变量的声明语句，都会被提升到代码的头部。第一个`console.log()`输出`undefined`，原因是代码实际的运行顺序如下
+  - 变量提升（hoisting）：JavaScript 引擎的工作方式是，先解析代码，获取所有被声明的变量，然后再一行一行地运行。这造成的结果，就是所有的变量的声明语句，都会被提升到代码的头部。第一个`console.log()`输出`undefined`，原因是代码实际的运行顺序如下：
 
     ```javascript
     var x;
@@ -167,15 +163,13 @@ Javascript内部，所有的数字都是以64位浮点数的形式储存
 1 === 1.0  // true
 ```
 
-`NaN`是JS的特殊值，表示“非数字”（Not a Number）。根据 ECMAScript 规范和 IEEE 754 浮点数标准，`NaN` 被定义为“不等于任何值，包括它自身”。所以无法使用`===`进行比较判断。
+`NaN`是JS的特殊值，表示“非数字”（Not a Number）。根据 ECMAScript 规范和 IEEE 754 浮点数标准，`NaN` 被定义为“不等于任何值，包括它自身”，`NaN === NaN`的结果是false，需要使用`isNaN`方法来判断一个值是否为`NaN`。
+
+`Number.isNaN(val)`是更推荐的判断一个值是否为`NaN`的方法（ES6 新增）。其严格判断，只有当值确实是 `NaN` 时才返回 `true`，不会进行类型转换。
 
 `parseInt`方法用于将字符串转为整数，还可以进行进制转换
 
 `parseFloat`方法用于将一个字符串转为浮点数
-
-`isNaN`方法可以用来判断一个值是否为`NaN`
-
-`Number.isNaN(val)`是更推荐的判断一个值是否为`NaN`的方法（ES6 新增）。其严格判断，只有当值确实是 `NaN` 时才返回 `true`，不会进行类型转换。
 
 `isFinite`方法返回一个布尔值，表示某个值是否为正常的数值
 
@@ -323,17 +317,30 @@ parseInt(string, radix);
   - 例如指定 16 表示被解析值是十六进制数。如果超出这个范围，将返回 NaN。
   - 假如指定 0 或未指定，基数将会根据字符串的值进行推算
 
-行为：
+其行为顺序：
 
-- `parseInt` 可以理解两个符号。`+` 表示正数，`-` 表示负数
-  - 这一步在去掉空格后进行，它将删除符号，并对字符串的其余部分进行数字解析。如果没有找到符号，算法将直接进入下一步
-- 现代标准规定默认按十进制处理，所以在10进制下，被解析数值的前导0会被自动忽略。
-  - 注意，在某些旧环境或未指定进制参数时，前导零可能会触发**八进制**解析。所以**建议始终显式指定第二个参数 `radix` 为 10**
-- `parseInt` 将数字截断为整数值
-- 如果 `parseInt` 遇到的字符不是指定 `radix` 参数中的数字，它将忽略该字符以及所有后续字符，并返回到该点为止已解析的整数值
-- 如果第一个字符不能转换为数字，`parseInt` 会返回 `NaN`
+1. 隐式转换：如果传入的不是字符串，先隐式转换为字符串
+2. 去掉前置空格：去除字符串开头的空白字符（包括空格、制表符 `\t`、换行符 `\n` 等）
+3. 识别并剥离正负号：如果开头是 `+` 或 `-`，记录符号并将其从解析文本中剥离（`-` 会使最终结果为负数），解析剩余部分。未找到符号则跳过这步。
+4. 确定进制：
+   1. 如果未指定，默认使用10进制
+   2. 如果指定了 `radix`（2~36 之间的整数），直接使用该进制
+   3. 如果剩余文本以 `"0x"` 或 `"0X"` 开头，使用 16 进制，并剥离 `"0x"` 前缀
+5. 按进制逐字解析：
+   1. 从左到右依次读取字符
+   2. 自动处理前导 0：前导 `0` 自然被作为数值 0 累加，相当于自动忽略前导0
+   3. 按进制进行解析
+6. 截断：
+   1. 如果没有解析出任何有效数字，如开头遇到的第一个字符即位非法字符，返回 `NaN`
+   2. 在遇到不是指定 `radix` 参数中的数字时，忽略该字符以及所有后续字符，返回到该点为止已解析的整数值，加上解析出的符号，返回数值。
 
-示例：
+在古老的 JavaScript 实现中（ES3 及更早），以 0 开头的数字（如 "070"）会被默认当作 8 进制解析。但 ES5 规章已经明确废除了这一行为。现在的标准下，除了 "0x" 解析为 16 进制外，其余带前导 0 的字符串（如 "010"）均按 10 进制解析，结果为 10。不过显示指定进制仍是推荐的做法。
+
+在遇到小数时（如43.21），parseInt 将数字截断为整数值，因为.是非法字符。但不推荐使用此特性来取整，应使用专门的Math.floor()等函数来完成。此外，截断会导致隐式使用科学计数法的数字转换出错，以及在配合Array.prototype.map使用时出现传参错误的问题，这一特性更适合用于剥离单位（如 `24px` → `24`）。
+
+
+
+使用示例：
 
 ```javascript
 // 以下转换返回15
@@ -478,11 +485,11 @@ console.log(array.includes(6));  // false
 array.splice(start, deleteCount, item1, item2, ...)
 ```
 
-- **start**：开始操作的索引位置
-- **deleteCount**（可选）：要删除的元素个数
-- **item1, item2...**（可选）：要添加的元素
+- start：开始操作的索引位置
+- deleteCount（可选）：要删除的元素个数
+- item1, item2...（可选）：要添加的元素
 
-splice不仅能用来删除元素，还可以插入元素。
+splice不仅能用来删除元素，还可以插入元素
 
 ```javascript
 // 添加元素
@@ -858,6 +865,8 @@ Javascript中存在自动类型转换：
     
 - …
 
+
+
 # 条件语句
 
 ### If…else…
@@ -872,10 +881,11 @@ if (condition) {
 
 逻辑运算符：与、或、非
 
-如果要测试多个条件，而不需要编写嵌套 `if...else` 语句，[逻辑运算符](https://developer.mozilla.org/zh-CN/docs/Web/JavaScript/Reference/Operators)可以帮助你。当在条件中使用时，前两个执行以下操作：
+如果要测试多个条件，使用嵌套的 if...else 语句有些繁琐。逻辑运算符可以帮助你。当在条件中使用时，前两个执行以下操作：
 
-- `&&`——逻辑与。允许你把两个或多个表达式连在一起，这样所有的表达式都必须单独求值为 `true`，整个表达式才会返回 `true`。
-- `||`——逻辑或。允许你把两个或多个表达式连在一起，其中有一个或多个表达式单独求值为 `true`，整个表达式就会返回 `true`。
+- `&&`：逻辑与，允许把两个或多个表达式连在一起，所有的表达式都必须单独求值为 `true`，整个表达式才会返回 `true`。
+- `||`：逻辑或，允许把两个或多个表达式连在一起，其中有一个或多个表达式单独求值为 `true`，整个表达式就会返回 `true`。
+- `!`：逻辑非，反转一个布尔值。
 
 ### switch 语句
 
@@ -897,7 +907,7 @@ switch (expression) {
 }
 ```
 
-上面代码根据变量`expression`的值，选择执行相应的`case`。如果所有`case`都不符合，则执行最后的`default`部分。需要注意的是，每个`case`代码块内部的**`break`语句不能少**，否则会接下去执行下一个`case`代码块，而不是跳出`switch`结构。
+上面代码根据变量`expression`的值，选择执行相应的`case`。如果所有`case`都不符合，则执行最后的`default`部分。需要注意的是，每个`case`代码块内部的**`break`语句不能省去**，否则会接下去执行下一个`case`代码块，而不是跳出`switch`结构。
 
 ### 三元运算符
 
@@ -917,7 +927,7 @@ const greeting = isBirthday
 
 ### 短路求值、&&和||的使用
 
-- 在JavaScript / Python / Ruby中：`&&` 和 `||` 返回的是实际的操作数
+- 在JavaScript / Python / Ruby中：`&&` 和 `||` 返回的是参与运算的实际值（或表达式）
 - 在C / C++ / Java / C#中：`&&` 和 `||` 返回布尔值（`true` 或 `false`）
 
 **短路求值（Short-circuit evaluation）**：
@@ -933,14 +943,13 @@ condition && ifTrue() || ifFalse();
 //作用等同于上面的三元运算符
 ```
 
-还可以依据&&和||的特性将if写进一行中
+可以依据&&和||的特性将`if`写进一行中
 
 ```jsx
-// Thanks to the && operator, it's possible to write
-// a short version of a one-liner if:
+// 短路求值写法
 condition && runSomething();
 
-// which is a single line equivalent to
+// 等价于这段if语句
 if (condition) {
 	runSomething();
 }
@@ -1087,7 +1096,7 @@ var print = function(s) {
 
 ### 匿名函数
 
-匿名函数不给定函数名，在一个函数希望接收另一个函数作为参数时会经常出现，语法更加简洁
+匿名函数不设定函数名，语法更加简洁，一般在需要将函数作为参数传递时使用。
 
 ```jsx
 // 示例
@@ -1193,12 +1202,12 @@ First-Class Functions。一个语言如果支持“头等函数”，意味着�
 
 | **能力** | **示例** |
 | --- | --- |
-| ✅ 赋值给变量 | `const fn = () => { ... };` |
-| ✅ 作为参数传递 | `setTimeout(() => { ... }, 1000);` |
-| ✅ 作为函数返回值 | `function createAdder(x) { return (y) => x + y; }` |
-| ✅ 存储在数据结构中 | `const tasks = [fn1, fn2];` 或 `obj.method = fn;` |
+| 赋值给变量 | `const fn = () => { ... };` |
+| 作为参数传递 | `setTimeout(() => { ... }, 1000);` |
+| 作为函数返回值 | `function createAdder(x) { return (y) => x + y; }` |
+| 存储在数据结构中 | `const tasks = [fn1, fn2];` 或 `obj.method = fn;` |
 
-JavaScript 完全支持这些操作，所以它的函数是“头等公民”。
+JavaScript 完全支持这些操作，它的函数是“头等公民”。
 
 示例：
 
@@ -1222,9 +1231,7 @@ console.log(result);
 
 ## map
 
-**`map`** 是数组的一个高阶函数，用于对数组中的每个元素执行指定的操作，并返回一个新数组。
-
-是定义在 `Array.prototype` 上的方法，可调用它的对象主要是数组，其他的转成数组调用
+**`map`** 是数组的一个高阶函数，用于对数组中的每个元素执行指定的操作，并返回一个新数组。它是定义在 `Array.prototype` 上的方法，可调用它的对象主要是数组，其他的转成数组调用
 
 **可调用对象列表**：
 
@@ -1235,6 +1242,55 @@ console.log(result);
 - 字符串 (需要先转换为数组或使用 Array.from)
 - NodeList (DOM 集合)
 - Arguments 对象
+
+
+
+**语法结构**
+
+```typescript
+const newArray = array.map(function callback(currentValue[, index[, array]]) {
+    // 返回新值的表达式
+}[, thisArg])
+```
+
+- 其callback的参数有三：
+
+  - `currentValue`：当前正在处理的元素（必选）
+  - `index`：当前元素的索引（可选）
+
+  - `array`：原数组本身（可选）
+
+- `thisArg` （可选）：执行  callback  函数时，指定函数内部  this  所指向的对象。主要是为兼容早期的普通函数设计的，现代 JavaScript 开发中几乎很少被使用。箭头函数是目前更为优雅的替代方案，这个参数对箭头函数无效。
+
+
+
+**特性**：
+
+- 不会修改原数组，返回一个新的数组
+
+- 新数组的长度一定与原数组一致
+
+- 要有返回值：回调函数中通常需要进行return。如果不写return，新数组会是undifined
+
+- 回调函数表达式返回你希望在新数组中出现的值（通常是基于原元素计算出的新值）
+
+- 自动处理稀疏数组
+
+  ```javascript
+  const sparse = [1, , 3]; // 中间有空位
+  const result = sparse.map(x => x * 2); // [2, <1 empty item>, 6]
+  ```
+
+- 支持链式调用
+
+  ```javascript
+  const result = [1, 2, 3, 4, 5]
+    .map(x => x * 2)        // [2, 4, 6, 8, 10]
+    .filter(x => x > 5)     // [6, 8, 10]
+    .map(x => x.toString()); // ['6', '8', '10']
+  ```
+
+
 
 **代码示例**：
 
@@ -1277,63 +1333,110 @@ console.log(newList);
 
 
 
-**语法结构**
+## forEach
+
+> "我只要遍历做点事情，不需要返回任何东西"
+
+**`forEach`** 是定义在 `Array.prototype` 上的一个高阶函数，用于遍历数组中的每个元素并执行指定的操作。
+
+它与`map`的不同是`forEach`仅用于执行"副作用"操作，而不像另外几个Array上的高阶函数一样产生新数据，其返回值是`undifined`
+
+
+
+**语法结构**：
 
 ```typescript
-const newArray = array.map(function callback(currentValue[, index[, array]]) {
-    // 返回新值的表达式
+array.forEach(function callback(currentValue[, index[, array]]) {
+    // 执行操作
+    // 不需要写 return语句，即使写了 return 依然会被forEach忽略，返回值仍为undefined
 }[, thisArg])
 ```
 
-- 其callback的参数有三：
-
-  - `currentValue`：当前正在处理的元素（必选）
-  - `index`：当前元素的索引（可选）
-  
-  - `array`：原数组本身（可选）
-  
-- `thisArg` （可选）：执行  callback  函数时，函数内部  this  所指向的对象。
+- callback参数：
+  - `currentValue`（必选）：当前正在处理的元素
+  - `index`（可选）：当前元素的索引
+  - `array`（可选）：原数组本身
+- `thisArg`（可选）：执行 `callback` 函数时，指定 `this` 指向的对象。现代开发中很少使用。
 
 
 
 **特性**：
 
-- 不会修改原数组，返回一个新的数组
+- 不返回新数组：返回值为 undefined
+- 不能中途退出：无法使用 break 或 return 提前终止循环（return 仅退出当前回调，相当于 continue）
+- 不修改原数组，但若修改 callback 中的对象引用，会影响原数组
+- 自动跳过空槽，稀疏数组中空槽不会被遍历
+- 支持链式调用，但因为没有返回值，通常是链式调用中的最后一步
 
-- 新数组的长度一定与原数组一致
 
-- 要有返回值：回调函数中通常需要进行return。如果不写return，新数组会是undifined
 
-- 回调函数表达式返回你希望在新数组中出现的值（通常是基于原元素计算出的新值）
+**代码示例**
 
-- 自动处理稀疏数组
-  
-    ```javascript
-    const sparse = [1, , 3]; // 中间有空位
-    const result = sparse.map(x => x * 2); // [2, <1 empty item>, 6]
-    ```
-    
-- 支持链式调用
-  
-    ```javascript
-    const result = [1, 2, 3, 4, 5]
-      .map(x => x * 2)        // [2, 4, 6, 8, 10]
-      .filter(x => x > 5)     // [6, 8, 10]
-      .map(x => x.toString()); // ['6', '8', '10']
-    ```
-    
+```typescript
+// 使用 forEach 打印每个元素
+const tutors = ['Simon', 'Teresa', 'Kaiqi', 'Michelle'];
+
+// 方式1：直接传入函数
+tutors.forEach(function(tutor) {
+  console.log(tutor.toUpperCase());
+});
+
+// 方式2：使用箭头函数（更现代）
+tutors.forEach(tutor => {
+  console.log(`Hello, ${tutor}!`);
+});
+
+// 实际应用场景：批量操作 DOM、记录日志、发送请求等
+const marks = [65, 72, 81, 40, 56];
+let total = 0;
+marks.forEach(mark => {
+  total += mark;  // 累加副作用
+});
+console.log(total); // 314
+```
 
 
 
 ## filter
 
-`filter`是定义在 `Array.prototype` 上的方法原型上的一个高阶函数
+`filter`是定义在 `Array.prototype` 上的方法原型上的一个高阶函数。它用于从集合中筛选出满足条件的元素，返回一个新的集合。
 
-**`filter`** 用于从集合中筛选出满足条件的元素，返回一个新的集合。
+
+
+**语法结构**
+
+```javascript
+const newArray = array.filter(function callback(element[, index[, array]]){
+    // 返回新值的表达式
+}[, thisArg])
+```
+
+- 其callback用于测试每个元素的函数，返回 true 表示保留该元素，false 表示排除。
+  - `element`（必选）：当前正在处理的数组元素
+  - `index`（可选）：当前元素的索引
+  - `array`（可选）：调用 `filter` 的原数组
+- thisArg （可选）：执行  callback  函数时，指定函数内部  this  所指向的对象。主要是为兼容早期的普通函数设计的，现代 JavaScript 开发中几乎很少被使用。箭头函数是目前更为优雅的替代方案，这个参数对箭头函数无效。
+
+
+
+**特性**：
+
+- 不改变原数组，返回一个新的数组
+- 回调函数必须返回布尔值或可转为布尔值的表达式，用于判断是否保留该元素
+- 自动跳过空槽
+
+  ```javascript
+  > array = [1, , 3];
+  > array.filter(a => a > 2);
+  [ 3 ]
+  ```
+- 如果没有任何元素满足条件，返回一个空数组
+
+
 
 **代码示例**：
 
-```jsx
+```javascript
 // 不使用filter
 const marks = [65, 72, 81, 40, 56];
 const isPass = function(mark: number) {
@@ -1357,37 +1460,6 @@ const isPass = function(mark: number) {
 const newList = marks.filter(isPass);
 console.log(newList);
 ```
-
-
-
-**语法结构**
-
-```javascript
-const newArray = array.filter(function callback(element[, index[, array]]){
-    // 返回新值的表达式
-}[, thisArg])
-```
-
-- 其**`callback`**用于测试每个元素的函数，返回 `true` 表示保留该元素，`false` 表示排除。
-  - `element`（必选）：当前正在处理的数组元素
-  - `index`（可选）：当前元素的索引
-  - `array`（可选）：调用 `filter` 的原数组
-- thisArg （可选）：执行  callback  函数时，函数内部  this  所指向的对象。
-
-
-
-**特性**：
-
-- 不改变原数组，返回一个新的数组
-- 回调函数必须返回布尔值或可转为布尔值的表达式，用于判断是否保留该元素
-- 自动**跳过**空槽
-
-  ```javascript
-  > array = [1, , 3];
-  > array.filter(a => a > 2);
-  [ 3 ]
-  ```
-- 如果没有任何元素满足条件，返回一个空数组
 
 
 
@@ -1476,12 +1548,12 @@ callback 参数说明：
 - array（可选）：原数组
 
 
-map和filter在回调函数后的第二个参数一般不用写，而reduce的第二个参数initialValue一般是要写的。推荐写法是始终提供 initialValue，更安清晰。
+map和filter在回调函数后的第二个参数一般不用写，而reduce的推荐写法是始终提供第二个参数 initialValue，更安全和清晰。
 
-initialValue 表示累积值，
+initialValue 为回调函数的accumulator提供一个初始的值，
 
-- 如提供则回调函数的accumulator为initialValue，currentValue从数组第一个值开始迭代
-- 如不提供则accumulator = 第一个元素，currentValue = 第二个元素
+- 如提供了initialValue，则回调函数的accumulator为initialValue，currentValue从数组第一个值开始迭代
+- 如不提供，则accumulator使用数组的第一个元素，currentValue 从第二个元素开始迭代
 - 若不提供且数组为空会报错
 
 
@@ -1515,13 +1587,13 @@ const matrix = [
 const firstColZero = matrix.some(row => row[0] === 0);  // 第一列是否有0
 ```
 
+与之相对的另一种方式是`array.every()`
+
 
 
 # 闭包
 
-闭包（closure）是第一等函数的一个具体应用，指的是一个函数以及其捆绑的周边环境状态（lexical environment，词法环境）的引用的组合。
-
-**闭包的实质就是在将函数作为值传递（或返回）的过程中，该函数“记住”并持续访问其词法作用域（lexical environment）中的变量环境。这个被“捕获”的变量环境会随着函数一起被保留，即使外部函数已经执行完毕。**
+闭包（closure）是第一等函数的一个具体应用，指的是一个函数以及其捆绑的周边环境状态（lexical environment，词法环境）的引用的组合。其表现是在将函数作为值传递（或返回）的过程中，该函数“记住”并持续访问其词法作用域中的变量环境。这个被“捕获”的变量环境会随着函数一起被保留，即使外部函数已经执行完毕。
 
 
 
@@ -1627,9 +1699,11 @@ import {a, b} from "./file.js";
 
 require是同步解析的
 
+
+
 **导出**
 
-javascript中导出很灵活
+Javascript中导出很灵活
 
 1.最简单的在函数上导出，可使用多个，但不可重命名
 
@@ -1647,7 +1721,7 @@ export function subtract(a, b) {
 import { add, subtract } from './math.js';
 ```
 
-2.使用default导出时，只能导出一个默认函数，可重新命名
+2.只能导出一个默认(default)函数，在他处引入时可重新命名
 
 ```jsx
 // math.js
@@ -1660,12 +1734,12 @@ export default function add(a, b) {
   return a + b;
 }
 
-// or at other place
+// or at other place in the file
 export default function;
 export default add;
 
 // main.js
-import myAdd from './math.js';     // 名字随便取！
+import myAdd from './math.js';     // 名字随便取，也不需要大括号包裹
 ```
 
 3.批量导出，可以重命名
@@ -1683,40 +1757,6 @@ import { multiply, divide } from './math.js';
 import { mul, div } from './math.js'; // 使用重命名
 ```
 
-# linting
 
-## JS早期特点
 
-第一个为用于网景公司的Navigator打造的版本仅耗时10天完成，Brendan Eich对于其愿景也与现在完全不同
-
-早期JS有很多粗糙的边缘（rough edges），语言特性不完善。
-
-In 2008, Douglas Crockford released Javascript: The Good Parts, which detailed the parts of Javascript we should be using, and the parts we should throw away.
-
-Most idiomatic Javascript code can trace its foundations back to this book.
-
-## linting的概念
-
-Linting is a method of static code analysis.
-
-Linting is not a compiler, It does not attempt to compile or run your code.
-
-It takes the code you write as an input, and analyses it in
-place to find errors.
-
-**ESLint is now the Javascript industry standard.**
-
-其主要处理这两个方面：
-
-- Possible errors
-- Best practices + styling enforcement.
-
-具体的检查规则有：
-
-- 缩紧空格数
-- 命名规则-驼峰
-- 无法触及的代码- return后的部分
-- var的使用
-- 未定义或在定义前使用的变量
-- 未使用的变量和函数（类似于rust的检查）
-- ……
+Last updated: 27/07/2026
