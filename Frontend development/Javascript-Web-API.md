@@ -240,8 +240,8 @@ fetch属于**微任务**，在微任务队列排队
 
 ## 执行流程简述
 
-1. javascript同步代码执行到fetch的时候，立刻发起网络请求
-   1. JavaScript只负责执行 JS 代码，请求委托被交给浏览器的网络线程API
+1. Javascript同步代码执行到fetch的时候，立刻发起网络请求
+   1. Javascript只负责执行 JS 代码，请求委托被交给浏览器的网络线程API
    2. 浏览器对多个 `fetch()` 调用会**并行**发起多个网络请求
    3. 网络通信由**浏览器底层**(操作系统的网络栈)处理，**不占用 JavaScript 主线程**
 2. javascript会依照事件循环的顺序继续执行代码操作
@@ -587,17 +587,17 @@ addEventListener(type, listener, options);
 addEventListener(type, listener, useCapture);
 ```
 
-- [`type`](https://developer.mozilla.org/zh-CN/docs/Web/API/EventTarget/addEventListener#type)
-    - 表示监听[事件类型](https://developer.mozilla.org/zh-CN/docs/Web/API/Document_Object_Model/Events)的大小写敏感的字符串。
-- [`listener`](https://developer.mozilla.org/zh-CN/docs/Web/API/EventTarget/addEventListener#listener)
-    - 事件监听器可以被指定为回调函数或一个对象。当所监听的事件类型触发时，会接收到一个事件通知（实现了 [`Event`](https://developer.mozilla.org/zh-CN/docs/Web/API/Event) 接口的对象）对象。`listener` 必须是一个实现了 [`EventListener`](https://developer.mozilla.org/zh-CN/docs/Web/API/EventTarget/addEventListener) 接口的对象，或者是一个[函数](https://developer.mozilla.org/zh-CN/docs/Web/JavaScript/Guide/Functions)。
-- [`options` 可选](https://developer.mozilla.org/zh-CN/docs/Web/API/EventTarget/addEventListener#options)
-    - [`capture`](https://developer.mozilla.org/zh-CN/docs/Web/API/EventTarget/addEventListener#capture) ：一个布尔值，表示 `listener` 会在该类型的事件捕获阶段传播到该 `EventTarget` 时触发。
-- [`useCapture` 可选](https://developer.mozilla.org/zh-CN/docs/Web/API/EventTarget/addEventListener#usecapture)
+- type
+    - 表示监听事件类型的大小写敏感的字符串。
+- listener
+    - 事件监听器可以被指定为回调函数或一个对象。当所监听的事件类型触发时，会接收到一个事件通知对象。listener 必须是一个实现了 EventListener 接口的对象，或者是一个函数。
+- options 可选
+    - capture ：一个布尔值，表示 listener 会在该类型的事件捕获阶段传播到该 EventTarget 时触发。
+- useCapture 可选
 
-[**在单个事件上添加多个监听器**](https://developer.mozilla.org/zh-CN/docs/Learn_web_development/Core/Scripting/Events#%E5%9C%A8%E5%8D%95%E4%B8%AA%E4%BA%8B%E4%BB%B6%E4%B8%8A%E6%B7%BB%E5%8A%A0%E5%A4%9A%E4%B8%AA%E7%9B%91%E5%90%AC%E5%99%A8)
+**在单个事件上添加多个监听器**
 
-通过对 [`addEventListener()`](https://developer.mozilla.org/zh-CN/docs/Web/API/EventTarget/addEventListener) 的多次调用，每次提供不同的处理器，你可以为一个事件设置多个处理器：
+通过对 `addEventListener()` 的多次调用，每次提供不同的处理器，你可以为一个事件设置多个处理器：
 
 ```jsx
 myElement.addEventListener("click", functionA);
@@ -606,15 +606,15 @@ myElement.addEventListener("click", functionB);
 
 当点击按钮时，所有处理器函数都会运行。
 
-[**移除监听器**](https://developer.mozilla.org/zh-CN/docs/Learn_web_development/Core/Scripting/Events#%E7%A7%BB%E9%99%A4%E7%9B%91%E5%90%AC%E5%99%A8)
+**移除监听器**
 
-你可以使用 [`removeEventListener()`](https://developer.mozilla.org/zh-CN/docs/Web/API/EventTarget/removeEventListener) 方法删除事件处理器
+使用 `removeEventListener()` 方法可以删除事件处理器
 
 ```jsx
 btn.removeEventListener("click", changeBackground);
 ```
 
-事件处理器也可以通过传递 [`AbortSignal`](https://developer.mozilla.org/zh-CN/docs/Web/API/AbortSignal) 到 [`addEventListener()`](https://developer.mozilla.org/zh-CN/docs/Web/API/EventTarget/addEventListener)，然后在拥有 `AbortSignal` 的控制器上调用[`abort()`](https://developer.mozilla.org/zh-CN/docs/Web/API/AbortController/abort)，从而删除事件处理器。例如，要添加一个可以使用 `AbortSignal` 来删除的事件处理器，可以这样做：
+事件处理器也可以通过传递 `AbortSignal` 到 `addEventListener()`，然后在拥有 `AbortSignal` 的控制器上调用`abort()`，从而删除事件处理器。例如，要添加一个可以使用 `AbortSignal` 来删除的事件处理器，可以这样做：
 
 ```jsx
 const controller = new AbortController();
@@ -635,7 +635,7 @@ btn.addEventListener("click",
 controller.abort(); // 移除任何/所有与该控制器相关的事件处理器
 ```
 
-对于简单的小程序，清理旧的、未使用的事件处理器是没有必要的，但对于更大的、更复杂的程序，它可以提高效率。另外，删除事件处理器的能力允许你让同一个按钮在不同的情况下执行不同的动作：你所要做的就是添加或删除处理程序。
+对于庞大的、复杂的程序，删除老旧的事件监听器可以提高效率。同时，通过添加或删除处理程序，可以让某个元素在不同的情况下执行不同的动作。
 
 ### 事件对象
 
@@ -659,11 +659,9 @@ btn.addEventListener("click", bgChange);
 
 在函数中包括一个事件对象 `e`，并在函数中设置背景颜色样式在 `e.target` 上——它指的是按钮本身。事件对象 `e` 的 `target` 属性始终是事件刚刚发生的元素的引用。所以在这个例子中，我们在按钮上设置一个随机的背景颜色，而不是页面。
 
-[**事件对象的额外属性**](https://developer.mozilla.org/zh-CN/docs/Learn_web_development/Core/Scripting/Events#%E4%BA%8B%E4%BB%B6%E5%AF%B9%E8%B1%A1%E7%9A%84%E9%A2%9D%E5%A4%96%E5%B1%9E%E6%80%A7)
+**事件对象的额外属性**
 
-大多数事件对象都有一套标准的属性和方法，参阅 [`Event`](https://developer.mozilla.org/zh-CN/docs/Web/API/Event) 获得完整的列表
-
-一些事件对象添加了与该特定类型的事件相关的额外属性。例如，[`keydown`](https://developer.mozilla.org/zh-CN/docs/Web/API/Element/keydown_event) 事件在用户按下一个键时发生。它的事件对象是 [`KeyboardEvent`](https://developer.mozilla.org/zh-CN/docs/Web/API/KeyboardEvent)，它是一个专门的 `Event` 对象，有一个 `key` 属性，告诉你哪个键被按下：
+大多数事件对象都有一套标准的属性和方法，一些事件对象添加了与该特定类型的事件相关的额外属性。例如，“keydown”事件在用户按下一个键时发生。它的事件对象是 KeyboardEvent，它是一个专门的 Event 对象，有一个 key 属性，告诉你哪个键被按下：
 
 ```jsx
 const textBox = document.querySelector("#textBox");
@@ -675,7 +673,7 @@ textBox.addEventListener("keydown", (event) => {
 
 ### 阻止默认行为
 
-在事件对象上调用 [`preventDefault()`](https://developer.mozilla.org/zh-CN/docs/Web/API/Event/preventDefault) 函数
+在事件对象上调用 `preventDefault()` 函数
 
 比如阻止button的默认提交功能
 
@@ -706,12 +704,12 @@ form.addEventListener("submit", (e) => {
 </body>
 ```
 
-```jsx
-const output = document.querySelector("#output");
+```javascript
 function handleClick(e) {
   output.textContent += `你在 ${e.currentTarget.tagName} 元素上进行了点击\n`;
 }
 
+const output = document.querySelector("#output");
 const container = document.querySelector("#container");
 const button = document.querySelector("button");
 
@@ -730,7 +728,7 @@ button.addEventListener("click", handleClick);
 
 **阻止事件冒泡**
 
-[`Event`](https://developer.mozilla.org/zh-CN/docs/Web/API/Event) 对象有一个可用的函数，叫做 [`stopPropagation()`](https://developer.mozilla.org/zh-CN/docs/Web/API/Event/stopPropagation)，当在一个事件处理器中调用时，可以防止事件向任何其他元素传递。
+Event对象有一个可用的函数，叫做 `stopPropagation()`，当在一个事件处理器中调用时，可以防止事件向任何其他元素传递。
 
 ```jsx
 const btn = document.querySelector("button");
@@ -751,7 +749,7 @@ box.addEventListener("click", () => box.classList.add("hidden"));
 
 是事件冒泡的相反顺序，事件的触发先在*最小嵌套*元素上发生，然后在连续更多的嵌套元素上发生，直到达到目标。具体来说就是容器或嵌套内有事件发生时，最具有监听器的最外层元素的监听器先被触发。
 
-事件捕获默认是禁用的，你需要在 `addEventListener()` 的 `capture` 选项中启用它。
+事件捕获默认是禁用的，需要在 `addEventListener()` 的 `capture` 选项中启用它。
 
 ```html
 <body>
@@ -762,12 +760,12 @@ box.addEventListener("click", () => box.classList.add("hidden"));
 </body>
 ```
 
-```jsx
-const output = document.querySelector("#output");
+```javascript
 function handleClick(e) {
   output.textContent += `你在 ${e.currentTarget.tagName} 元素上进行了点击\n`;
 }
 
+const output = document.querySelector("#output");
 const container = document.querySelector("#container");
 const button = document.querySelector("button");
 
@@ -782,9 +780,7 @@ button.addEventListener("click", handleClick);
 你在 BUTTON 元素上进行了点击
 ```
 
-为什么要同时使用捕获和冒泡功能？在过去的坏日子里，当浏览器的交叉兼容性远不如现在时，Netscape 只使用事件捕捉，而 Internet Explorer 只使用事件冒泡。当 W3C 决定尝试将行为标准化并达成共识时，他们最终确定了这个包括这两种行为的系统，这也是现代浏览器所实现的。
-
-默认情况下，几乎所有的事件处理程序都是在冒泡阶段注册的，这在大多数情况下更有意义。
+在过去浏览器的交叉兼容性远不如现在时，Netscape 只使用事件捕捉，而 Internet Explorer 只使用事件冒泡。当 W3C 决定尝试将行为标准化并达成共识时，他们最终确定了这个包括这两种行为的系统，这也是现代浏览器所实现的。默认情况下，几乎所有的事件处理程序都是在冒泡阶段注册的，这在大多数情况下更有意义。
 
 ### 事件委托
 
@@ -840,13 +836,17 @@ container.addEventListener("click", (event) => {
 });
 ```
 
-在这个例子中，我们使用 `event.target` 来获取事件的目标元素（也就是内层嵌套的发生事件的元素即.title）
+在这个例子中，使用 `event.target` 来获取事件的目标元素（也就是内层嵌套的发生事件的元素即某个`div`）
 
-可以使用 `event.currentTarget`来访问处理这个事件的元素（在这个例子中是容器即#container）
+可以使用 `event.currentTarget`来访问处理这个事件的元素（在这个例子中是容器即外层`div`）
+
+
 
 # 计时API
 
 ### setTimeout
+
+一个web API或者说宿主API（在node.js中也有提供，用法相似底层实现不同），用于**在指定的毫秒数后执行一次提供的函数或代码片段**。
 
 ```javascript
 setTimeout(callback, delay, arg1, arg2, ...)
@@ -855,8 +855,6 @@ setTimeout(callback, delay, arg1, arg2, ...)
 - callback: 延迟后要执行的回调函数。
 - delay: 延迟时间，单位是毫秒（ms）。注意，这是最小延迟时间，实际执行时间可能会稍晚。
 - 返回值：一个定时器 ID，用于后续清除
-
-它是一个web API或者说宿主API（在node.js中也有提供，用法相似底层实现不同），用于**在指定的毫秒数后执行一次提供的函数或代码片段**。
 
 调用 `setTimeout` 时，它不会阻塞后续代码的执行。JavaScript 引擎会将回调函数 `print` 和延迟时间注册到浏览器的计时器系统中，然后立即继续执行 `setTimeout` 之后的代码。当指定的时间过去后，浏览器会将 `print` 函数添加到宏任务队列中，等待 JavaScript 引擎的主线程空闲时再去执行它。
 
@@ -889,4 +887,8 @@ const timerId = setInterval(callback, delay, ...args);
 
 setInterval同样异步执行，它会注册定时任务，等待到达 delay 时间后，将回调放入宏任务队列。等待主线程空闲时执行。
 
-不过要注意，setInterval不管上一次回调是否执行完成，都会固定时间间隔注册回调，当主线程繁忙导致回调延迟执行，或回调执行时间超过了间隔时，多个回调可能堆积。
+不过要注意，setInterval不管上一次回调是否执行完成，都会固定时间间隔注册回调，当主线程繁忙导致回调延迟执行，或回调执行时间超过了间隔时，多个回调可能会在任务队列堆积。
+
+
+
+Last updated: 28/07/2026
