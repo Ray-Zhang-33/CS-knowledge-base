@@ -1,6 +1,6 @@
 # React简介
 
-使用原生Javascript构建网站的时，随着功能和页面变得复杂，代码逐渐增多，其编写难度和复杂程度迅速上升，代码变得冗长难以管理；若多人一起协作将雪上加霜。
+使用原生Javascript构建网站时，随着功能和页面变得复杂，代码逐渐增多，其编写难度和复杂程度迅速上升，代码变得冗长难以管理。多人协作时雪上加霜。
 
 React 是 Facebook 开发的一个用于构建用户界面（UI）的 JavaScript 库。允许使用声明式方法，编写独立的组件。这些组件会随着应用状态的变化自动反应（react）。
 
@@ -15,7 +15,7 @@ React既是一个NPM包，也是Javascript库，专注于UI渲染，不是一个
 
 相较于Javascript命令式（imperative）渲染，React采用声明式渲染（declarative）
 
-- 只需描述 UI 应该是什么样子（基于当前 state），React 自动处理如何更新 DOM。
+- 只需描述 UI 应该是什么样子（基于 state），React 自动处理 DOM 的更新。
 - 核心是通过 state 驱动：
     - 状态变化 → 组件重新执行 → 生成新 UI 描述 → React 接管渲染
 
@@ -137,6 +137,8 @@ Fiber 架构引入了**优先级**的概念。不同的更新来源拥有不同�
 
 当高优先级任务到来时，React 可以打断当前正在进行的低优先级 Render 阶段。处理完后再回来继续之前的低优先级任务（或丢弃）。
 
+
+
 # 生命周期
 
 主要分为Mounting阶段，Updating阶段和Unmounting阶段。UI渲染发生在副作用执行之前。
@@ -147,7 +149,7 @@ Fiber 架构引入了**优先级**的概念。不同的更新来源拥有不同�
 
 1. **渲染 (Render)**:
    - React 调用组件函数。
-   - 执行组件内的逻辑（不包括 `useEffect` 中的回调）。
+   - 执行组件内的逻辑，此时不会执行 `useEffect` 中的回调，state都是初始状态。
    - 返回 JSX（虚拟 DOM 树）。
 2. **提交 (Commit) - DOM 变更**:
    - React 将生成的虚拟 DOM 对比后，真正修改浏览器的 DOM 节点。
@@ -226,7 +228,7 @@ function Timer() {
   const [count, setCount] = useState(0);
 
   useEffect(() => {
-    // 1. 【挂载阶段】：执行useeffect主要的代码
+    // 1. 【挂载阶段】：执行useEffect主要的代码
     console.log("定时器启动！");
     const id = setInterval(() => {
       setCount(c => c + 1);
@@ -261,6 +263,8 @@ function Timer() {
 
 1. **清理**：运行上一次渲染留下的 Cleanup 函数（打印“取消之前的请求”）。
 2. **重新同步**：运行新的 Effect 代码（打印“正在获取用户数据...”）。
+
+
 
 # React基础
 
@@ -301,6 +305,8 @@ npx create-react-app my-first-app
 
 Vite速度更快、更轻量级、更灵活
 
+
+
 ## JSX
 
 > 本质上是 **JavaScript 的语法扩展（syntax extension）**，不是新的语言
@@ -310,14 +316,16 @@ Vite速度更快、更轻量级、更灵活
 
 JSX的标签语法比 HTML 更加严格。
 
-- 必须闭合标签，如 `<br />`
-    - 这点与H5标准不同，h5目前规定比无内容标签（如<img …>）闭合时可省略”/”，但是jsx里必须要加。
+- 必须闭合标签，成对的标签必须有结束标签如`</div>`；自闭合标签必须有`/>`例如 `<br />`
+    - 这点与H5标准不同。h5目前规定无内容标签（如<img …>）闭合时可省略”/”，但是在jsx里必须要加"/"
 - html标签必须小写开头，而react组件必须大写开头
-    - h5是大小写不敏感的，<Div>, <DIV>, <div>，浏览器都会正确解析为同一个标签。
+    - h5是大小写不敏感的，<Div>, <DIV>, <div>，浏览器都会正确解析为同一个标签
+
+
 
 ## 组件语法
 
-react组件是返回标签的 JavaScript 函数：
+React组件是返回标签的 JavaScript 函数：
 
 ```jsx
 function MyButton() {
@@ -359,6 +367,8 @@ export default function MyApp() {
     ```
     
 
+
+
 ## HTML/JSX标签内切换到JS
 
 在html标签内的大括号内可以使用javascript。
@@ -374,7 +384,9 @@ return (
 alt={'Photo of ' + user.name}
 ```
 
-注意{ }内放置的是表达式，不能放置语句如for和while循环
+注意`{ }`内放置的是表达式，不能放置语句如for和while循环
+
+
 
 ## 条件语句
 
@@ -394,7 +406,7 @@ return (
 );
 ```
 
-Javascript的三元运算符和短路求值同样可用
+Javascript的三元运算符和短路求值同样可用，且往往更简洁
 
 ```jsx
 <div>
@@ -411,11 +423,13 @@ Javascript的三元运算符和短路求值同样可用
 </div>
 ```
 
+
+
 ## 循环和map函数
 
 同样，For和while循环与原生js完全一致
 
-不过React推荐使用Array.map() + key的方式渲染列表
+React推荐使用Array.map() + key的方式渲染列表，不要使用Array.forEach。
 
 ```jsx
 const products = [
@@ -443,9 +457,11 @@ export default function ShoppingList() {
 
 ```
 
+
+
 # 在React中引入CSS
 
-React 并没有规定如何添加 CSS 文件，最简单的方式是使用 HTML 的 [`<link>`](https://developer.mozilla.org/zh-CN/docs/Web/HTML/Element/link) 标签。
+React 并没有规定如何添加 CSS 文件，最简单的方式是使用 HTML 的 `<link>` 标签。
 
 如果使用了构建工具或框架，可根据文档使用不同方式。如下：
 
@@ -542,7 +558,7 @@ CSS Modules 的思路是“**保留传统的 CSS，但让它具备私有作用�
 
 Styled Components 是 CSS-in-JS 的一种具体实现（库），避免了传统CSS的全局污染，管理困难的问题。
 
-**基础语法：标签模板字符串** 📝
+**基础语法** 
 
 Styled Components 使用 JavaScript 的**标签模板字符串**（Tagged Template Literals）来定义样式。它的基本结构是：
 
@@ -629,7 +645,7 @@ export const button = style({
 React 使用的是 合成事件系统（Synthetic Event System），它是对原生 DOM 事件的封装
 
 - onClick 是 **React 的事件属性（prop）**，不是原生 DOM 属性。
-- handleClick 是你传入的 **事件处理器函数（event handler）**。
+- handleClick 是传入的 **事件处理器函数（event handler）**。
 - React 会在组件挂载时，**统一在 document 上绑定原生事件监听器**，然后通过事件委托（event delegation）分发到具体的合成事件。
 
 通过在组件中声明 **事件处理** 函数来响应事件
@@ -650,7 +666,7 @@ function MyButton() {
 
 其代码形式类似于原生js中的事件处理器
 
-虽然在js中，不推荐使用事件处理器而是使用事件监听器。但是在React中推荐上述事件处理器（event handler），不推荐手动使用事件监听器。
+虽然在js中，不推荐使用事件处理器而是使用事件监听器。但是在React中推荐上述事件处理器，不推荐手动使用事件监听器。
 
 React事件处理器优点有：
 
@@ -658,6 +674,8 @@ React事件处理器优点有：
 - **跨浏览器兼容**：合成事件抹平了浏览器差异。
 - **自动清理**：组件卸载时自动移除事件（无需手动 removeEventListener）。
 - **支持事件对象**：handleClick(e) 可以接收标准化的事件对象。
+
+
 
 # Hooks
 
@@ -758,9 +776,11 @@ React.useEffect(() => {
     - [someVar]：当someVar变化时运行。
     - 省略不写：每次渲染都运行（不推荐，常导致bug）。
 
+useffect每运行一次就会重新定义运行第一个参数的函数，形成新的闭包，所以需要在清理函数中
 
-
-TODO：竞态条件，useffect每运行一次就是重新定义运行第一个参数的函数，所以形成新的闭包，所以return重制变量生效在这一轮
+- 取消或清理异步/定时任务
+- 移除事件监听
+- 处理过期的异步请求（竞态问题）
 
 
 
@@ -806,7 +826,7 @@ theme优先从最近的provider获取值，如果没有找到Provider，则使�
 
 ## useMemo
 
-useMemo 是 React 中的一个 性能优化钩子（Hook），用于缓存计算结果，避免在每次渲染时都重复执行昂贵的计算。它只会在依赖项发生变化时重新计算。
+useMemo 是 React 中的一个性能优化钩子（Hook），用于缓存计算结果，避免在每次渲染时都重复执行昂贵的计算。它只会在依赖项发生变化时重新计算。
 
 ```jsx
 const cachedValue = useMemo(calculateValue, dependencies)
@@ -872,6 +892,27 @@ function handleStartClick() {
 
 
 
+## 自定义Hook
+
+自定义 Hook 就是一个名字以 use 开头、内部调用 React 内置 Hook 的普通函数。它的本质是：把「一段跟 UI 无关、但跟状态/副作用相关的逻辑」从组件里抽出来复用，而不新增组件树节点。如果说常见内容组件打包封装了UI和对应逻辑，那么框架组件抽出了多个组件共用的UI和逻辑，而自定义hooks仅剥离重复使用的逻辑，它比组件复用还要轻量化。
+
+当多个组件总是共用一段逻辑时，就可以考虑把这段逻辑抽出来，创建自定义Hooks复用。
+
+```jsx
+// hooks/usePublishListing.js
+// 一个最简单的自定义 hook
+function usePublishListing() {
+  const [isOpen, setIsOpen] = useState(false);   // 可以调用内置 hook
+  const open = () => setIsOpen(true);
+  const close = () => setIsOpen(false);
+  return { isOpen, open, close };
+}
+```
+
+Hook 的名称必须永远以 `use` 开头，React（以及代码阅读者）就能识别它是一个 hook；组件调用它时遵守「Hooks 规则」，即不能放在条件里、必须在顶层调用。
+
+自定义hook另外的一个优势是，它让逻辑可以脱离组件单独测试——只要把它写成纯函数式的返回，就能在 vitest 里不渲染组件直接测。而包含UI的组件想测逻辑还得包一层 render。
+
 # Props
 
 组件的参数称之为props（property的缩写）。类似于HTML属性，但react的props可以传递任何 JavaScript 值，如对象、数组和函数。
@@ -884,7 +925,7 @@ React 遵循**单向数据流**：
 
 - 数据从父组件流向子组件（通过 `props`）。
 - 子组件不能直接修改父组件的状态（state），也不能导致父组件重新渲染，
-  - 但可以通过回调函数更新父组件状态，如 `onClick={() => parentSetState(...)}`。
+  - 但可以通过传递更新函数来更新父组件状态，如 `onClick={() => parentSetState(...)}`。
 - 当**父组件的状态（state）发生变化时**，React 会重新渲染该父组件，并**递归地重新渲染其所有子组件**（除非做了优化）。
 - 可以使用useMemo或者useCallback避免不必要的子组件渲染。
 
@@ -1129,7 +1170,7 @@ function WelcomePage() {
     />
     ```
 
-React 这种将 **UI 视为可传递数据**的能力，赋予了构建高度抽象、复用且极其复杂的组件系统的灵活性。
+React 这种**将 UI 视为可传递数据**的能力，赋予了构建高度抽象、复用且极其复杂的组件系统的灵活性。
 
 # Routing
 
@@ -1186,3 +1227,7 @@ navigate('/hosted-listings');
 ```
 
 NavLink自带高亮当前页面的功能，适合用在页面导航上。link适用于普通跳转
+
+
+
+Last updated: 02/08/2026
