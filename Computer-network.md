@@ -588,7 +588,7 @@ Upgrade: WebSocket
 Sec-WebSocket-Key: T2a6wZlAwhgQNqruZ2YUyg==\r\n
 ```
 
-服务器会相应：
+服务器会响应：
 
 ```http
 HTTP/1.1 101 Switching Protocols\r\n 

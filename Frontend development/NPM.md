@@ -6,7 +6,7 @@
 
 # 文件结构
 
-文件中的很多内容是用于发布package而存在的，见下面的**`npm init` 。**
+文件中的很多内容是用于发布package而存在的，见下面的**`npm init`**。
 
 其中`"private": true,` 可防止packge被意外上传的npm网站
 
