@@ -12,11 +12,68 @@ mv # 移动文件路径或重命名
 **进程管理**
 
 ```bash
-jobs #显示后台挂起的任务
+crtl + z # 挂起当前工作到后台
+bg # 挂起进程并在后台继续执行, 对于指定进程使用 bg %任务编号
+jobs # 查看当前终端下所有被挂起或在后台运行的任务及其编号
+fg # 将挂起的进程重新调回前台继续运行，对于指定进程使用 fg %任务编号
 kill -[信号] PID
 		15（默认）：SIGTERM（优雅终止），通知进程自行清理并退出。
 		9：SIGKILL（强制终止），立即终止进程，不给予清理机会。
 ```
+
+
+
+### grep
+
+ Linux 和 Unix 系统中一个强大的文本搜索工具，英文全称是Globally search with Regular Expressions and Print，用于根据给定的正则表达式搜索文本，并将匹配的行打印出来。
+
+基本语法：
+
+```shell
+grep [选项] 模式 [文件...]
+```
+
+```shell
+# 常用的选项有
+-E  # 启用正则扩展
+-i  # 匹配时无视字母大小写区别
+-c  # 输出匹配结果的计数
+-n	# 显示行号
+-v  # 反向匹配，仅显示不匹配模式的结果
+-w  # 仅匹配整个单词，被匹配的文本前后必须不能有“单词字符”
+```
+
+示例：
+
+```shell
+grep hello file.txt
+grep -E '[0-9]$' app.log
+```
+
+常搭配管道使用：
+
+```shell
+echo "hello world" | grep -c world  # 在标准输入中查找字符串 "world"，并只打印匹配的行数
+history | grep brew  # 查找过去与brew相关的命令
+```
+
+
+
+### glob
+
+Glob是一种**文件路径匹配模式**，用于匹配符合特定规则的文件或目录。它的名字来源于 "global"（全局）的缩写。其使用特殊的通配符来批量匹配文件名，类似于正则表达式，但更简单、更直观，专门用于文件系统路径。
+
+在以下场景会经常用到glob：
+
+- Node.js 文件操作
+
+- Webpack， Vite， Rollup等构建工具配置
+
+- ESLint/Prettier 配置
+
+- Git 的 `.gitignore`
+
+- 测试框架（Jest， Mocha）
 
 
 

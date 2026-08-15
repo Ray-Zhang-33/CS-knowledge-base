@@ -7,6 +7,8 @@
 - HTML 中的标签不区分大小写，例如，`<title>`标签可以写成 `<title>、<TITLE>、<TiTlE>` 等，并且都能正常工作。
   - 但是，为了保持一致性和可读性，最佳实践是所有标签都用小写书写。
 
+
+
 # HTML元信息
 
 Meta标签内的标签：
@@ -28,17 +30,17 @@ Meta标签内的标签：
 
 - Open Graph：用于控制链接在 Facebook、微信、Twitter 等平台分享时的展示效果。
 
-  - ```html
+   ```html
     <meta property="og:title" content="页面标题">
     <meta property="og:description" content="页面描述">
     <meta property="og:image" content="https://example.com/image.jpg">
     <meta property="og:url" content="https://example.com/page.html">
     <meta property="og:type" content="website">
-    ```
+   ```
 
 ### 为文档设定主语言
 
-最后，值得一提的是可以（而且有必要）为站点设定语言，这个可以通过添加 lang 属性到 HTML 开始的标签中来实现：
+值得一提的是，可以（而且有必要）为站点设定语言，这个可以通过添加 lang 属性到 HTML 开始的标签中来实现：
 
 ```html
 <html lang="zh-CN">
@@ -63,8 +65,6 @@ Meta标签内的标签：
 注意，像这样的空元素（没有闭合标签的元素），在现代HTML比如H5里面不需要在末尾加”/”，即`<link  …  />`其中的的`/`可省略。加`/`的写法（比如MDN Docs）是为了兼容XHTML 或 XML。
 
 
-
-
 ### 在html中添加Javascript
 
 ```html
@@ -80,34 +80,31 @@ Meta标签内的标签：
 </html>
 ```
 
-**将Javascript延迟到html加载完成后再解析的几种方式：**
+**在头部添加JS script**
 
-1. 将script放在html的body的最后（内联或者引入）
+- 如需在DOM渲染之前就运行javascript脚本的话，可以将它放到body的开头
 
-2. 也可以将它放到body的开头，如果需要在DOM渲染之前就运行javascript脚本的话
+- 在文档头部使用非模块脚本时，脚本会在文档解析之前执行。可能会阻塞整个页面的显示，并且可能因为DOM元素还没有解析而出现错误。
 
-3. 将代码被视为一个[模块](https://developer.mozilla.org/zh-CN/docs/Web/JavaScript/Guide/Modules)，并且浏览器在执行 JavaScript 模块之前会等待所有的 HTML 代码都处理完毕
-
-   ```html
-   <script type="module" src="script.js"></script>
-   ```
-
-
-
-**在头部添加Javascript script**
-
-- 在文档头部使用非模块脚本，可能阻塞整个页面的显示，并且可能出现错误，因为脚本会在文档解析之前执行。
-- 不过，MDN Docs推荐将script放在文档的头部，辅以`defer`告诉浏览器在解析完成 HTML 后再加载 JavaScript。这样可以确保在加载脚本之前浏览器已经解析了所有的 HTML 内容，不会因为 JavaScript 试图访问页面上不存在的 HTML 元素而产生错误。
+- MDN Docs推荐将script放在文档的头部，并辅以`defer`告诉浏览器在解析完成 HTML 后再加载 JavaScript急脚本。这样可以确保在加载脚本之前浏览器已经解析了所有的 HTML 内容，不会因为 JavaScript 试图访问页面上不存在的 HTML 元素而产生错误。
 
   ```html
   <script src="my-js-file.js" defer></script>
   ```
 
-- 对于内部脚本或需要支持非常老的浏览器，可以将代码封装在 [`DOMContextLoaded` 事件监听器](https://developer.mozilla.org/zh-CN/docs/Web/API/Document/DOMContentLoaded_event)中。
+- 对于内部脚本或需要支持非常老的浏览器，可以将代码封装在 `DOMContextLoaded` 事件监听器中。
+
+**将Javascript延迟到html加载完成后再解析的方式：**
+
+1. 将script放在html的body的最后（内联或者引入）
+
+3. 将代码被视为一个模块，并且浏览器在执行 JavaScript 模块之前会等待所有的 HTML 代码都处理完毕
+
+   ```html
+   <script type="module" src="script.js"></script>
+   ```
 
 一般来说使用 `<script type="module">` 即可
-
-
 
 ### Type=”module”
 
@@ -179,7 +176,7 @@ var myVar = 'global scope'; // 会污染 window 对象
 
 `<html>` ：这个元素包裹了页面上的所有内容。它有时被称为根元素
 
-`<head>` ：元素。这个元素充当一个容器，用于存放你想包含在 HTML 页面中但不向页面浏览者显示的内容。这包括会出现在搜索结果中的关键字和页面描述、用于样式化内容的 CSS、字符集声明等等。
+`<head>` ：这个元素充当一个容器，用于存放你想包含在 HTML 页面中但不向页面浏览者显示的内容。这包括会出现在搜索结果中的关键字和页面描述、用于样式化内容的 CSS、字符集声明等等。
 
 `<title>` 元素。它设置了页面的标题，这个标题会出现在加载该页面的浏览器标签页中。当页面被收藏为书签时，页面标题也用于描述该页面。
 
@@ -195,24 +192,28 @@ var myVar = 'global scope'; // 会污染 window 对象
 ### 文段样式标签
 
 - `<em>`
-    - 在口语表达中，我们有时会强调某些字，用来改变这句话的意思。同样地，在书面用语中，我们可以使用斜体字来达到同样的效果。
-    - 在 HTML 中我们用 [`<em>`](https://developer.mozilla.org/zh-CN/docs/Web/HTML/Reference/Elements/em)（emphasis）元素来标记这样的情况。这样做既可以让文档读起来更有趣，也可以被屏幕阅读器识别，并以不同的语调发出。浏览器默认样式为斜体，但你不应该纯粹为了获得斜体风格而使用这个标签。如果仅仅为了获得斜体样式而不增加语义辅助，你应该使用 [`<span>`](https://developer.mozilla.org/zh-CN/docs/Web/HTML/Reference/Elements/span) 元素和一些 CSS，或者是 [`<i>`](https://developer.mozilla.org/zh-CN/docs/Web/HTML/Reference/Elements/i) 元素。
+    - 浏览器默认显示为*斜体*，屏幕阅读器会以不同语调读出。
+    - 表示语气的重音或强调。如果仅仅为了获得斜体样式而不增加语义辅助，则应该使用 `<span>` 元素和 CSS样式，或者是 `<i>` 元素。
 - `<strong>`
-    - 为了强调重要的词，在口语方面我们往往用重音强调，在书面用语中则是用粗体字来达到强调的效果。
-    - 在 HTML 中我们用 [`<strong>`](https://developer.mozilla.org/zh-CN/docs/Web/HTML/Reference/Elements/strong)（strong importance）元素来标记这样的情况。除了使文档更有用之外，屏幕阅读器也能识别这些内容，并可将其配置为以不同的语音语调进行朗读。
-    - 浏览器默认样式为粗体，但你不应该纯粹为了获得粗体风格而使用这个标签。如果仅仅为了获得粗体样式而不增加语义辅助，你应该使用 [`<span>`](https://developer.mozilla.org/zh-CN/docs/Web/HTML/Reference/Elements/span) 元素和一些 CSS，或者是 [`<b>`](https://developer.mozilla.org/zh-CN/docs/Web/HTML/Reference/Elements/b) 元素。
+    - 浏览器默认显示为**粗体**，屏幕阅读器可识别并调整语音。
+    - 表示内容的重要性或严重性。如果仅仅为了获得粗体样式而不增加语义辅助，则应该使用 `<span>` 元素和 CSS样式，或者是 `<b>` 元素。
+- `<i>`
+    - 表示斜体风格，用于：外来词、学名、技术术语、内心独白等。
+    - *无语义，仅视觉。*
+- `<b>`
+    - 表示粗体风格，用于：关键字、产品名称、引导句等。
+    - **无语义，仅视觉**。
+- `<u>`
+    - 表示下划线风格，用于：专有名词、拼写错误标注等。
+    - <u>无语义，仅视觉</u>。
 
-- [`<i>`](https://developer.mozilla.org/zh-CN/docs/Web/HTML/Reference/Elements/i) 被用来传达传统上用斜体表达的意义：外国文字、分类名称、技术术语、思想……
-- [`<b>`](https://developer.mozilla.org/zh-CN/docs/Web/HTML/Reference/Elements/b) 被用来传达传统上用粗体表达的意义：关键字、产品名称、引导句……
-- [`<u>`](https://developer.mozilla.org/zh-CN/docs/Web/HTML/Reference/Elements/u) 被用来传达传统上用下划线表达的意义：专有名词、拼写错误……
+`<b>`、`<i>` 和` <u>` 出现于需要在文本中使用粗体、斜体、下划线但 CSS 不完全支持的时期，属于过时的“表现元素”。只在确无更合适标签时作为备选，**现在不应该再被使用**。
 
-[`<b>`](https://developer.mozilla.org/zh-CN/docs/Web/HTML/Reference/Elements/b)、[`<i>`](https://developer.mozilla.org/zh-CN/docs/Web/HTML/Reference/Elements/i) 和 [`<u>`](https://developer.mozilla.org/zh-CN/docs/Web/HTML/Reference/Elements/u) 出现于人们要在文本中使用粗体、斜体、下划线但 CSS 仍然不被完全支持的时期。像这样仅仅影响表象而且没有语义的元素，被称为**表现元素**（presentational element）并且不应该再被使用。
+优先使用 `<em>` 或 `<strong>` 来表达语义层面的强调或重要性。若仅需视觉加粗/斜体/下划线且无语义需求时，应使用 `<span>` + CSS。
 
-最好的经验法则是：只有在没有更合适的元素时，才适合使用 `<b>`、`<i>` 或 `<u>` 来表达传统上用粗体、斜体或下划线表达的意思；而通常情况下是有更合适的元素可供使用的。`<strong>`、`<em>`、`<mark>` 或 `<span>` 可能是更加合适的选择。
+**上标和下标**
 
-[**上标和下标**](https://developer.mozilla.org/zh-CN/docs/Learn_web_development/Core/Structuring_content/Advanced_text_features#%E4%B8%8A%E6%A0%87%E5%92%8C%E4%B8%8B%E6%A0%87)
-
-当你使用日期、化学方程式和数学方程式时会偶尔使用上标和下标，以确保它们的正确含义。[`<sup>`](https://developer.mozilla.org/zh-CN/docs/Web/HTML/Reference/Elements/sup) 和 [`<sub>`](https://developer.mozilla.org/zh-CN/docs/Web/HTML/Reference/Elements/sub) 元素可以解决这样的问题。例如：
+使用日期、化学方程式和数学方程式时会偶尔使用上标和下标，此时使用`<sup>` 和 `<sub>` 元素。例如：
 
 ```html
 <p>我的生日是在 2021 年 5 月 25 日（译者注：英文原文为 25<sup>th</sup>）</p><p>
@@ -220,9 +221,9 @@ var myVar = 'global scope'; // 会污染 window 对象
 </p><p>如果 x<sup>2</sup> 的值为 9，那么 x 的值必为 3 或 -3。</p>
 ```
 
-[标记时间和日期](https://developer.mozilla.org/zh-CN/docs/Learn_web_development/Core/Structuring_content/Advanced_text_features#%E6%A0%87%E8%AE%B0%E6%97%B6%E9%97%B4%E5%92%8C%E6%97%A5%E6%9C%9F)
+**标记时间和日期**
 
-HTML 还支持将时间和日期标记为可供机器识别的格式的 [`<time>`](https://developer.mozilla.org/zh-CN/docs/Web/HTML/Reference/Elements/time) 元素，例如：
+将时间和日期标记为可供机器识别的格式的 `<time>` 元素，例如：
 
 ```html
 <time datetime="2016-01-20">2016 年 1 月 20 日</time>
@@ -243,9 +244,9 @@ HTML 还支持将时间和日期标记为可供机器识别的格式的 [`<time
 <time datetime="2016-W04">The fourth week of 2016</time>
 ```
 
-[标记联系方式](https://developer.mozilla.org/zh-CN/docs/Learn_web_development/Core/Structuring_content/Advanced_text_features#%E6%A0%87%E8%AE%B0%E8%81%94%E7%B3%BB%E6%96%B9%E5%BC%8F)
+**标记联系方式**
 
-HTML 有个用于标记联系方式的元素——[`<address>`](https://developer.mozilla.org/zh-CN/docs/Web/HTML/Reference/Elements/address)。它仅仅包含联系方式，例如：
+用于标记联系方式的元素——`<address>`。例如：
 
 ```html
 <address>Chris Mills, Manchester, The Grim North, UK</address>
@@ -262,48 +263,11 @@ HTML 有个用于标记联系方式的元素——[`<address>`](https://develope
   </p><ul><li>Tel: 01234 567 890</li><li>Email: me@grim-north.co.uk</li></ul></address>
 ```
 
-[**引用**](https://developer.mozilla.org/zh-CN/docs/Learn_web_development/Core/Structuring_content/Advanced_text_features#%E5%BC%95%E7%94%A8)
+**缩略语**
 
-[**块引用**](https://developer.mozilla.org/zh-CN/docs/Learn_web_development/Core/Structuring_content/Advanced_text_features#%E5%9D%97%E5%BC%95%E7%94%A8)
-
-用 [`<blockquote>`](https://developer.mozilla.org/zh-CN/docs/Web/HTML/Reference/Elements/blockquote) 元素包裹起来表示，并且在 [`cite`](https://developer.mozilla.org/zh-CN/docs/Web/HTML/Reference/Elements/blockquote#cite) 属性里用 URL 来指向引用的资源。
+标记缩略语或缩写，并提供完整解释，帮助所有用户（包括屏幕阅读器）理解其含义。首次出现时在文本中写出完整形式，同时用 `<abbr>` 包裹缩略语，使用 `title` 属性提供完整展开内容（鼠标悬停可查看）。
 
 ```html
-<p>这是块引用：</p>
-<blockquote
-  cite="https://developer.mozilla.org/zh-CN/docs/Web/HTML/Element/blockquote">
-  <p>
-    <strong>HTML <code>&lt;blockquote&gt;</code> 元素</strong>（或<em
-      >HTML 块级引用元素</em
-    >）表示所附文本为扩展引用。
-  </p>
-</blockquote>
-```
-
-浏览器的默认样式会将其渲染为缩进的段落，以表明这是一个引用
-
-[**行内引用**](https://developer.mozilla.org/zh-CN/docs/Learn_web_development/Core/Structuring_content/Advanced_text_features#%E8%A1%8C%E5%86%85%E5%BC%95%E7%94%A8)
-
-下面的标记包含了从 MDN `<q>` 页面的引用：
-
-```html
-<p>
-  引用元素 <code>&lt;q&gt;</code> 是<q
-    cite="https://developer.mozilla.org/zh-CN/docs/Web/HTML/Element/q"
-    >用于不需要段落分隔的短引用。</q
-  >
-</p>
-```
-
-浏览器默认将其作为普通文本放入引号内表示引用
-
-[**缩略语**](https://developer.mozilla.org/zh-CN/docs/Learn_web_development/Core/Structuring_content/Advanced_text_features#%E7%BC%A9%E7%95%A5%E8%AF%AD)
-
-[`<abbr>`](https://developer.mozilla.org/zh-CN/docs/Web/HTML/Reference/Elements/abbr)——它常被用来包裹一个缩略语或缩写，并且提供缩写的解释。当包括这两种情况时，在第一次使用时提供纯文本的完整扩展，同时用 `<abbr>` 来标记缩写。这为用户代理提供了如何公布/显示内容的提示，同时告知所有用户该缩写的含义。
-
-```html
-<p>我们使用 <abbr>HTML</abbr> 超文本标记语言来组织网页文档。</p>
-
 <p>
   第 33 届<abbr title="夏季奥林匹克运动会">奥运会</abbr>已于 2024 年 7
   月在法国巴黎举行。
@@ -312,99 +276,93 @@ HTML 有个用于标记联系方式的元素——[`<address>`](https://develope
 
 ### H5语义化标签
 
-我们需要尊重语义，**使用正确的元素来完成正确的工作**。
+**使用正确的元素来完成正确的工作**。HTML 提供了明确语义化区段的专用标签，例如：
 
-为了实现语义化标记，HTML 提供了明确这些区段的专用标签，例如：
+- **页眉**：`<header>`
+- **导航栏**：`<nav>`
+- **主内容**：`<main>`，其中还可以有各种子内容区段如 `<article>`、`<section>` 和 `<div>`等元素
+- **侧边栏**：`<aside>`，经常放置在 `<main>` 中
+- **页脚**：`<footer>`
 
-- **页眉**：[`<header>`](https://developer.mozilla.org/zh-CN/docs/Web/HTML/Reference/Elements/header)
-- **导航栏**：[`<nav>`](https://developer.mozilla.org/zh-CN/docs/Web/HTML/Reference/Elements/nav)
-- **主内容**：[`<main>`](https://developer.mozilla.org/zh-CN/docs/Web/HTML/Reference/Elements/main)主内容中还可以有各种子内容区段，可用 [`<article>`](https://developer.mozilla.org/zh-CN/docs/Web/HTML/Reference/Elements/article)、[`<section>`](https://developer.mozilla.org/zh-CN/docs/Web/HTML/Reference/Elements/section) 和 [`<div>`](https://developer.mozilla.org/zh-CN/docs/Web/HTML/Reference/Elements/div)等元素表示
-- **侧边栏**：[`<aside>`](https://developer.mozilla.org/zh-CN/docs/Web/HTML/Reference/Elements/aside)。经常放置在 [`<main>`](https://developer.mozilla.org/zh-CN/docs/Web/HTML/Reference/Elements/main) 中
-- **页脚**：[`<footer>`](https://developer.mozilla.org/zh-CN/docs/Web/HTML/Reference/Elements/footer)
-
-[**HTML 布局元素细节**](https://developer.mozilla.org/zh-CN/docs/Learn_web_development/Core/Structuring_content/Structuring_documents#html_%E5%B8%83%E5%B1%80%E5%85%83%E7%B4%A0%E7%BB%86%E8%8A%82)
+**HTML 布局元素细节**
 
 主要元素的意义：
 
-- [`<main>`](https://developer.mozilla.org/zh-CN/docs/Web/HTML/Reference/Elements/main) 存放*本页面独有*的内容。每个页面上只能用*一次* `<main>`，且直接位于 [`<body>`](https://developer.mozilla.org/zh-CN/docs/Web/HTML/Reference/Elements/body) 中。最好不要把它嵌套进其他元素。
-- [`<article>`](https://developer.mozilla.org/zh-CN/docs/Web/HTML/Reference/Elements/article) 包围的内容即一篇文章，与页面其他部分无关（比如一篇博文）。
-- [`<section>`](https://developer.mozilla.org/zh-CN/docs/Web/HTML/Reference/Elements/section) 与 `<article>` 类似，但 `<section>` 更适用于组织页面使其按功能（比如迷你地图、一组文章标题和摘要）分块。一般的最佳用法是：以[标题](https://developer.mozilla.org/zh-CN/docs/Learn_web_development/Core/Structuring_content/Headings_and_paragraphs)作为开头；也可以把一篇 `<article>` 分成若干部分并分别置于不同的 `<section>` 中，也可以把一个区段 `<section>` 分成若干部分并分别置于不同的 `<article>` 中，取决于上下文。
-- [`<aside>`](https://developer.mozilla.org/zh-CN/docs/Web/HTML/Reference/Elements/aside) 包含的内容与主要内容没有直接关系，但可以提供与主要内容间接相关的附加信息（术语条目、作者简介、相关链接，等等）。
-- [`<header>`](https://developer.mozilla.org/zh-CN/docs/Web/HTML/Reference/Elements/header) 是简介形式的内容。如果它是 [`<body>`](https://developer.mozilla.org/zh-CN/docs/Web/HTML/Reference/Elements/body) 的子元素，那么就是网站的全局页眉。如果它是 [`<article>`](https://developer.mozilla.org/zh-CN/docs/Web/HTML/Reference/Elements/article) 或[`<section>`](https://developer.mozilla.org/zh-CN/docs/Web/HTML/Reference/Elements/section) 的子元素，那么它是这些部分特有的页眉（此 `<header>` 非彼[标题](https://developer.mozilla.org/zh-CN/docs/Learn_web_development/Core/Structuring_content/Webpage_metadata#%E6%B7%BB%E5%8A%A0%E6%A0%87%E9%A2%98)）。
-- [`<nav>`](https://developer.mozilla.org/zh-CN/docs/Web/HTML/Reference/Elements/nav) 包含页面主导航功能。其中不应包含二级链接等内容。
-- [`<footer>`](https://developer.mozilla.org/zh-CN/docs/Web/HTML/Reference/Elements/footer) 包含了页面的页脚部分。
+- `<main>` 存放本页面独有的内容。每个页面上只能用一次 `<main>`，且直接位于 `<body>` 中。最好不要把它嵌套进其他元素。
+- `<article>` 包围的内容即一篇文章，与页面其他部分无关（比如一篇博文）。
+- `<section>` 与 `<article>` 类似，但 `<section>` 更适用于组织页面使其按功能（比如迷你地图、一组文章标题和摘要）分块。
+  - 一般的最佳用法是：以标题作为开头；也可以把一篇 `<article>` 分成若干部分并分别置于不同的 `<section>` 中，也可以把一个区段 `<section>` 分成若干部分并分别置于不同的 `<article>` 中，取决于上下文。
+- `<aside>` 包含的内容与主要内容没有直接关系，但可以提供与主要内容间接相关的附加信息（术语条目、作者简介、相关链接，等等）。
+- `<header>` 是简介形式的内容。如果它是 `<body>` 的子元素，那么就是网站的全局页眉。如果它是 `<article>` 或`<section>` 的子元素，那么它是这些部分特有的页眉（此 `<header>` 非彼标题）。
+- `<nav>` 包含页面主导航功能。其中不应包含二级链接等内容。
+- `<footer>` 包含了页面的页脚部分。
 
 ### 无语义布局标签
 
-- div是块级分隔标签（division），会强制换行
-    - 应仅用于找不到更好的块级元素时，或者不想增加特定的意义时。
-- span是行级（内）分隔标签
-    - 最好只用于无法找到更好的语义元素来包含内容时，或者不想增加特定的含义时
+- `div`是无特定的意义的分隔标签（division）或者说容器。它是块级元素，会强制换行。
+- `span`不想增加特定的含义的行内分隔标签。
 
-[**换行与水平分割线**](https://developer.mozilla.org/zh-CN/docs/Learn_web_development/Core/Structuring_content/Structuring_documents#%E6%8D%A2%E8%A1%8C%E4%B8%8E%E6%B0%B4%E5%B9%B3%E5%88%86%E5%89%B2%E7%BA%BF)
+**换行与水平分割线**
 
-- hr：水平分割线
-- br：换行标签，它的全称是 **Line Break**
-    - 其换行后行间距小于<p>标签创造的间距
+- `hr`：水平分割线
+- `br`：换行标签，它的全称是 **Line Break**
+    - 其换行后行间距小于`<p>`标签创造的间距
     - 类似于markdown里的shfit + enter换行操作
 
-- center将元素在浏览器中居中，不建议使用
-- pre有点像eval，将标签内空格原封不动输出，而不是自动忽略，基本用不到
-    - 有一个重要用途是：可以取消html默认的压缩和忽略多余空格的这一行为，能够保证标签内的元素保持原有格式
+- `center`将元素在浏览器中居中，**不建议使用**
+- `pre`有点像eval，将标签内空格原封不动输出，而不是自动忽略，基本用不到。不过有一个重要用途是：可以取消html默认的压缩和忽略多余空格的这一行为，能够保证标签内的元素保持原有格式
 
----
 
 ### **超链接**
 
-- 通过将文本或其他内容包裹在 [`<a>`](https://developer.mozilla.org/zh-CN/docs/Web/HTML/Reference/Elements/a) 元素内，并给它一个包含网址的 [`href`](https://developer.mozilla.org/zh-CN/docs/Web/HTML/Reference/Elements/a#href) 属性（也称为**超文本引用**或**目标**，它将包含一个网址）来创建一个基本链接。
-  
-    ```html
-    <p>
-      我创建了一个指向
-      <a href="https://www.mozilla.org/zh-CN/">Mozilla 主页</a>的链接。
-    </p>
-    ```
-    
-    其还可以包裹块级元素和图片：
-    
-    ```html
-    <a href="https://developer.mozilla.org/zh-CN/">
-      <h1>MDN Web 文档</h1>
-    </a>
-    <p>自从 2005 年起，就开始记载包括 CSS、HTML、JavaScript 等网络技术。</p>
-    ```
-    
-    ```html
-    <a href="https://developer.mozilla.org/zh-CN/">
-      <img src="mdn_logo.svg" alt="MDN Web 文档" />
-    </a>
-    ```
-    
-    [**使用 title 属性添加支持信息**](https://developer.mozilla.org/zh-CN/docs/Learn_web_development/Core/Structuring_content/Creating_links#%E4%BD%BF%E7%94%A8_title_%E5%B1%9E%E6%80%A7%E6%B7%BB%E5%8A%A0%E6%94%AF%E6%8C%81%E4%BF%A1%E6%81%AF)
-    
-    你可能要添加到你的链接的另一个属性是 `title`。这旨在包含关于链接的补充信息，例如页面包含什么样的信息或需要注意的事情。
-    
-    ```html
-    <p>
-      我创建了一个指向
-      <a
-        href="https://www.mozilla.org/zh-CN/"
-        title="了解 Mozilla 使命以及如何参与贡献的最佳站点。">
-        Mozilla 主页</a
-      >的超链接。
-    </p>
-    ```
-    
+通过将文本或其他内容包裹在 `<a>` 元素内，并给它一个包含网址的 `href` 属性来创建一个基本链接
 
-[**页内链接**](https://developer.mozilla.org/zh-CN/docs/Learn_web_development/Core/Structuring_content/Creating_links#%E6%96%87%E6%A1%A3%E7%89%87%E6%AE%B5)
+```html
+<p>
+  我创建了一个指向
+  <a href="https://www.mozilla.org/zh-CN/">Mozilla 主页</a>的链接。
+</p>
+```
 
-超链接除了可以链接到文档外，也可以链接到 HTML 文档的特定部分（被称为**文档片段**）。要做到这一点，你必须首先给要链接到的元素分配一个 [`id`](https://developer.mozilla.org/zh-CN/docs/Web/HTML/Reference/Global_attributes#id) 属性。
+其可以包裹块级元素和图片：
+
+```html
+<a href="https://developer.mozilla.org/zh-CN/">
+  <h1>MDN Web 文档</h1>
+</a>
+<p>自从 2005 年起，就开始记载包括 CSS、HTML、JavaScript 等网络技术。</p>
+```
+
+```html
+<a href="https://developer.mozilla.org/zh-CN/">
+  <img src="mdn_logo.svg" alt="MDN Web 文档" />
+</a>
+```
+
+**使用 title 属性添加额外提示信息**
+
+`<a>` 标签的 title 属性主要用于提供额外的提示信息。当用户的鼠标悬停在该链接上时，浏览器会显示一个包含该文本的默认提示框（Tooltip）。
+
+```html
+<p>
+  我创建了一个指向
+  <a
+    href="https://www.mozilla.org/zh-CN/"
+    title="了解 Mozilla 使命以及如何参与贡献的最佳站点。">
+    Mozilla 主页</a
+  >的超链接。
+</p>
+```
+
+**页内链接**
+
+超链接除了可以链接到文档外，也可以链接到 HTML 文档的特定部分（被称为**文档片段**）。需要先给要链接到的元素分配一个 `id` 属性。
 
 ```html
 <h2 id="Mailing_address">邮寄地址</h2>
 ```
 
-为了链接到那个特定的 `id`，要将它放在 URL 的末尾，并在前面包含井号（`#`），例如：
+然后将它放在超链接的 URL 的末尾，并在前面包含井号`#`，例如：
 
 ```html
 <p>
@@ -414,13 +372,13 @@ HTML 有个用于标记联系方式的元素——[`<address>`](https://develope
 </p>
 ```
 
-[**绝对 URL 和相对 URL**](https://developer.mozilla.org/zh-CN/docs/Learn_web_development/Core/Structuring_content/Creating_links#%E7%BB%9D%E5%AF%B9_url_%E5%92%8C%E7%9B%B8%E5%AF%B9_url)
+**绝对 URL 和相对 URL**
 
-- 绝对路径
-    - 指向由其在 Web 上的绝对位置定义的位置，包括[协议](https://developer.mozilla.org/zh-CN/docs/Glossary/Protocol)和[域名](https://developer.mozilla.org/zh-CN/docs/Glossary/Domain_name)。像下面的例子，如果 `index.html` 页面上传到了 `projects` 这一个目录。并且 `projects` 目录位于 web 服务站点的根目录，web 站点的域名为 `https://www.example.com`，那么这个页面就可以通过 `https://www.example.com/projects/index.html` 访问（或者通过 `https://www.example.com/projects/` 来访问，因为在没有指定特定的 URL 的情况下，大多数 web 服务器会默认访问加载 `index.html` 这类页面）
-- 相对路径
-    - 指向与你链接的文件相关的位置
-    
+- 绝对路径：指向由其在 Web 上的绝对位置定义的位置，包括协议和域名
+
+    - 例如，如果 `index.html` 页面上传到了 `projects` 这一个目录。并且 `projects` 目录位于 web 服务站点的根目录，web 站点的域名为 `https://www.example.com`，那么这个页面就可以通过 `https://www.example.com/projects/index.html` 访问
+    - 或通过 `https://www.example.com/projects/` 来访问。在没有指定特定的 URL 的情况下，大多数 web 服务器会默认访问加载 `index.html` 
+- 相对路径：指向链接的文件目录的位置
     ```html
     <!-- 上一级目录中的图片 -->
     <img src="../2.jpg">
@@ -428,19 +386,13 @@ HTML 有个用于标记联系方式的元素——[`<address>`](https://develope
     <!-- 上上一级目录，photo下的文件 -->
     <img src="../../photo/1.png" />    <!-- 每一个../可以理解为一次“cd ..”操作 -->
     ```
-    
 
-不建议使用绝对 URL 进行链接。
 
-你需要托管你想要在网站上使用的图像，在比较简单的情况下，通常我们会把网站的图像保存在与 HTML 相同的服务器上。
-
-此外，从维护的角度来说，使用相对 URL 比绝对 URL 更有效率（当你将网站迁移到不同的域名时，你不需要更新所有 URL，使其包含新域名）。在更高级的设置中，你可能会使用[内容分发网络（CDN）](https://developer.mozilla.org/zh-CN/docs/Glossary/CDN)来传递图像。
+不建议使用绝对 URL 进行链接，通常网站的图像会保存在与 HTML 相同的服务器上。且从维护的角度来说，使用相对 URL 比绝对 URL 更有效率（当网站迁移到不同的域名时，不需要更新所有 URL）
 
 ### 特殊字符
 
-在 HTML 中，字符 `<`、`>`、`"`、`'` 和 `&` 是特殊字符。它们是 HTML 语法本身的一部分。
-
-可用于转义“<” “>” 这样的字符
+在 HTML 中，字符 `<`、`>`、`"`、`'` 和 `&` 是特殊字符，它们是 HTML 语法本身的一部分，在使用时需要进行转义。
 
 | 字面字符 | 字符引用等效项 |
 | --- | --- |
@@ -450,15 +402,15 @@ HTML 有个用于标记联系方式的元素——[`<address>`](https://develope
 | ' | `&apos;` |
 | & | `&amp;` |
 
----
+
 
 # **HTML 中的图片**
 
-要想在网页上放置简单的图像，我们需要使用 [`<img>`](https://developer.mozilla.org/zh-CN/docs/Web/HTML/Reference/Elements/img) 元素。
+使用 `<img>` 元素在网页上放置简单的图像。
 
-这个元素是[空元素](https://developer.mozilla.org/zh-CN/docs/Glossary/Void_element)（即无法包含任何子内容和结束标签），它需要两个属性才能起作用：`src` 和 `alt`。`src` 属性包含一个 URL，该 URL 指向要嵌入页面的图像。
+这个元素是空元素（即无法包含任何子内容和结束标签），它需要`src` 和 `alt`两个属性才能起作用。`src` 属性包含一个 URL，该 URL 指向要嵌入页面的图像。
 
-`src` 属性可以是相对 URL 或绝对 URL，这与 [`<a>`](https://developer.mozilla.org/zh-CN/docs/Web/HTML/Reference/Elements/a) 元素的 `href` 属性类似。如果没有 `src` 属性，`img` 元素就没有图像可加载。
+`src` 属性可以是相对 URL 或绝对 URL，这与 `<a>` 元素的 `href` 属性类似。如果没有 `src` 属性，`img` 元素就没有图像可加载。
 
 `alt`的值应该是图片的文本描述，用于在图片无法显示或者因为网速慢而加载缓慢的情况下使用。
 
@@ -478,9 +430,9 @@ HTML 有个用于标记联系方式的元素——[`<address>`](https://develope
   title="A T-Rex on display in the Manchester University Museum" />
 ```
 
-这会给我们一个鼠标悬停提示，和链接标题一样。然而，我们并不推荐它——`title` 有很多无障碍问题，这些问题主要是基于这样一个事实，即屏幕阅读器的支持并不完善，除此之外大多数浏览器都不会显示它，除非你将鼠标悬停在上面。
+与超链接一样，会增加一个鼠标悬停提示(Tooltip)。不过MDN docs并不推荐其使用，出于很多很多无障碍问题，即屏幕阅读器的支持并不完善。而且大多数浏览器都不会显示它，除非鼠标悬停在上面。
 
-在HTML中为图片添加[**宽度和高度**](https://developer.mozilla.org/zh-CN/docs/Learn_web_development/Core/Structuring_content/HTML_images#%E5%AE%BD%E5%BA%A6%E5%92%8C%E9%AB%98%E5%BA%A6)
+**在HTML中为图片添加宽度和高度**
 
 ```html
 <img
@@ -491,19 +443,13 @@ HTML 有个用于标记联系方式的元素——[`<address>`](https://develope
   height="341" />
 ```
 
-这样做有一个好处。你页面的 HTML 和图片是分开的资源，由浏览器用相互独立的 HTTP(S) 请求来获取。一旦浏览器接收到 HTML，它就会开始将其显示给用户。如果图片尚未接收到（通常会是这种情况，因为图片文件的大小通常比 HTML 文件大得多），那么浏览器将只渲染 HTML，并在图片接收到后立即更新页面。
+由于HTML与图片是独立请求的，图片加载完成前浏览器无法确定其尺寸，导致图片渲染时挤占空间，引发页面文本偏移（重排），严重影响阅读体验。
 
-当图片加载完成时，浏览器会将图片添加到页面中。由于图片占据空间，浏览器必须将文本向下移动，以适应图片的位置：
+因此，在HTML中为图片显式指定 `width` 和 `height` 属性，能让浏览器在图片下载前预先分配好占位空间，从而避免内容加载时的页面跳动。
 
-这样移动文本对用户来说非常分散注意力，尤其是如果他们已经开始阅读文本的情况下。
+**为图片搭配文字解说**
 
-如果你在 HTML 中使用 `width` 和 `height` 属性来指定图片的实际大小，那么在下载图片之前，浏览器就知道需要为其留出多少空间。
-
-这样的话，当图片下载完成时，浏览器不需要移动周围的内容。
-
-HTML 的 [`<figure>`](https://developer.mozilla.org/zh-CN/docs/Web/HTML/Reference/Elements/figure) 和 [`<figcaption>`](https://developer.mozilla.org/zh-CN/docs/Web/HTML/Reference/Elements/figcaption) 元素适用于[**通过为图片搭配说明文字的方式来解说图片](https://developer.mozilla.org/zh-CN/docs/Learn_web_development/Core/Structuring_content/HTML_images#%E9%80%9A%E8%BF%87%E4%B8%BA%E5%9B%BE%E7%89%87%E6%90%AD%E9%85%8D%E8%AF%B4%E6%98%8E%E6%96%87%E5%AD%97%E7%9A%84%E6%96%B9%E5%BC%8F%E6%9D%A5%E8%A7%A3%E8%AF%B4%E5%9B%BE%E7%89%87)。**
-
-将
+使用默认html元素方式：
 
 ```html
 <div class="figure">
@@ -518,7 +464,7 @@ HTML 的 [`<figure>`](https://developer.mozilla.org/zh-CN/docs/Web/HTML/Referen
 </div>
 ```
 
-变为更规范的
+更推荐使用 `<figure>` 和 `<figcaption>` 元素的方式：
 
 ```html
 <figure>
@@ -535,15 +481,17 @@ HTML 的 [`<figure>`](https://developer.mozilla.org/zh-CN/docs/Web/HTML/Referen
 </figure>
 ```
 
-# 表单
+
+
+# HTML表单
 
 一个基础的表单包含以下三个部分：
 
-- 一个 [`<form>`](https://developer.mozilla.org/zh-CN/docs/Web/HTML/Reference/Elements/form) 元素，用于包裹表单的所有内容。所有包含在 `<form></form>` 标签内的表单控件都属于同一个表单，它们的数据会在表单提交时一起发送。
-- 一对或多对 [`<label>`](https://developer.mozilla.org/zh-CN/docs/Web/HTML/Reference/Elements/label) 元素与表单控件元素（通常是 [`<input>`](https://developer.mozilla.org/zh-CN/docs/Web/HTML/Reference/Elements/input) 元素，但也有其他类型，例如 [`<select>`](https://developer.mozilla.org/zh-CN/docs/Web/HTML/Reference/Elements/select)）：
+- 一个 `<form>` 元素，用于包裹表单的所有内容。所有包含在 `<form></form>` 标签内的表单控件都属于同一个表单，它们的数据会在表单提交时一起发送。
+- 一对或多对 `<label>` 元素与表单控件元素（通常是 `<input>` 元素，但也有其他类型，例如 `<select>`）：
   - 表单控件元素允许用户选择或者输入一些数据，这些数据将在表单提交时发送到服务器。
   - `<label>` 元素为表单控件提供一个标识标签，用于描述应在控件中输入的数据内容。
-- 一个 [`<button>`](https://developer.mozilla.org/zh-CN/docs/Web/HTML/Reference/Elements/button) 元素，用于提交表单。
+- 一个 `<button>` 元素，用于提交表单。
 
 ```html
 <!doctype html>
@@ -571,30 +519,25 @@ HTML 的 [`<figure>`](https://developer.mozilla.org/zh-CN/docs/Web/HTML/Referen
 </html>
 ```
 
-### [**`<form>` 元素**](https://developer.mozilla.org/zh-CN/docs/Learn_web_development/Core/Structuring_content/HTML_forms#form_%E5%85%83%E7%B4%A0)
+### **`<form>` 元素**
 
-[`<form>`](https://developer.mozilla.org/zh-CN/docs/Web/HTML/Reference/Elements/form) 元素作为表单的外层容器，用于将所有的表单控件组织到一起。当点击 `<button>` 按钮时，所有在表单控件中填写的数据将会被提交到服务器。
+`<form>` 元素作为表单的外层容器，用于将所有的表单控件组织到一起。当点击 `<button>` 按钮时，所有在表单控件中填写的数据将会被提交到服务器。
 
-- `action`：包含一个路径，用于指定提交的表单数据将发送到哪个页面进行处理。稍后，当你提交表单时，你会在 URL 中看到 `/submit_page`。你还会收到一个 [`404`](https://developer.mozilla.org/zh-CN/docs/Web/HTTP/Reference/Status/404) 错误响应，因为处理数据的页面实际上并不存在，但目前这样做是没有问题的。
-- `method`：指定将表单数据发送到服务器时使用的数据传输[方法](https://developer.mozilla.org/zh-CN/docs/Web/HTTP/Reference/Methods)。现在你不必太过担心这个属性；当值为 `get` 时，数据会作为参数附加在 URL 的末尾进行发送。
+- `action`：包含一个路径，用于指定提交的表单数据将发送到哪个页面进行处理
+- `method`：指定将表单数据发送到服务器时使用的数据传输方法
 
-### [`<label>` 元素](https://developer.mozilla.org/zh-CN/docs/Learn_web_development/Core/Structuring_content/HTML_forms#label_%E5%85%83%E7%B4%A0)
+### `<label>` 元素
 
-[`<label>`](https://developer.mozilla.org/zh-CN/docs/Web/HTML/Reference/Elements/label) 元素为表单控件提供了标识性标签，用于描述应该在控件中输入的数据。你可以在 `<label>` 元素中放置任意文本内容，但这些内容应准确描述关联表单控件所期望的数据类型。标签与控件之间的关联方式是：给表单控件设置一个 `id` 属性，然后给 `<label>` 设置 `for` 属性，其值与该控件的 `id`相同。
-
-例如：
+`<label>` 元素为表单控件提供了标识性标签，用于描述应该在控件中输入的数据。与控件之间的关联方式是：给表单控件设置一个 `id` 属性，然后给 `<label>` 设置 `for` 属性，其值与该控件的 `id`相同。
 
 ```html
 <label for="name">姓名（必填）：</label>
 <input type="text" name="name" id="name" required />
 ```
 
-`<label>` 元素的重要性体现在多个方面，尤其包括以下几点：
+`<label>` 元素有助于视力障碍用户使用屏幕阅读器浏览和操作网页内容。屏幕阅读器在遇到每个控件时，会朗读与之关联的标签文本，让用户更容易理解每个控件需要输入什么内容。更重要的是，它允许用户不仅可以点击控件本身，还可以点击标签文本来聚焦表单控件，也就是**扩大可点击区域**，这对尺寸较小，精准操作较为困难的触摸屏移动设备用户尤其有用。
 
-- 当视力障碍用户使用屏幕阅读器浏览和操作网页内容时，屏幕阅读器在遇到每个控件时，会朗读与之关联的标签文本。这能让用户更容易理解每个控件需要输入什么内容。
-- 它们允许用户不仅可以点击控件本身，还可以点击标签文本来聚焦表单控件。这对移动设备用户尤其有用，因为在触摸屏上用手指精确选择表单控件可能比较困难。在这种情况下，扩大 **可点击区域** 会非常有帮助。
-
-以上的标签样式被称为**显式表单标签**——控件与标签之间的关联是通过 `id` 和 `for` 属性显式建立的。也可以通过将控件嵌套在标签内的方式实现 **隐式表单标签**，
+以上的标签样式被称为**显式表单标签**——控件与标签之间的关联是通过 `id` 和 `for` 属性显式建立的。也可以通过将控件嵌套在标签内的方式实现 **隐式表单标签**：
 
 ```html
 <label>
@@ -603,27 +546,27 @@ HTML 的 [`<figure>`](https://developer.mozilla.org/zh-CN/docs/Web/HTML/Referen
 </label>
 ```
 
-### [`<input>` 元素](https://developer.mozilla.org/zh-CN/docs/Learn_web_development/Core/Structuring_content/HTML_forms#input_%E5%85%83%E7%B4%A0)
+### `<input>` 元素
 
-[`<input>`](https://developer.mozilla.org/zh-CN/docs/Web/HTML/Reference/Elements/input) 元素表示用户在表单中输入的各种数据项。让我们来看一个基础表单中的例子：
+`<input>` 元素表示用户在表单中输入的各种数据项
 
 ```html
 <input type="text" name="name" id="name" required />
 ```
 
-这些属性的含义如下：
+属性的含义如下：
 
-- `type`：指定要创建的表单控件类型。表单控件类型有很多，从各种简单的文本字段，到单选按钮、复选框等。当值为 `text` 时，会渲染一个可接受任意文本的基本文本框。
-  - [`<input type="radio">`](https://developer.mozilla.org/zh-CN/docs/Web/HTML/Reference/Elements/input/radio) ：单选按钮
-  - [`<input type="checkbox">`](https://developer.mozilla.org/zh-CN/docs/Web/HTML/Reference/Elements/input/checkbox) ：多选框（打勾）
-  - 更多的输入类型可以参考w3c school
-- `name`：为该数据项指定一个名称。当表单提交时，数据会以名值对（name/value pairs）的形式发送。一般来说，`name` 属性的值就是这个数据项的“名称”，而用户在文本框输入的数据就是这个数据项的“值”。
-  - 比如当有多个radio类型的输入在同一name下时，才能实现单选的功能
-- `id`：指定一个用于标识该元素的 ID。在这里，它用于将该表单控件与对应的 `<label>` 标签关联起来。
-- `value` ：此输入的默认值（缺省值），也是用于提交的值。常用与radio和checkbox。
-- `required`：指定该表单控件在提交表单前必须填写。这应仅用于必填字段，而不应设置在可选字段上。
+- `type`：指定要创建的表单控件类型，从各种简单的文本字段，到单选按钮、复选框等。当值为 `text` 时，会渲染一个可接受任意文本的基本文本框。
+  - `type="radio"` ：单选按钮
+  - `type="checkbox"` ：多选框（打勾）
+  - ...
+- `name`：为该数据项指定一个名称。当表单提交时数据会以名值对（name/value pairs）的形式发送。
+  - 如当有多个radio类型的输入在同一name下时，实现单选的功能
+- `id`：指定一个用于标识该元素的 ID。用于将该表单控件与对应的 `<label>` 标签关联起来。
+- `value` ：此输入的默认值（缺省值），常用与radio和checkbox类型的表单。
+- `required`：指定该表单控件在提交表单前必须填写，应用于必填字段上。
 
- [`<select>`](https://developer.mozilla.org/zh-CN/docs/Web/HTML/Reference/Elements/select)和 [`<option>`](https://developer.mozilla.org/zh-CN/docs/Web/HTML/Reference/Elements/option) ：下拉菜单
+ `<select>`和 `<option>` ：下拉菜单
 
 ```html
 <label for="transport">出行方式：</label>
@@ -638,7 +581,7 @@ HTML 的 [`<figure>`](https://developer.mozilla.org/zh-CN/docs/Web/HTML/Referen
 </select>
 ```
 
- 使用option group可以进行分组
+可以进行分组
 
 ```html
 <form>
@@ -667,111 +610,14 @@ HTML 的 [`<figure>`](https://developer.mozilla.org/zh-CN/docs/Web/HTML/Referen
 </form>
 ```
 
-`fieldset` 和`legend` 
-
-用于分组多个输入
-
-[`<textarea>`](https://developer.mozilla.org/zh-CN/docs/Web/HTML/Reference/Elements/textarea) ：多行文本输入框
-
-它们的行为与 `<input type="text">` 元素类似，不同之处在于它们允许输入多行文本。`rows` 属性指定文本区域默认显示的行数，而 `cols` 属性指定文本区域默认显示的列数。如果未指定这两个属性，浏览器默认使用 `cols="20"` 和 `rows="2"`。
+`<textarea>` ：多行文本输入框，可输入多行文本。`rows` 属性指定文本区域默认显示的行数，而 `cols` 属性指定文本区域默认显示的列数。如果未指定这两个属性，浏览器默认使用 `cols="20"` 和 `rows="2"`。
 
 ```html
 <label for="comments">其他备注：</label>
 <textarea id="comments" name="comments" rows="5" cols="33"></textarea>
 ```
 
-## 在javascript中操作form
 
-获取form元素很简单。DOM属性中存在一个特殊属性叫：`document.forms` ，它是一个named collection，被命名和排序过了。
-
-```jsx
-const form = document.getElementById('myForm');
-// 或者如果没有给出id或类选择器的话，直接
-const form = document.querySelector("form");
-// 在有多个form时，准确选中需要的
-document.forms.test // the form with name="test"
-document.forms["test"] // also the form with name="test"
-document.forms[0] // the first form in the document
-```
-
-以下的方法内容是在form元素基础上获取内部的input
-
-### **使用 `FormData` 对象**
-
-最现代的方法
-
-```jsx
-// 获取表单元素
-const form = document.getElementById('myForm');
-
-// 创建 FormData 对象
-const formData = new FormData(form);
-
-// 获取单个字段的值
-const username = formData.get('username');
-const email = formData.get('email');
-
-// 通过 getAll() 获取所有同名字段的值（如复选框）
-console.log(formData.getAll('hobby')); // ["reading"]
-
-// 转换为普通对象（需要额外处理）
-const data = Object.fromEntries(formData);
-console.log(data);
-
-// 遍历所有数据
-for (let [key, value] of formData) {
-  console.log(key, value);
-}
-// 输出：
-// username 张三
-// email zhang@example.com
-// password (空字符串，如果没输入)
-// city shanghai
-// hobby reading (只输出选中的)
-```
-
-### **通过DOM属性**
-
-最方便的方法
-
-```jsx
-const form = document.forms[0];
-// or
-const form = document.getElementById('myForm');
-
-// element with the name "fname"d
-form.elements.fname;
-// shorter notation:
-form.fname;
-
-//get value
-const username = form.username.value;
-const email = form.email.value;
-const city = form.city.value;
-
-// since there are multiple elements with the name "age", this returns a collection
-const ages = form.elements.age;
-```
-
-### 使用 querySelector 选择器
-
-更麻烦、更灵活准确
-
-```jsx
-const form = document.getElementById('myForm');
-
-// 使用 querySelector 获取特定输入
-const username = form.querySelector('input[name="username"]').value;
-const email = form.querySelector('input[type="email"]').value;
-const city = form.querySelector('select[name="city"]').value;
-
-// 获取所有选中的复选框
-const checkedHobbies = Array.from(form.querySelectorAll('input[name="hobby"]:checked'))
-                          .map(el => el.value);
-console.log(checkedHobbies); // ["reading"]
-```
-
-# 
 
 # HTML表格
 
@@ -780,7 +626,7 @@ html默认的表格样式没有边框
 ### 基本表格标签
 
 1. **`<table>`**
-    - **作用**：这是定义表格的容器标签。所有其他表格标签都必须放在 `<table>` 和 `</table>` 之间。
+    - **作用**：定义表格的容器标签。所有其他表格标签都必须放在 `<table>` 和 `</table>` 之间。
     - **说明**：它标志着HTML表格的开始和结束。
 2. **`<tr>`**
     - **作用**：代表“表格行”（Table Row）。它用于定义表格中的一行。
@@ -793,7 +639,7 @@ html默认的表格样式没有边框
         - 使用时将标题行td标签替换为th
     - **说明**：通常用于第一行或第一列，作为行或列的表头。浏览器默认会将其内容呈现为**粗体且居中**显示，以区别于 `<td>`。
 
-### [**允许单元格跨越多行和列**](https://developer.mozilla.org/zh-CN/docs/Learn_web_development/Core/Structuring_content/HTML_table_basics#%E5%85%81%E8%AE%B8%E5%8D%95%E5%85%83%E6%A0%BC%E8%B7%A8%E8%B6%8A%E5%A4%9A%E8%A1%8C%E5%92%8C%E5%88%97)
+### **允许单元格跨越多行和列**
 
 `colspan` 和 `rowspan` 属性，可以实现这些效果。这两个属性接受一个没有单位的数字值，数字决定了它们的宽度或高度是几个单元格。比如，`colspan="2"` 会使单元格横跨两列。
 
@@ -838,9 +684,9 @@ html默认的表格样式没有边框
 </html>
 ```
 
-### [**为表格中的列提供共同的样式**](https://developer.mozilla.org/zh-CN/docs/Learn_web_development/Core/Structuring_content/HTML_table_basics#%E4%B8%BA%E8%A1%A8%E6%A0%BC%E4%B8%AD%E7%9A%84%E5%88%97%E6%8F%90%E4%BE%9B%E5%85%B1%E5%90%8C%E7%9A%84%E6%A0%B7%E5%BC%8F)
+### **为表格中的列提供共同的样式**
 
-不使用<col>
+不使用`<col>`时需要逐个行元素给定样式
 
 ```html
 <table>
@@ -859,15 +705,15 @@ html默认的表格样式没有边框
 </table>
 ```
 
-[**使用 <col> 应用样式**](https://developer.mozilla.org/zh-CN/docs/Learn_web_development/Core/Structuring_content/HTML_table_basics#%E4%BD%BF%E7%94%A8_col_%E5%BA%94%E7%94%A8%E6%A0%B7%E5%BC%8F)
+**使用`<col>`应用样式**
 
-可以在 `<col>` 元素上一次性指定信息，而不是像上面这样做。`<colgroup>` 容器就在开始标记 `<table>`下面，`<col>` 元素在 `<colgroup>` 容器内指定。
+可以在 `<col>` 元素上一次性指定一列的样式。使用`<colgroup>` 容器就标记 `<table>`开始的位置，`<col>` 元素在 `<colgroup>` 容器内指定。
 
 ```html
 <table>
   <colgroup>
     <col />
-    <col style="background-color: yellow" /> /* 位置对应，这里是第二列*/
+    <col style="background-color: yellow" /> /* 位置对应，这里指的是第二列的样式*/
   </colgroup>
   <tr>
     <th>数据 1</th>
@@ -884,9 +730,9 @@ html默认的表格样式没有边框
 </table>
 ```
 
-定义了两个“样式列”，其中一个为第二列每列指定样式信息。没有为第一列设计样式，但仍必须包含一个空白的 `<col>` 元素，否则样式将只应用于第一列。
+上例定义了两个“样式列”，并为第二列每列指定样式信息，第一列设计样式没有指定，但必须包含这个空白 `<col>` 元素占位。
 
-如果想将样式信息应用于两列，只需包含一个带有 `span` 属性的 `<col>` 元素即可，就像这样：
+如果想将样式信息应用于多列，可使用带 `span` 属性的 `<col>` 元素：
 
 ```html
 <colgroup>
@@ -896,15 +742,13 @@ html默认的表格样式没有边框
 
 ### 表格进阶
 
-这些标签在样式上不会产生很大的变化，但是对视障人士很有帮助。
-
-除了以上四个基础标签，还有一些用于增强表格结构和语义的标签：
+除了以上四个基础标签，还有一些用于增强表格结构和语义的标签。这些标签在样式上不会产生很大的变化，但是对视障人士很有帮助。
 
 1. **`<caption>`**
     - **作用**：为表格定义一个标题。这个标题会显示在表格的上方。
     - **说明**：它必须是 `<table>` 元素的**第一个子元素**。
 2. **`<thead>`**
-    - **作用**：用于将表格的**表头**部分分组在一起。通常包含一个或多个 `<tr>`，而这些 `<tr>` 里面又包含 `<th>`单元格。
+    - **作用**：用于将表格的**表头**部分组合在一起。通常包含一个或多个 `<tr>`，而这些 `<tr>` 里面又包含 `<th>`单元格。
     - **说明**：用于定义表格的列标题行。在打印长表格时，`<thead>` 的内容可能会在每一页顶部都重复。
 3. **`<tbody>`**
     - **作用**：用于将表格的**主体**内容分组在一起。包含表格的主要数据。
@@ -943,26 +787,23 @@ html默认的表格样式没有边框
 </table>
 ```
 
-其他可用于无障碍的特性
+可用于无障碍的特性还有`scope`，`id`和`headers`等。
 
-- scope
-- id和headers：精准定位每一个单元格
+
 
 # HTML按钮
 
 ```html
 <button>点击这里</button>
-
-<!-- 另一种方式 -->
-<input type="submit" value="点击这里" />
 ```
 
-当一个 [`<button>`](https://developer.mozilla.org/zh-CN/docs/Web/HTML/Reference/Elements/button) 元素被放在 `form` 元素中时，它的默认行为是提交表单，只要没有无效数据阻止客户端表单验证。你在之前的基础表单示例中已经见过了这种行为。
-
-注意**自动提交行为会刷新界面**，所以有时候需要阻止这一行为
+当一个 `<button>` 元素被放在 `form` 元素中时，它的默认行为是提交表单。**自动提交行为会刷新界面**，有时候需要阻止这一行为。
 
 通过 `<button>` 元素的 `type` 属性可以指定按钮的其他行为：
 
-- `<button type="submit">` 明确声明该按钮是“提交按钮”。一般来说不需要显式声明，除非你的 `<form>` 中包含了多个按钮，并且你想明确表示哪个按钮是用于提交表单的。这种情况非常罕见。
-- `<button type="reset">` 创建一个*重置按钮*——这会立即清空表单中输入的所有内容，将表单恢复到初始状态。**不建议使用重置按钮**——在早期的网页中它们比较常见，但通常会造成更多困扰。许多人曾经经历过填写完长长的表单后，不小心点击了“重置”按钮而不是“提交”，结果只能重新填写表单。
-- `<button type="button">` 创建一个普通按钮，其行为和 `<form>` 外的按钮一样。正如之前所见，普通按钮默认什么都不做，需要使用 JavaScript 来给它们添加功能。
+- `<button type="submit">` 明确声明该按钮是“提交按钮”。一般来说不需要显式声明，除非 `<form>` 中包含了多个按钮，并且需要明确表示哪个按钮是用于提交表单的。
+- `<button type="reset">` 是一个重置按钮，点击会立即清空表单中输入的所有内容，将表单恢复到初始状态，早期的网页比较常见，**不建议使用**。许多人曾经经历过填写完长长的表单后，不小心点击了重置按钮而不是提交，只能重新填写表单。
+- `<button type="button">` 一个普通按钮，其行为和 `<form>` 之外的按钮一样。默认什么都不做，需要使用 JavaScript 来添加功能。
+
+
+Last updated: 15/08/2026
