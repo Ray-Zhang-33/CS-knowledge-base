@@ -1,23 +1,38 @@
 # 基本格式
 
-```html
-<!-- 引入html文件 -->
-<link rel="stylesheet" href="CSS/styles.css">
-```
+由选择器，和大括号包裹的若干对属性与值构成
 
 ```css
-/* CSS内容 */
+选择器 {
+  属性:值; 
+  属性:值;
+  ...
+} 
+```
 
-/* 选择器 {属性:值; 属性:值 ...} */ 
+示例：
+
+```css
+/* styles.css */
+
 p {
     color:red;
     text-align:center;
 }
 ```
+引入html文件：
+
+```html
+<!--  index.html -->
+
+<link rel="stylesheet" href="CSS/styles.css">
+```
+
+
 
 # CSS重设
 
-不同浏览器对 HTML 元素有自己的默认样式，在开发中会带来困扰（如body默认自带8px的margin）。重设的目的就是把这些默认样式统一“归零”或“标准化”，让页面在不同浏览器中呈现一致的效果。
+不同浏览器对 HTML 元素有自己的默认样式，如body默认自带8px的margin，这回在开发过过程中带来困扰。重设的目的就是把这些默认样式统一“归零”或“标准化”，让页面在不同浏览器中呈现一致的效果。
 
 最简单直接的方案：
 
@@ -29,7 +44,9 @@ p {
 }
 ```
 
-现代方案一般使用Normalize.css，很多库如tailwind CSS中也自带重设的功能。
+现代方案一般使用Normalize.css，很多库也自带重设的功能，如tailwind CSS在引入后会自动进行 CSS 样式重置。
+
+
 
 # CSS基础
 
@@ -39,9 +56,7 @@ p {
 
 **在 CSS 中，并非所有属性都必须带单位。**实际上，许多属性支持无单位值。如line-height属性属性可以接受无单位值，作为一个相对属性值
 
-
-
-- **绝对单位：** 1 `in`=2.54`cm`=25.4`mm`=72`pt`=6`pc`
+**绝对单位：** 1 `in`=2.54`cm`=25.4`mm`=72`pt`=6`pc`
 
 各种单位的含义：
 
@@ -49,24 +64,31 @@ p {
 - `cm`：厘米Centimeters
 - `mm`：毫米Millimeters
 - `pt`：点Points，或者叫英镑 (1点 = 1/72英寸)
-- `pc`：皮卡Picas (1 皮卡 = 12 点)
+- `pc`：派卡Picas (1 皮卡 = 12 点)
 
-- **相对单位**
-    - `px`：像素
-    - `em` 
-      - 用于 `margin`、`padding`、`width` 等其他属性时，是相对于**当前元素自身**的字体大小
-      - 用于 [`font-size`](https://developer.mozilla.org/zh-CN/docs/Web/CSS/font-size) 时，是相对于父元素的字体大小
-      - `rem` 是相对于根元素的字体大小
-    - `vh` 和 `vw` 分别相对于视口的高度和宽度。`1vh` 等于视口高度的 1%，`1vw` 则为视口宽度的 1%
-    - `lh` 和 `rlh` 是类似于 `em` 和 `rem` 的相对长度单位。`lh` 和 `rlh` 的区别在于，前者是相对于元素自身的行高，而后者是相对于根元素（通常是 `<html>`）的行高。
-    - `百分比` ：在许多情况下，百分比与长度的处理方法是一样的。百分比的问题在于，它们总是相对于其他值设置的。例如，如果将元素的字体大小设置为百分比，那么它将是元素父元素字体大小的百分比。如果使用百分比作为宽度值，那么它将是父值宽度的百分比。
-    - `fr` ：fraction（比例单位） 的缩写，表示网格容器中可分配空间的一部分，是 CSS Grid 独有的单位
+
+**相对单位**
+
+- `px`：像素
+- `em` 
+  - 用于 `margin`、`padding`、`width` 等其他属性时，是相对于**当前元素自身**的字体大小
+  - 用于 `font-size` 时，是相对于父元素的字体大小
+  - `rem` 是相对于根元素的字体大小
+- `vh` 和 `vw` 分别相对于视口的高度和宽度。`1vh` 等于视口高度的 1%，`1vw` 则为视口宽度的 1%
+- `lh` 和 `rlh` 用于排版和行高计算。`lh` (Line Height)**：**相对于当前元素自身的行高，`rlh` (Root Line Height)**：**相对于根元素（`<html>`）的行高
+- `百分比` ：参考其父元素值的百分比。
+  - `font-size`：参考其父元素字体大小
+  - `line-height`：参考元素自身的`font-size`
+  - `width` / `height`：参考父元素的宽和高
+  - `margin` / `padding`：参考父元素的宽度，即使是上下边距，参照的也是父元素的宽度
+
+- `fr` ：fraction（比例单位） 的缩写，表示网格容器中可分配空间的一部分，是 CSS Grid 独有的单位
 
 ## CSS数学函数
 
-CSS 支持[数学函数](https://developer.mozilla.org/zh-CN/docs/Web/CSS/CSS_Values_and_Units/CSS_Value_Functions#%E6%95%B0%E5%AD%A6%E5%87%BD%E6%95%B0)，它允许我们执行计算，而不是依赖于静态值或在 JavaScript 中进行计算。最常见的数学函数之一是 [`calc()`](https://developer.mozilla.org/zh-CN/docs/Web/CSS/calc)，它允许你执行加法、减法、乘法和除法等操作。
+CSS 支持数学函数，可不依赖 JavaScript 执行计算。最常见的数学函数之一是 `calc()`，它允许执行加法、减法、乘法和除法等操作。
 
-例如，假设我们希望将某个元素的宽度设置为其父容器宽度的 20% 加上 100px。我们无法使用静态值指定此宽度 —— 如果父容器使用百分比宽度（或诸如 `em` 或 `rem` 之类的相对单位），则它会根据使用环境以及其他因素（例如用户的设备或浏览器窗口宽度）而变化。但是，我们可以使用 `calc()` 将该元素的宽度设置为其父容器宽度的 20% 加上 100px。20% 基于父容器（`.wrapper`）的宽度，如果该宽度发生变化，计算结果也会随之变化：
+例如，若希望将某个元素的宽度设置为其父容器宽度的 20% 加上 100px，无法使用静态值指定此宽度。使用 `calc()` 将该元素的宽度设置为其父容器宽度的 20% 加上 100px即可实现。20% 基于父容器（`.wrapper`）的宽度，如果该宽度发生变化，计算结果也会随之变化：
 
 ```html
 <div class="wrapper">
@@ -87,15 +109,15 @@ CSS 支持[数学函数](https://developer.mozilla.org/zh-CN/docs/Web/CSS/CSS_Va
 }
 ```
 
-CSS 中还有许多其他数学函数可供使用，例如 [`min()`](https://developer.mozilla.org/zh-CN/docs/Web/CSS/min)、[`max()`](https://developer.mozilla.org/zh-CN/docs/Web/CSS/max) 和 [`clamp()`](https://developer.mozilla.org/zh-CN/docs/Web/CSS/clamp)；它们分别允许你从一组值中选择最小、最大或中间值。你还可以使用[三角函数](https://developer.mozilla.org/zh-CN/docs/Web/CSS/CSS_Values_and_Units/CSS_Value_Functions#%E4%B8%89%E8%A7%92%E5%87%BD%E6%95%B0)，例如 [`sin()`](https://developer.mozilla.org/zh-CN/docs/Web/CSS/sin)、[`cos()`](https://developer.mozilla.org/zh-CN/docs/Web/CSS/cos) 和 [`tan()`](https://developer.mozilla.org/zh-CN/docs/Web/CSS/tan)，来计算围绕某点旋转元素的角度，或选择以[色相角度](https://developer.mozilla.org/en-US/docs/Web/CSS/hue)作为参数的颜色。当你需要对某物的移动和外观进行非常精细的控制时，[指数函数](https://developer.mozilla.org/zh-CN/docs/Web/CSS/CSS_Values_and_Units/CSS_Value_Functions#%E6%8C%87%E6%95%B0%E5%87%BD%E6%95%B0)也可用于动画和过渡。
+CSS 中还有许多其他数学函数可供使用，例如 `min()`、`max()` 和 `clamp()`，其功能分别是从一组值中选择最小、最大或中间值。还可以使用三角函数，例如 `sin()`、`cos()` 和 `tan()`，来计算围绕某点旋转元素的角度，或选择以色相角度作为参数的颜色。当需要对某物的移动和外观进行非常精细的控制时，指数函数也可用于动画和过渡。
 
 ## 颜色
 
-现代计算机支持的标准颜色系统是 24 位色，它通过红、绿、蓝三个通道的不同组合来显示约 1670 万种不同的颜色，每个通道有 256 种不同的值（256 x 256 x 256 = 16,777,216）。
+现代计算机支持的标准颜色系统是 24 位色，通过红、绿、蓝三个通道的不同组合来显示约 1670 万种不同的颜色，每个通道有 256 种不同的值（256 x 256 x 256 = 16,777,216）。
 
-[**十六进制 RGB 值**](https://developer.mozilla.org/zh-CN/docs/Learn_web_development/Core/Styling_basics/Values_and_units#%E5%8D%81%E5%85%AD%E8%BF%9B%E5%88%B6_rgb_%E5%80%BC)
+**十六进制 RGB 值**
 
-当使用十六进制描述 RGB 值时，每**一对**十六进制字符代表一个通道（红、绿、蓝）的十进制数值，允许我们为每个通道指定 256 个可用值中的任意一个（16 x 16 = 256）
+当使用十六进制描述 RGB 值时，由3对16进制数字表示。每**一对**十六进制字符代表一个通道（红、绿、蓝）的十进制数值，为每个通道指定 256 个可用值中的任意一个（16 x 16 = 256）。
 
 ```css
 .one {
@@ -111,9 +133,9 @@ CSS 中还有许多其他数学函数可供使用，例如 [`min()`](https://de
 }
 ```
 
-[**RGB 值**](https://developer.mozilla.org/zh-CN/docs/Learn_web_development/Core/Styling_basics/Values_and_units#rgb_%E5%80%BC)
+**RGB 值**
 
-[`rgb()`](https://developer.mozilla.org/zh-CN/docs/Web/CSS/color_value/rgb) 函数接受三个参数，分别表示颜色的**红**、**绿**和**蓝**通道值，还可以选择性地添加一个由斜杠（'/'）分隔的第四个参数来表示不透明度，其方式与十六进制值非常相似。
+`rgb()` 函数接受三个参数，分别表示颜色的**红**、**绿**和**蓝**通道值，还可以选择性地添加一个由斜杠（'/'）分隔的第四个参数来表示不透明度，其方式与十六进制值非常相似。
 
 ```css
 .one {
@@ -129,74 +151,71 @@ CSS 中还有许多其他数学函数可供使用，例如 [`min()`](https://de
 }
 ```
 
-其他表示方式
+**HWB**
 
-[HWB](https://developer.mozilla.org/zh-CN/docs/Learn_web_development/Core/Styling_basics/Values_and_units#hwb)
+在 CSS 中使用 `hwb()` 函数来表示色相，它指定了一个 `srgb()` 颜色。颜色的三个成分分别是：
 
-在 CSS 中使用色相的一个很好的起点是 [`hwb()`](https://developer.mozilla.org/en-US/docs/Web/CSS/color_value/hwb) 函数，它指定了一个 `srgb()` 颜色。颜色的三个成分分别是：
-
-- **色相（Hue）**：颜色的基本色调。它接受一个介于 0 到 360 之间的 [`<hue>`](https://developer.mozilla.org/en-US/docs/Web/CSS/hue) 值，表示色轮上的角度。
+- **色相（Hue）**：颜色的基本色调。它接受一个介于 0 到 360 之间的 `<hue>` 值，表示色轮上的角度。
 - **白度（Whiteness）**：颜色中有多少白色？它接受一个从 `0%`（无白色）到 `100%`（完全白色）的值。
 - **黑度（Blackness）**：颜色中有多少黑色？它接受一个从 `0%`（无黑色）到 `100%`（完全黑色）的值。
 
-[HSL](https://developer.mozilla.org/zh-CN/docs/Learn_web_development/Core/Styling_basics/Values_and_units#hsl)
+**HSL**
 
-与 `hwb()` 函数类似的是 [`hsl()`](https://developer.mozilla.org/zh-CN/docs/Web/CSS/color_value/hsl) 函数，它也指定了一个 `srgb()` 颜色。HSL 使用**色相**，以及**饱和度**和**亮度**：
+ `hwb()` 函数类似，使用`hsl()` 函数，它也指定了一个 `srgb()` 颜色。HSL 使用**色相**，以及**饱和度**和**亮度**：
 
 - **色相（Hue）**
 - **饱和度（Saturation）**：颜色的饱和度是多少？它接受一个 0–100% 的值，其中 0 表示无颜色（会显示为灰色），100% 表示完全饱和的颜色。
 - **亮度（Lightness）**：颜色的亮度或明度是多少？它接受一个 0–100% 的值，其中 0 表示无亮度（会显示为完全黑色），100% 表示完全亮度（会显示为完全白色）。
-
-`hsl()` 颜色值还可以选择性地添加一个第四个值，用斜杠（`/`）与颜色分隔，表示 alpha 透明度。
+- 还可以选择性地添加一个第四个值，用斜杠（`/`）与颜色分隔，表示 alpha 透明度。
 
 ## 选择器
 
 ### **基本选择器**
 
 - **通用选择器**
-  
+
     ```css
     * {
       text-align: center;
       color: blue;
     }
     ```
-    
+
 - **元素（类）选择器**
-  
-    - 存在很多扩展，基于元素的属性和属性值以类似正则的方式匹配对应的元素
-    
+
+    - 基于元素的属性和属性值以类似正则的方式匹配对应的元素，存在很多扩展
+
         ```css
         h1 {
+          ...
         }
         ```
-    
-    - **属性选择器**
-    
-        - 属于类选择器的拓展
-        - 选中包含指定属性对（属性名/属性值）的元素
-    
-    
-        ```html
-        <input type="radio" name="vote" value="one">
-        <input type="radio" name="vote" value="one">
-        ```
-        
-        ```css
-        input[type="radio"] {
-        	margin:10px;
-        }
-        ```
-    
+
+- **属性选择器**
+
+    - 属于类选择器的拓展
+    - 选中包含指定属性对（属性名/属性值）的元素
+
+      ```html
+      <input type="radio" name="vote" value="one">
+      <input type="radio" name="vote" value="one">
+      ```
+
+      ```css
+      input[type="radio"] {
+        margin:10px;
+      }
+      ```
+
 - **class 选择器**
-    - 代码示例
+    - 最常见的自定义选择器
       
         ```css
         .center {text-align:center;}
         ```
 
 - **id 选择器**
-    - 代码示例
+    - 名字不可重复的选择器
       
         ```css
         #para1
@@ -224,43 +243,35 @@ CSS 中还有许多其他数学函数可供使用，例如 [`min()`](https://de
         
     - 伪类应用实例：
         - `article p:first-child` ：第一个子元素
-        - [`:last-child`](https://developer.mozilla.org/zh-CN/docs/Web/CSS/:last-child) [`:only-child`](https://developer.mozilla.org/zh-CN/docs/Web/CSS/:only-child) [`:invalid`](https://developer.mozilla.org/zh-CN/docs/Web/CSS/:invalid)
-        - [`:hover`](https://developer.mozilla.org/zh-CN/docs/Web/CSS/:hover) [`:focus`](https://developer.mozilla.org/zh-CN/docs/Web/CSS/:focus)
+        - `:last-child` `:only-child` `:invalid`
+        - `:hover` `:focus`
     - 伪元素应用实例
         - `article p::first-line` ：第一行
         - `.box::before` ：在特定元素之前
         
 
----
-
 ### **关系选择器(combinator)**
 
-是选择器的组合，跟搭乐高积木一样
+是选择器的组合，如同搭乐高积木一样
 
-- **后代选择器(decendant)**
+- **后代选择器(decendant)**：包在内部的子元素，包含多层嵌套的子元素
   
-    - 包在内部的子元素，允许嵌套
-    
     ```css
     .box p {
       color: red;
     }
     ```
     
-- **子代关系选择器(child)**
+- **子代关系选择器(child)**：内部但是直接的子元素，不包含嵌套的子元素
   
-    - 内部但是直接的子元素，不包含嵌套的
-    
     ```css
     ul > li {
       border-top: 5px solid red;
     }
     ```
     
-- **邻接兄弟(adjacent sibling)**
+- **邻接兄弟(adjacent sibling)**：在之后紧挨着的（follow）。虽然英文是adjacent sibling具有相邻的意思，但是仅在之后紧接的才有效，之前的邻接的不算。比如下例中的规则，h1前的p不包含在这个选择器中。
   
-    - 在之后紧挨着的（follow）。注意虽然英文是adjacent sibling具有相邻的意思，但是仅有在之后紧接的才有效，之前的邻接的不算。比如下面，h1前的p不算。
-    
     ```css
     body {
       font-family: sans-serif;
@@ -274,10 +285,8 @@ CSS 中还有许多其他数学函数可供使用，例如 [`min()`](https://de
     }
     ```
     
-- **通用兄弟(general sibling)**
+- **通用兄弟(general sibling)**：在之后但是可以不紧挨着的，不包含嵌套的子元素
   
-    - 在之后但是可以不紧挨着的，不包含嵌套
-    
     ```css
     body {
       font-family: sans-serif;
@@ -292,65 +301,56 @@ CSS 中还有许多其他数学函数可供使用，例如 [`min()`](https://de
     ```
     
 
-## 层叠、继承、优先级
+## 优先级、层叠、继承和特异性
 
-样式优先级
+**样式来源的优先级（从高到低）**
 
-- **来源优先级（从高到低）**
-1. **内联样式**（如 **`<h3 style="color: blue;">`**，最高优先级）
-2. **内部样式表**（HTML 文件中的 **`<style>`** 标签）
-3. **外部样式表**（通过 **`<link>`** 引入）
-4. **浏览器默认样式**（最低优先级）
+1. 带有`!important` 的样式：拥有最高优先级，其指定的样式会覆盖其他常规规则的样式，不推荐使用
+2. 内联样式：直接写在HTML元素中的样式，如 `<h3 style="color: blue;">`
+3. 内部样式表和外部样式表：直接写在HTML 文件中`<style>` 标签内部的样式；通过 `<link>` 引入的外部CSS文件。两者优先级一致，后加载的（写在后面的）覆盖先加载的样式。
+4. 浏览器默认样式：最低优先级
 
-元素优先级：#id > .class > 元素
+**层叠（Cascade）**
 
-- **层叠（Cascade）**
-    - 如果 **相同优先级** 的样式冲突（例如两个外部样式表），**后加载的样式会覆盖先加载的样式**。
-    - 比如：如果外部样式放在内部样式的后面，则外部样式将覆盖内部样式
-    - 注意：后者覆盖的规则仅适用于两个选择器相同的情况。如果不同的选择器定义了相同范围内的元素，则不会简单的执行层叠。
+- 不同属性会叠加：多个选择器作用于同一个元素，且设置了不同的属性时，这些设定会同时生效
+- 相同属性依据优先级生效：多个选择器作用于同一个元素，且设置了相同的的属性时，高优先级样式会覆盖低优先级的样式
+- 优先级相同则后来者居上：如果作用于同一元素同一属性的样式设定，其优先级也一模一样时，后加载的样式会覆盖先加载的样式
 
-- 继承：一些设置在父元素上的 CSS 属性是可以被子元素继承的，有些则不能
-    - 有5种属性可以控制继承、初始、浏览器默认等，此处不展开
-    - `all` 是 CSS 中的一个简写属性，它可以一次性重置（几乎）所有 CSS 属性为指定的值
-      
-        ```css
-        blockquote {
-          background-color: orange;
-          border: 2px solid blue;
-        }
-        
-        .fix-this {
-          all: unset;
-        }
-        ```
-        
-        特别适用于：
-        
-        - 快速重置组件样式
-        - 创建样式隔离的区域
-        - 调试时清除样式影响
+**继承**
 
-- [**特异性（Specificity）**](https://developer.mozilla.org/zh-CN/docs/Learn_web_development/Core/Styling_basics/Handling_conflicts#%E4%BC%98%E5%85%88%E7%BA%A7_2)
-    - 一个选择器的优先级可以说是由三个不同的值（或分量）相加，可以认为是百（ID）十（类）个（元素）——三位数的三个位数：
-        - **ID**：选择器中包含 ID 选择器则百位得一分。
-        - **类**：选择器中包含类选择器、属性选择器或者伪类则十位得一分。
-        - **元素**：选择器中包含元素、伪元素选择器则个位得一分。
-    - 内联样式相当于千位（1xxx），所以那个内联样式优先级最高
+显式继承，通过设定 `inherit` 等关键字来控制属性的继承行为，一般不需要手动设定。而隐式继承，即CSS 属性自带的继承是 CSS 最核心特性之一。
 
-- !important字段会让此属性覆盖其他属性，即使是内联样式
-    - 不推荐使用
+虽然CSS有几百个属性，但其隐性继承的一个概括性原则是：与排版和文本相关的属性，绝大多数都会继承；与盒子和布局相关的属性，绝大多数都不会继承。
+
+- 默认继承的（排版相关）：`color`, `font` 系列（`font-size`, `font-family`, `font-weight` 等）, `line-height`, `text-align`, `visibility`, `cursor` 等
+- 默认不继承的（盒子相关）：`border`, `margin`, `padding`, `width`, `height`, `background`, `display` 等
+
+**特异性（Specificity）**
+
+简单来说 id选择器(#) > 类选择器(.) > 元素选择器（h1, p, div...)
+
+更详细的是**优先级计算规则**：一个选择器的优先级由三个不同的值（或分量）相加，可以认为是百（ID）十（类）个（元素），三位数的三个位数：
+
+- **ID**：选择器中包含 ID 选择器则百位得一分
+- **类**：选择器中包含类选择器、属性选择器或者伪类则十位得一分
+- **元素**：选择器中包含元素、伪元素选择器则个位得一分
+- **内联样式**：相当于千位（1xxx），所以内联样式优先级最高
+
+最终根据选择器组合的分数，得出优先级。
+
+
 
 # CSS背景样式
 
 **背景颜色**
 
-[`background-color`](https://developer.mozilla.org/zh-CN/docs/Web/CSS/background-color) 
+`background-color` 
 
 定义了 CSS 中任何元素的背景颜色
 
 **背景图像**
 
-[`background-image`](https://developer.mozilla.org/zh-CN/docs/Web/CSS/background-image) 
+`background-image` 
 
 ```css
 background-image: url("../assets/header.png");
@@ -358,24 +358,24 @@ background-image: url("../assets/header.png");
 
 属性可以在一个元素的背景中显示一个图像
 
-[`background-repeat`](https://developer.mozilla.org/zh-CN/docs/Web/CSS/background-repeat) 属性用于控制图像的平铺行为。可用的值是：
+`background-repeat` 属性用于控制图像的平铺行为。可用的值是：
 
 - `no-repeat`——阻止背景重复平铺。
 - `repeat-x`——仅水平方向上重复平铺。
 - `repeat-y`——仅垂直方向上重复平铺。
 - `repeat`——默认值，在水平和垂直两个方向重复平铺。
 
- [`background-size`](https://developer.mozilla.org/zh-CN/docs/Web/CSS/background-size) 属性，它可以设置[长度](https://developer.mozilla.org/zh-CN/docs/Web/CSS/length)或[百分比](https://developer.mozilla.org/zh-CN/docs/Web/CSS/percentage)值，来调整图像的大小以适应背景。
+ `background-size` 属性，它可以设置长度或百分比值，来调整图像的大小以适应背景。
 
 也可以使用关键字：
 
 - `cover`：浏览器将使图像足够大，使它完全覆盖了盒子区域，同时仍然保持其宽高比。在这种情况下，图像的部分区域可能会跳出盒子外。
 - `contain`：浏览器会将图像调整到适合框内的尺寸。在这种情况下，如果图像的长宽比与盒子的长宽比不同，你可能会在图像的两边或顶部和底部出现空隙。
 
-[`background-position`](https://developer.mozilla.org/zh-CN/docs/Web/CSS/background-position) 属性允许你选择背景图片出现在它所应用的盒子上的位置。这使用了一个坐标系统，其中方框的左上角是 `(0,0)`，方框沿水平（`x`）和垂直（`y`）轴定位。
+`background-position` 属性允许你选择背景图片出现在它所应用的盒子上的位置。这使用了一个坐标系统，其中方框的左上角是 `(0,0)`，方框沿水平（`x`）和垂直（`y`）轴定位。
 
 - 可以使用像 `top` 和 `right` 这样的关键字
-- 或者使用[长度](https://developer.mozilla.org/zh-CN/docs/Web/CSS/length)和[百分比](https://developer.mozilla.org/zh-CN/docs/Web/CSS/percentage)值
+- 或者使用长度和百分比值
 - 也可以将关键字与长度或百分比混合在一起
 - 在这种情况下，第一个值必须指水平位置或偏移，第二个值指垂直位置。
 
@@ -411,7 +411,7 @@ p{
 
 ### 基本属性
 
-[颜色](https://developer.mozilla.org/zh-CN/docs/Learn_web_development/Core/Text_styling/Fundamentals#%E9%A2%9C%E8%89%B2)
+颜色
 
 ```css
 p {
@@ -419,7 +419,7 @@ p {
 }
 ```
 
-[字体大小](https://developer.mozilla.org/zh-CN/docs/Learn_web_development/Core/Text_styling/Fundamentals#%E5%AD%97%E4%BD%93%E5%A4%A7%E5%B0%8F)
+字体大小
 
 最常用的单位是：
 
@@ -435,30 +435,30 @@ html {
 }
 ```
 
-[**字体样式、字体粗细、文本转换和文本装饰**](https://developer.mozilla.org/zh-CN/docs/Learn_web_development/Core/Text_styling/Fundamentals#%E5%AD%97%E4%BD%93%E6%A0%B7%E5%BC%8F%E3%80%81%E5%AD%97%E4%BD%93%E7%B2%97%E7%BB%86%E3%80%81%E6%96%87%E6%9C%AC%E8%BD%AC%E6%8D%A2%E5%92%8C%E6%96%87%E6%9C%AC%E8%A3%85%E9%A5%B0)
+**字体样式、字体粗细、文本转换和文本装饰**
 
-- [`font-style`](https://developer.mozilla.org/zh-CN/docs/Web/CSS/font-style): 用来打开和关闭文本 italic (斜体)。可能的值如下 (你很少会用到这个属性，除非你因为一些理由想将斜体文字关闭斜体状态)：
+- `font-style`: 用来打开和关闭文本 italic (斜体)。可能的值如下 (你很少会用到这个属性，除非你因为一些理由想将斜体文字关闭斜体状态)：
     - `normal`: 将文本设置为普通字体 (将存在的斜体关闭)
     - `italic`: 如果当前字体的斜体版本可用，那么文本设置为斜体版本；如果不可用，那么会利用 oblique 状态来模拟 italics。
     - `oblique`: 将文本设置为斜体字体的模拟版本，也就是将普通文本倾斜的样式应用到文本中。
-- [`font-weight`](https://developer.mozilla.org/zh-CN/docs/Web/CSS/font-weight): 设置文字的粗体大小。这里有很多值可选 (比如 *light*, *normal*, *bold*, *extrabold*, *black*, 等等), 不过事实上你很少会用到 `normal` 和 `bold`以外的值：
+- `font-weight`: 设置文字的粗体大小。这里有很多值可选 (比如 *light*, *normal*, *bold*, *extrabold*, *black*, 等等), 不过事实上你很少会用到 `normal` 和 `bold`以外的值：
     - `normal`, `bold`: 普通或者**加粗**的字体粗细
     - `lighter`, `bolder`: 将当前元素的粗体设置为比其父元素粗体更细或更粗一步。`100`–`900`: 数值粗体值，如果需要，可提供比上述关键字更精细的粒度控制。
-- [`text-transform`](https://developer.mozilla.org/zh-CN/docs/Web/CSS/text-transform): 允许你设置要转换的字体。值包括：
+- `text-transform`: 允许你设置要转换的字体。值包括：
     - `none`: 防止任何转型。
     - `uppercase`: 将所有文本转为大写。
     - `lowercase`: 将所有文本转为小写。
     - `capitalize`: 转换所有单词让其首字母大写。
     - `full-width`: 将所有字形转换成全角，即固定宽度的正方形，类似于等宽字体，允许拉丁字符和亚洲语言字形（如中文，日文，韩文）对齐。
-- [`text-decoration`](https://developer.mozilla.org/zh-CN/docs/Web/CSS/text-decoration): 设置/取消字体上的文本装饰 (你将主要使用此方法在设置链接时取消设置链接上的默认下划线。) 可用值为：
+- `text-decoration`: 设置/取消字体上的文本装饰 (你将主要使用此方法在设置链接时取消设置链接上的默认下划线。) 可用值为：
     - `none`: 取消已经存在的任何文本装饰。
     - `underline`: 文本下划线。
     - `overline`: 文本上划线
     - `line-through`: 穿过文本的线。
 
- [`text-decoration`](https://developer.mozilla.org/zh-CN/docs/Web/CSS/text-decoration) 是一个缩写形式，它由 [`text-decoration-line`](https://developer.mozilla.org/zh-CN/docs/Web/CSS/text-decoration-line), [`text-decoration-style`](https://developer.mozilla.org/zh-CN/docs/Web/CSS/text-decoration-style) 和 [`text-decoration-color`](https://developer.mozilla.org/zh-CN/docs/Web/CSS/text-decoration-color) 构成。
+ `text-decoration` 是一个缩写形式，它由 `text-decoration-line`, `text-decoration-style` 和 `text-decoration-color` 构成。
 
-[**文字阴影**](https://developer.mozilla.org/zh-CN/docs/Learn_web_development/Core/Text_styling/Fundamentals#%E6%96%87%E5%AD%97%E9%98%B4%E5%BD%B1)
+**文字阴影**
 
 ```css
 text-shadow: 4px 4px 5px red;
@@ -526,11 +526,11 @@ p {
     - 你应该小心使用这种字体——它在移动操作系统上并不广泛。
 - **Verdana (sans-serif)**
 
-### [**Web 字体**](https://developer.mozilla.org/zh-CN/docs/Learn_web_development/Core/Text_styling/Web_fonts#web_%E5%AD%97%E4%BD%93)
+### **Web 字体**
 
 回到 IE 版本 6。Web 字体是一种 CSS 特性，允许你指定在访问时随你的网站一起下载的字体文件，这意味着任何支持 Web 字体的浏览器都可以使用你指定的字体。
 
-首先，在 CSS 的开始处有一个[`@font-face`](https://developer.mozilla.org/zh-CN/docs/Web/CSS/@font-face)块，它指定要下载的字体文件：
+首先，在 CSS 的开始处有一个`@font-face`块，它指定要下载的字体文件：
 
 ```css
 @font-face {
@@ -567,41 +567,41 @@ html {
 
 - `font-family`：这一行指定了你想要引用的字体的名称。你可以把它作为你喜欢的任何东西，只要你在你的 CSS 中始终如一地使用它。
 - `src`：这些行指定要导入到你的 CSS(`url`部分) 的字体文件的路径，以及每种字体文件的格式 (`format`部分)。后面的部分不是必要的，但是声明它是很有用的，因为它允许浏览器更快地找到可以使用的字体。可以列出多个声明，用逗号分隔——浏览器会搜索并使用它能找到的第一个——因此，最好是把新的、更好的格式比如 WOFF2 放在前面，把偏老的，不是那么好的格式像 TTF 这样的放在后面。唯一的例外是 EOT 字体——他们首先在旧版本的 IE 中修复了几个 bug，这样它就会尝试使用它找到的第一件东西，即使它不能真正使用字体。
-- [`font-weight`](https://developer.mozilla.org/zh-CN/docs/Web/CSS/font-weight)/[`font-style`](https://developer.mozilla.org/zh-CN/docs/Web/CSS/font-style): 这些行指定字体的粗细，以及它是否斜体。如果你正在导入相同字体的多个粗细，你可以指定它们的粗细/样式，然后使用不同的[`font-weight`](https://developer.mozilla.org/zh-CN/docs/Web/CSS/font-weight)/[`font-style`](https://developer.mozilla.org/zh-CN/docs/Web/CSS/font-style)来选择它们之间的不同值，而不必调用字体种类不同名称的所有不同成员。Roger Johansson 写的 [@font-face tip: define font-weight and font-style to keep your CSS simple](http://www.456bereastreet.com/archive/201012/font-face_tip_define_font-weight_and_font-style_to_keep_your_css_simple/) 更详细地说明了该做些什么。
+- `font-weight`/`font-style`: 这些行指定字体的粗细，以及它是否斜体。如果你正在导入相同字体的多个粗细，你可以指定它们的粗细/样式，然后使用不同的`font-weight`/`font-style`来选择它们之间的不同值，而不必调用字体种类不同名称的所有不同成员。Roger Johansson 写的 @font-face tip: define font-weight and font-style to keep your CSS simple 更详细地说明了该做些什么。
 
-[查找字体](https://developer.mozilla.org/zh-CN/docs/Learn_web_development/Core/Text_styling/Web_fonts#%E6%9F%A5%E6%89%BE%E5%AD%97%E4%BD%93)
+查找字体
 
 对于本例，我们将使用两种 web 字体，一种用于标题，另一种用于正文文本。首先，我们需要找到包含字体的字体文件。字体是由字体铸造厂创建的，并且存储在不同的文件格式中。 通常有三种类型的网站可以获得字体：
 
-- 免费的字体经销商：这是一个可以下载免费字体的网站 (可能还有一些许可条件，比如对字体创建者的信赖)。比如： [Font Squirre](https://www.fontsquirrel.com/)，[dafont](http://www.dafont.com/) 和 [Everything Fonts](https://everythingfonts.com/)。
-- 收费的字体经销商：这是一个收费则字体可用的网站，例如[fonts.com](http://www.fonts.com/)或[myfonts.com](http://www.myfonts.com/)。你也可以直接从字体铸造厂中购买字体，例如[Linotype](https://www.linotype.com/)，[Monotype](http://www.monotype.com/) 或 [Exljbris](http://www.exljbris.com/)。
-- 在线字体服务：这是一个存储和为你提供字体的网站，它使整个过程更容易。更多细节见[使用在线字体服务](https://developer.mozilla.org/zh-CN/docs/Learn_web_development/Core/Text_styling/Web_fonts#%E4%BD%BF%E7%94%A8%E5%9C%A8%E7%BA%BF%E5%AD%97%E4%BD%93%E6%9C%8D%E5%8A%A1)。
+- 免费的字体经销商：这是一个可以下载免费字体的网站 (可能还有一些许可条件，比如对字体创建者的信赖)。比如： Font Squirre，dafont 和 Everything Fonts。
+- 收费的字体经销商：这是一个收费则字体可用的网站，例如fonts.com或myfonts.com。你也可以直接从字体铸造厂中购买字体，例如Linotype，Monotype 或 Exljbris。
+- 在线字体服务：这是一个存储和为你提供字体的网站，它使整个过程更容易。更多细节见使用在线字体服务。
 
 ## 文本布局
 
-[**文本对齐**](https://developer.mozilla.org/zh-CN/docs/Learn_web_development/Core/Text_styling/Fundamentals#%E6%96%87%E6%9C%AC%E5%AF%B9%E9%BD%90)
+**文本对齐**
 
-[`text-align`](https://developer.mozilla.org/zh-CN/docs/Web/CSS/text-align) 
+`text-align` 
 
 - `left`: 左对齐文本。
 - `right`: 右对齐文本。
 - `center`: 居中文字
-- `justify`: 使文本展开，改变单词之间的差距，使所有文本行的宽度相同。你需要仔细使用，它可以看起来很可怕。特别是当应用于其中有很多长单词的段落时。如果你要使用这个，你也应该考虑一起使用别的东西，比如 [`hyphens`](https://developer.mozilla.org/zh-CN/docs/Web/CSS/hyphens)，打破一些更长的词语。
+- `justify`: 使文本展开，改变单词之间的差距，使所有文本行的宽度相同。你需要仔细使用，它可以看起来很可怕。特别是当应用于其中有很多长单词的段落时。如果你要使用这个，你也应该考虑一起使用别的东西，比如 `hyphens`，打破一些更长的词语。
 
-[**行高**](https://developer.mozilla.org/zh-CN/docs/Learn_web_development/Core/Text_styling/Fundamentals#%E8%A1%8C%E9%AB%98)
+**行高**
 
 可以接受大多数单位，不过也可以设置一个无单位的值，作为乘数，通常这种是比较好的做法
 
-无单位的值乘以 [`font-size`](https://developer.mozilla.org/zh-CN/docs/Web/CSS/font-size) 来获得 `line-height`。当行与行之间拉开空间，正文文本通常看起来更好更容易阅读。推荐的行高大约是 1.5–2 (双倍间距。) 
+无单位的值乘以 `font-size` 来获得 `line-height`。当行与行之间拉开空间，正文文本通常看起来更好更容易阅读。推荐的行高大约是 1.5–2 (双倍间距。) 
 
 ps.
 
 - 文字本身的属性基于行高，不管设定padding和margin都是处于文字外围
 - 对于单行文字可以使行高 = content box的高度来使其居中
 
-[**字母和单词间距**](https://developer.mozilla.org/zh-CN/docs/Learn_web_development/Core/Text_styling/Fundamentals#%E5%AD%97%E6%AF%8D%E5%92%8C%E5%8D%95%E8%AF%8D%E9%97%B4%E8%B7%9D)
+**字母和单词间距**
 
-[`letter-spacing`](https://developer.mozilla.org/zh-CN/docs/Web/CSS/letter-spacing) 和 [`word-spacing`](https://developer.mozilla.org/zh-CN/docs/Web/CSS/word-spacing) 属性允许你设置你的文本中的字母与字母之间的间距、或是单词与单词之间的间距。你不会经常使用它们，但是可能可以通过它们，来获得一个特定的外观，或者让较为密集的文字更加可读。它们可以接受大多数单位 [length and size units](https://developer.mozilla.org/zh-CN/docs/Learn_web_development/Core/Styling_basics/Values_and_units#length_and_size).
+`letter-spacing` 和 `word-spacing` 属性允许你设置你的文本中的字母与字母之间的间距、或是单词与单词之间的间距。你不会经常使用它们，但是可能可以通过它们，来获得一个特定的外观，或者让较为密集的文字更加可读。它们可以接受大多数单位 length and size units.
 
 ```css
 p::first-line {
@@ -610,33 +610,33 @@ p::first-line {
 }
 ```
 
-## [**列表样式**](https://developer.mozilla.org/zh-CN/docs/Learn_web_development/Core/Text_styling/Styling_lists#%E4%B8%80%E4%B8%AA%E7%AE%80%E5%8D%95%E7%9A%84%E5%88%97%E8%A1%A8%E7%A4%BA%E4%BE%8B)
+## **列表样式**
 
-[**处理列表间距**](https://developer.mozilla.org/zh-CN/docs/Learn_web_development/Core/Text_styling/Styling_lists#%E5%A4%84%E7%90%86%E5%88%97%E8%A1%A8%E9%97%B4%E8%B7%9D)
+**处理列表间距**
 
-- [`<ul>`](https://developer.mozilla.org/zh-CN/docs/Web/HTML/Reference/Elements/ul) 和 [`<ol>`](https://developer.mozilla.org/zh-CN/docs/Web/HTML/Reference/Elements/ol) 元素含有 `16px`（`1em`）的顶部和底部 [`margin`](https://developer.mozilla.org/zh-CN/docs/Web/CSS/margin) 和 `40px`（`2.5em`）的 [`padding-left`](https://developer.mozilla.org/zh-CN/docs/Web/CSS/padding-left)。
-- 列表项（[`<li>`](https://developer.mozilla.org/zh-CN/docs/Web/HTML/Reference/Elements/li) 元素）默认是没有设置间距的。
-- [`<dl>`](https://developer.mozilla.org/zh-CN/docs/Web/HTML/Reference/Elements/dl) 元素设置含有 `16px`（`1em`）的顶部和底部 [`margin`](https://developer.mozilla.org/zh-CN/docs/Web/CSS/margin)，但不含内边距。
-- [`<dd>`](https://developer.mozilla.org/zh-CN/docs/Web/HTML/Reference/Elements/dd) 元素含有 `40px`（`2.5em`）的 [`margin-left`](https://developer.mozilla.org/zh-CN/docs/Web/CSS/margin-left)。
-- 在参考中提到的 [`<p>`](https://developer.mozilla.org/zh-CN/docs/Web/HTML/Reference/Elements/p) 元素设置含有 `16px`（`1em`）的顶部和底部 [`margin`](https://developer.mozilla.org/zh-CN/docs/Web/CSS/margin)——与其他的列表类型相同。
+- `<ul>` 和 `<ol>` 元素含有 `16px`（`1em`）的顶部和底部 `margin` 和 `40px`（`2.5em`）的 `padding-left`。
+- 列表项（`<li>` 元素）默认是没有设置间距的。
+- `<dl>` 元素设置含有 `16px`（`1em`）的顶部和底部 `margin`，但不含内边距。
+- `<dd>` 元素含有 `40px`（`2.5em`）的 `margin-left`。
+- 在参考中提到的 `<p>` 元素设置含有 `16px`（`1em`）的顶部和底部 `margin`——与其他的列表类型相同。
 
 当为列表添加样式时，你需要调整样式，使其保持与周围元素相同的垂直间距（例如段落和图片，有时称为垂直节奏）和相互间的水平间距
 
-[列表特定样式](https://developer.mozilla.org/zh-CN/docs/Learn_web_development/Core/Text_styling/Styling_lists#%E5%88%97%E8%A1%A8%E7%89%B9%E5%AE%9A%E6%A0%B7%E5%BC%8F)
+列表特定样式
 
-这三个属性可以在 [`<ul>`](https://developer.mozilla.org/zh-CN/docs/Web/HTML/Reference/Elements/ul) 或 [`<ol>`](https://developer.mozilla.org/zh-CN/docs/Web/HTML/Reference/Elements/ol) 元素上设置：
+这三个属性可以在 `<ul>` 或 `<ol>` 元素上设置：
 
-- [`list-style-type`](https://developer.mozilla.org/zh-CN/docs/Web/CSS/list-style-type)：设置用于列表的项目符号的类型，例如无序列表的方形或圆形项目符号，或有序列表的数字、字母或罗马数字。
-- [`list-style-position`](https://developer.mozilla.org/zh-CN/docs/Web/CSS/list-style-position)：设置在每个项目开始之前，项目符号是出现在列表项内，还是出现在其外。
-- [`list-style-image`](https://developer.mozilla.org/zh-CN/docs/Web/CSS/list-style-image)：允许为项目符号使用自定义图片，而不是简单的方形或圆形。
+- `list-style-type`：设置用于列表的项目符号的类型，例如无序列表的方形或圆形项目符号，或有序列表的数字、字母或罗马数字。
+- `list-style-position`：设置在每个项目开始之前，项目符号是出现在列表项内，还是出现在其外。
+- `list-style-image`：允许为项目符号使用自定义图片，而不是简单的方形或圆形。
 
-[管理列表计数](https://developer.mozilla.org/zh-CN/docs/Learn_web_development/Core/Text_styling/Styling_lists#%E7%AE%A1%E7%90%86%E5%88%97%E8%A1%A8%E8%AE%A1%E6%95%B0)
+管理列表计数
 
 有时，你可能想在有序列表上进行不同的计数方式。例如：从 1 以外的数字开始，或从后面倒数，或者按大于 1 的步长计数。HTML 和 CSS 有一些工具可以帮助你：
 
-[start](https://developer.mozilla.org/zh-CN/docs/Learn_web_development/Core/Text_styling/Styling_lists#start)
+start
 
-[`start`](https://developer.mozilla.org/zh-CN/docs/Web/HTML/Reference/Elements/ol#start) 属性允许你从 1 以外的数字开始计数。以下示例：
+`start` 属性允许你从 1 以外的数字开始计数。以下示例：
 
 ```html
 <ol start="4">
@@ -649,9 +649,9 @@ p::first-line {
 </ol>
 ```
 
-[reversed](https://developer.mozilla.org/zh-CN/docs/Learn_web_development/Core/Text_styling/Styling_lists#reversed)
+reversed
 
-[`reversed`](https://developer.mozilla.org/zh-CN/docs/Web/HTML/Reference/Elements/ol#reversed) 属性将使列表反向计数。以下示例：
+`reversed` 属性将使列表反向计数。以下示例：
 
 ```html
 <ol start="4" reversed>
@@ -666,9 +666,9 @@ p::first-line {
 
 **备注：** 如果反向计数的列表项数比 `start` 属性的值还要多，计数将继续到零并向负数方向增加。
 
-[value](https://developer.mozilla.org/zh-CN/docs/Learn_web_development/Core/Text_styling/Styling_lists#value)
+value
 
-[`value`](https://developer.mozilla.org/zh-CN/docs/Web/HTML/Reference/Elements/ol#value) 属性允许设置列表项指定数值，以下示例：
+`value` 属性允许设置列表项指定数值，以下示例：
 
 ```html
 <ol>
@@ -681,19 +681,19 @@ p::first-line {
 </ol>
 ```
 
-## [**格式化链接**](https://developer.mozilla.org/zh-CN/docs/Learn_web_development/Core/Text_styling/Styling_links#%E8%AE%A9%E6%88%91%E4%BB%AC%E6%9D%A5%E7%9C%8B%E4%B8%80%E4%BA%9B%E9%93%BE%E6%8E%A5)
+## **格式化链接**
 
-[**链接状态**](https://developer.mozilla.org/zh-CN/docs/Learn_web_development/Core/Text_styling/Styling_links#%E9%93%BE%E6%8E%A5%E7%8A%B6%E6%80%81)
+**链接状态**
 
-链接存在时处于不同的状态，每一个状态都可以用对应的[伪类](https://developer.mozilla.org/zh-CN/docs/Learn_web_development/Core/Styling_basics/Basic_selectors#%E4%BC%AA%E7%B1%BB)来应用样式：
+链接存在时处于不同的状态，每一个状态都可以用对应的伪类来应用样式：
 
-- **Link**：有目的地的链接（即不只是一个具名锚点），使用 [`:link`](https://developer.mozilla.org/zh-CN/docs/Web/CSS/:link) 伪类来应用样式。
-- **Visited**：已访问过（存在于浏览器历史记录中）的链接，使用 [`:visited`](https://developer.mozilla.org/zh-CN/docs/Web/CSS/:visited) 伪类来应用样式。
-- **Hover**：被用户鼠标指针悬停的链接，使用 [`:hover`](https://developer.mozilla.org/zh-CN/docs/Web/CSS/:hover) 伪类来应用样式。
-- **Focus**：被选中的链接（比如通过键盘的 Tab 移动到这个链接，或者使用像 [`HTMLElement.focus()`](https://developer.mozilla.org/en-US/docs/Web/API/HTMLElement/focus) 这样的方法编程地聚焦链接），使用 [`:focus`](https://developer.mozilla.org/zh-CN/docs/Web/CSS/:focus) 伪类来应用样式。
-- **Active**：激活（如点击）的链接，使用 [`:active`](https://developer.mozilla.org/zh-CN/docs/Web/CSS/:active) 伪类来应用样式。
+- **Link**：有目的地的链接（即不只是一个具名锚点），使用 `:link` 伪类来应用样式。
+- **Visited**：已访问过（存在于浏览器历史记录中）的链接，使用 `:visited` 伪类来应用样式。
+- **Hover**：被用户鼠标指针悬停的链接，使用 `:hover` 伪类来应用样式。
+- **Focus**：被选中的链接（比如通过键盘的 Tab 移动到这个链接，或者使用像 `HTMLElement.focus()` 这样的方法编程地聚焦链接），使用 `:focus` 伪类来应用样式。
+- **Active**：激活（如点击）的链接，使用 `:active` 伪类来应用样式。
 
-[默认样式](https://developer.mozilla.org/zh-CN/docs/Learn_web_development/Core/Text_styling/Styling_links#%E9%BB%98%E8%AE%A4%E6%A0%B7%E5%BC%8F)
+默认样式
 
 默认链接具有以下属性：
 
@@ -704,7 +704,7 @@ p::first-line {
 - 聚焦链接的周围有一个轮廓——按下键盘上的制表符键，就能聚焦本页面上的链接。
 - 活动链接为红色。尝试在点击链接时按住鼠标键。
 
-[默认顺序](https://developer.mozilla.org/zh-CN/docs/Learn_web_development/Core/Text_styling/Styling_links#%E5%B0%86%E6%A0%B7%E5%BC%8F%E5%BA%94%E7%94%A8%E5%88%B0%E4%B8%80%E4%BA%9B%E9%93%BE%E6%8E%A5)
+默认顺序
 这几个规则的顺序是有意义的，因为链接的样式是建立在另一个样式之上的，比如，第一个规则的样式也会在后面的规则中生效，一个链接被激活的时候，它也是处于悬停状态的。如果你搞错了顺序，那么就可能不会产生正确的效果。要记住这个顺序，你可以尝试这样帮助记忆：**L**o**V**e **F**ears **HA**te。
 
 ```css
@@ -728,7 +728,7 @@ a:active {
 
 ```
 
-[**在链接中包含图标**](https://developer.mozilla.org/zh-CN/docs/Learn_web_development/Core/Text_styling/Styling_links#%E5%9C%A8%E9%93%BE%E6%8E%A5%E4%B8%AD%E5%8C%85%E5%90%AB%E5%9B%BE%E6%A0%87)
+**在链接中包含图标**
 
 ```css
 a[href^="http"] {
@@ -738,9 +738,9 @@ a[href^="http"] {
 }
 ```
 
-这里，我们在外部链接上插入了一个自定义背景图片，设置 [`padding-right`](https://developer.mozilla.org/zh-CN/docs/Web/CSS/padding-right) ，为背景图片留出空间，这样就不会让它和文本重叠了。
+这里，我们在外部链接上插入了一个自定义背景图片，设置 `padding-right` ，为背景图片留出空间，这样就不会让它和文本重叠了。
 
-如果你正确编写你的 [HTML 链接](https://developer.mozilla.org/zh-CN/docs/Learn_web_development/Core/Structuring_content/Creating_links)，你应该只会在外部链接上使用绝对 URL，如果链接是链接你的站点的其他部分，那么使用相对链接是更加高效的。因此“http”文本应该只出现在外部链接上，为此我们可以使用一个[属性选择器](https://developer.mozilla.org/zh-CN/docs/Learn_web_development/Core/Styling_basics/Basic_selectors#%E6%A0%87%E7%AD%BE%E5%B1%9E%E6%80%A7%E9%80%89%E6%8B%A9%E5%99%A8)——`a[href^="http"]`——选中 [`<a>`](https://developer.mozilla.org/zh-CN/docs/Web/HTML/Reference/Elements/a) 元素，但是这样只会选中那些拥有 [`href`](https://developer.mozilla.org/zh-CN/docs/Web/HTML/Reference/Elements/a#href) 属性，且属性的值以“http”开头的 [`<a>`](https://developer.mozilla.org/zh-CN/docs/Web/HTML/Reference/Elements/a) 元素。
+如果你正确编写你的 HTML 链接，你应该只会在外部链接上使用绝对 URL，如果链接是链接你的站点的其他部分，那么使用相对链接是更加高效的。因此“http”文本应该只出现在外部链接上，为此我们可以使用一个属性选择器——`a[href^="http"]`——选中 `<a>` 元素，但是这样只会选中那些拥有 `href` 属性，且属性的值以“http”开头的 `<a>` 元素。
 
 # 盒模型
 
@@ -925,11 +925,11 @@ CSS布局技术概一览：
 
 下列布局技术会覆盖默认的布局行为：
 
-- [**`display`**](https://developer.mozilla.org/zh-CN/docs/Web/CSS/display) 属性 — 标准的 value，比如`block`, `inline` 或者 `inline-block` 元素在正常布局流中的表现形式. 接着是全新的布局方式，通过设置`display`的值，比如 [CSS Grid](https://developer.mozilla.org/zh-CN/docs/Learn_web_development/Core/CSS_layout/Grids)和 [Flexbox](https://developer.mozilla.org/zh-CN/docs/Learn_web_development/Core/CSS_layout/Flexbox).
-- **浮动**——应用 [**`float`**](https://developer.mozilla.org/zh-CN/docs/Web/CSS/float) 值，诸如 `left` 能够让块级元素互相并排成一行，而不是一个堆叠在另一个上面。
-- [**`position`**](https://developer.mozilla.org/zh-CN/docs/Web/CSS/position) 属性 — 允许你精准设置盒子中的盒子的位置，正常布局流中，默认为 `static` ，使用其他值会引起元素不同的布局方式，例如将元素固定到浏览器视口的左上角。
+- **`display`** 属性 — 标准的 value，比如`block`, `inline` 或者 `inline-block` 元素在正常布局流中的表现形式. 接着是全新的布局方式，通过设置`display`的值，比如 CSS Grid和 Flexbox.
+- **浮动**——应用 **`float`** 值，诸如 `left` 能够让块级元素互相并排成一行，而不是一个堆叠在另一个上面。
+- **`position`** 属性 — 允许你精准设置盒子中的盒子的位置，正常布局流中，默认为 `static` ，使用其他值会引起元素不同的布局方式，例如将元素固定到浏览器视口的左上角。
 - **表格布局**— 表格的布局方式可以用在非表格内容上，可以使用`display: table`和相关属性在非表元素上使用。
-- **多列布局**— 这个 [Multi-column layout](https://developer.mozilla.org/zh-CN/docs/Web/CSS/CSS_multicol_layout) 属性可以让块按列布局，比如报纸的内容就是一列一列排布的。
+- **多列布局**— 这个 Multi-column layout 属性可以让块按列布局，比如报纸的内容就是一列一列排布的。
 
 ## Display和**Visibility**
 
@@ -947,10 +947,10 @@ visibility: hidden;
 
 ## **浮动**
 
-> 最初，引入 [`float`](https://developer.mozilla.org/zh-CN/docs/Web/CSS/float) 属性是为了能让 Web 开发人员实现简单的布局，包括在一列文本中浮动的图像，文字环绕在它的左边或右边，如报纸版面。但 Web 开发人员很快意识到，任何东西都可以浮动，而不仅仅是图像，所以浮动的使用范围扩大了。
+> 最初，引入 `float` 属性是为了能让 Web 开发人员实现简单的布局，包括在一列文本中浮动的图像，文字环绕在它的左边或右边，如报纸版面。但 Web 开发人员很快意识到，任何东西都可以浮动，而不仅仅是图像，所以浮动的使用范围扩大了。
 > 
 
-> 目前出现了更新更好的页面布局技术，所以使用浮动来进行页面布局应被看作[传统的布局方法](https://developer.mozilla.org/zh-CN/docs/Learn_web_development/Core/CSS_layout/Legacy_Layout_Methods)。
+> 目前出现了更新更好的页面布局技术，所以使用浮动来进行页面布局应被看作传统的布局方法。
 > 
 
 - float的元素脱离正常的文档布局流
@@ -966,9 +966,9 @@ visibility: hidden;
 - `none` - 默认值，不浮动
 - `inherit` - 继承父元素的float值
 
-[**清除浮动**](https://developer.mozilla.org/zh-CN/docs/Learn_web_development/Core/CSS_layout/Floats#%E6%B8%85%E9%99%A4%E6%B5%AE%E5%8A%A8)
+**清除浮动**
 
-一个浮动元素会被移出正常文档流，且其他元素会显示在它的下方。如果我们不想让剩余元素也受到浮动元素的影响，我们需要 *停止* 它；这是通过添加 [`clear`](https://developer.mozilla.org/zh-CN/docs/Web/CSS/clear) 属性实现的。
+一个浮动元素会被移出正常文档流，且其他元素会显示在它的下方。如果我们不想让剩余元素也受到浮动元素的影响，我们需要 *停止* 它；这是通过添加 `clear` 属性实现的。
 
 添加这个属性的元素会停止浮动行为。
 
@@ -978,15 +978,15 @@ visibility: hidden;
 - `right`：停止任何活动的右浮动
 - `both`：停止任何活动的左右浮动
 
-一个常见的异常问题是：[**清除浮动元素周围的盒子**](https://developer.mozilla.org/zh-CN/docs/Learn_web_development/Core/CSS_layout/Floats#%E6%B8%85%E9%99%A4%E6%B5%AE%E5%8A%A8%E5%85%83%E7%B4%A0%E5%91%A8%E5%9B%B4%E7%9A%84%E7%9B%92%E5%AD%90)
+一个常见的异常问题是：**清除浮动元素周围的盒子**
 
 也就是说包含浮动元素的父容器**的高度可能会“塌陷”**
 
 有以下3中解决方案：
 
-- [clearfix 小技巧](https://developer.mozilla.org/zh-CN/docs/Learn_web_development/Core/CSS_layout/Floats#clearfix_%E5%B0%8F%E6%8A%80%E5%B7%A7)：兼容性最佳
-- [使用 overflow](https://developer.mozilla.org/zh-CN/docs/Learn_web_development/Core/CSS_layout/Floats#%E4%BD%BF%E7%94%A8_overflow)
-- [display: flow-root](https://developer.mozilla.org/zh-CN/docs/Learn_web_development/Core/CSS_layout/Floats#display_flow-root)：创建新的 BFC (Flow Root)
+- clearfix 小技巧：兼容性最佳
+- 使用 overflow
+- display: flow-root：创建新的 BFC (Flow Root)
 
 其中第三种是较为现代的方案，且没有副作用。
 
@@ -1007,18 +1007,18 @@ overflow: hidden 和 display: flow-root方法都通过触发一种叫做**块格
 
 或者，如果你想要创建一个浮动在页面其他部分顶部的 UI 元素，并且/或者始终停留在浏览器窗口内的相同位置，无论页面滚动多少？定位使这种布局工作成为可能。
 - 分类
-    - [**静态定位**](https://developer.mozilla.org/zh-CN/docs/Learn_web_development/Core/CSS_layout/Positioning#%E9%9D%99%E6%80%81%E5%AE%9A%E4%BD%8D)
-    - [**相对定位**](https://developer.mozilla.org/zh-CN/docs/Learn_web_development/Core/CSS_layout/Positioning#%E7%9B%B8%E5%AF%B9%E5%AE%9A%E4%BD%8D)
-    - [**绝对定位**](https://developer.mozilla.org/zh-CN/docs/Learn_web_development/Core/CSS_layout/Positioning#%E7%BB%9D%E5%AF%B9%E5%AE%9A%E4%BD%8D)
-    - [**固定定位**](https://developer.mozilla.org/zh-CN/docs/Learn_web_development/Core/CSS_layout/Positioning#%E5%9B%BA%E5%AE%9A%E5%AE%9A%E4%BD%8D)
-    - [**position: sticky**](https://developer.mozilla.org/zh-CN/docs/Learn_web_development/Core/CSS_layout/Positioning#position_sticky)
-- [**介绍 z-index**](https://developer.mozilla.org/zh-CN/docs/Learn_web_development/Core/CSS_layout/Positioning#%E4%BB%8B%E7%BB%8D_z-index)
+    - **静态定位**
+    - **相对定位**
+    - **绝对定位**
+    - **固定定位**
+    - **position: sticky**
+- **介绍 z-index**
 
-**1.[静态定位](https://developer.mozilla.org/zh-CN/docs/Learn_web_development/Core/CSS_layout/Positioning#%E9%9D%99%E6%80%81%E5%AE%9A%E4%BD%8D)**
+**1.静态定位**
 
 态定位是每个元素获取的默认值——它只是意味着“将元素放入它在文档布局流中的正常位置——这里没有什么特别的。
 
-**2.[相对定位](https://developer.mozilla.org/zh-CN/docs/Learn_web_development/Core/CSS_layout/Positioning#%E7%9B%B8%E5%AF%B9%E5%AE%9A%E4%BD%8D)**
+**2.相对定位**
 
 它与静态定位非常相似，占据在正常的文档流中。但是可以通过设定距离修改它相对于**原本文档流的位置。**
 
@@ -1028,7 +1028,7 @@ top: 30px;
 left: 30px;
 ```
 
-**3.[绝对定位](https://developer.mozilla.org/zh-CN/docs/Learn_web_development/Core/CSS_layout/Positioning#%E7%BB%9D%E5%AF%B9%E5%AE%9A%E4%BD%8D)**
+**3.绝对定位**
 
 绝对定位的元素不再存在于正常文档布局流中。相反，它坐在它自己的层独立于一切。
 
@@ -1040,15 +1040,15 @@ position: absolute;
 
 绝对元素的包含元素
 
-绝对定位中，[`top`](https://developer.mozilla.org/zh-CN/docs/Web/CSS/top)，[`bottom`](https://developer.mozilla.org/zh-CN/docs/Web/CSS/bottom)，[`left`](https://developer.mozilla.org/zh-CN/docs/Web/CSS/left)和[`right`](https://developer.mozilla.org/zh-CN/docs/Web/CSS/right)以不同的方式生效。它们指定元素应距离每个**包含元素**的边的距离
+绝对定位中，`top`，`bottom`，`left`和`right`以不同的方式生效。它们指定元素应距离每个**包含元素**的边的距离
 
-绝对元素的包含元素是一个很特殊的概念，他不是单纯的寻找父元素，参考[**定位上下文](https://developer.mozilla.org/zh-CN/docs/Learn_web_development/Core/CSS_layout/Positioning#%E5%AE%9A%E4%BD%8D%E4%B8%8A%E4%B8%8B%E6%96%87)。**
+绝对元素的包含元素是一个很特殊的概念，他不是单纯的寻找父元素，参考**定位上下文。**
 
 **其定位基准是「最近的非 `static`定位的祖先元素」，也就是所谓的包含元素（包含块）。**
 
 那么如果在所有祖先元素中都没有找到这样一个非 `static` 定位的元素，那么这个绝对定位元素的「包含块」就是 `<html>` 元素（或者说初始包含块）其原点位于整个浏览器视口（viewport）的左上角 (0,0) 位置。
 
-4.[**固定定位**](https://developer.mozilla.org/zh-CN/docs/Learn_web_development/Core/CSS_layout/Positioning#%E5%9B%BA%E5%AE%9A%E5%AE%9A%E4%BD%8D)
+4.**固定定位**
 
 还有一种类型的定位覆盖——fixed。这与绝对定位的工作方式完全相同，只有一个主要区别：绝对定位将元素固定在相对于其位置最近的祖先。（如果没有，则为初始包含它的块）而固定定位固定元素则是相对于浏览器视口本身。这意味着你可以创建固定的有用的 UI 项目，如持久导航菜单。
 
@@ -1070,7 +1070,7 @@ fixed类型不需要将父元素position改为非静态
 - **`position: fixed`** 的定位基准**永远是视口（viewport）**（浏览器窗口）。
 - 它**完全忽略**所有祖先元素，无论父元素是否设置了 `position: relative`、`absolute` 或其他任何定位方式。
 
-5.[**position: sticky**](https://developer.mozilla.org/zh-CN/docs/Learn_web_development/Core/CSS_layout/Positioning#position_sticky)
+5.**position: sticky**
 
 它基本上是相对位置和固定位置的混合体，它允许被定位的元素表现得像相对定位一样，直到它滚动到某个阈值点（例如，从视口顶部起 10 像素）为止，此后它就变得固定了。
 
@@ -1082,12 +1082,12 @@ fixed类型不需要将父元素position改为非静态
 }
 ```
 
- [**z-index**](https://developer.mozilla.org/zh-CN/docs/Learn_web_development/Core/CSS_layout/Positioning#%E4%BB%8B%E7%BB%8D_z-index)
+ **z-index**
 
 > 当元素开始重叠，什么决定哪些元素出现在其他元素的顶部？
 > 
 
-[`z-index`](https://developer.mozilla.org/zh-CN/docs/Web/CSS/z-index)属性是对 z 轴的参考
+`z-index`属性是对 z 轴的参考
 
 - 其生效的前提是元素的positon属性不是static
 - 具有非static定位属性的元素自动获得z-index= 0，比静态元素高一层
@@ -1197,7 +1197,7 @@ fixed类型不需要将父元素position改为非静态
     ```
     
 - align-content
-    
+  
     - 当flex项目产生了换行时，每一行有自己独立的主轴，此时align-items控制的是自己这行主轴的布局方式。如果需要把所有行作为一个整体来控制交叉轴行为，就需要用到align-content属性。
     
     
@@ -1518,7 +1518,7 @@ footer {
 
 ## 响应式设计
 
-[**历史上的网站布局**](https://developer.mozilla.org/zh-CN/docs/Learn_web_development/Core/CSS_layout/Responsive_Design#%E5%8E%86%E5%8F%B2%E4%B8%8A%E7%9A%84%E7%BD%91%E7%AB%99%E5%B8%83%E5%B1%80)
+**历史上的网站布局**
 
 历史上的某个时刻，设计网站时，你有两个选择：
 
@@ -1529,7 +1529,7 @@ footer {
 
 固定宽度站点的一个可能的后果是，在比站点更窄的屏幕上会出现一个水平滚动条（如下所示），在大屏幕上的设计边缘还会有许多空白。
 
-[**媒介查询**](https://developer.mozilla.org/zh-CN/docs/Learn_web_development/Core/CSS_layout/Responsive_Design#%E5%AA%92%E4%BB%8B%E6%9F%A5%E8%AF%A2)
+**媒介查询**
 
 响应式设计仅仅是因为媒介查询才新兴起来的。媒介查询第三级规范已经在 2009 年成为了候选推荐，这意味着它可视为准备好在浏览器中开始支持了。媒介查询允许我们运行一系列测试，例如用户的屏幕是否大于某个宽度或者某个分辨率，并将 CSS 选择性地适应用户的需要应用在样式化页面上。
 
@@ -1543,11 +1543,11 @@ footer {
 }
 ```
 
-[**现代布局技术**](https://developer.mozilla.org/zh-CN/docs/Learn_web_development/Core/CSS_layout/Responsive_Design#%E7%8E%B0%E4%BB%A3%E5%B8%83%E5%B1%80%E6%8A%80%E6%9C%AF)
+**现代布局技术**
 
-现代布局方式，例如[多栏布局](https://developer.mozilla.org/zh-CN/docs/Learn_web_development/Core/CSS_layout/Multiple-column_Layout)、[伸缩盒](https://developer.mozilla.org/zh-CN/docs/Learn_web_development/Core/CSS_layout/Flexbox)和[网格](https://developer.mozilla.org/zh-CN/docs/Learn_web_development/Core/CSS_layout/Grids)默认是响应式的。它们都假设你在尽力创建一个可伸缩网格，而且给了你更容易这样做的方式。
+现代布局方式，例如多栏布局、伸缩盒和网格默认是响应式的。它们都假设你在尽力创建一个可伸缩网格，而且给了你更容易这样做的方式。
 
-[响应式图像](https://developer.mozilla.org/zh-CN/docs/Learn_web_development/Core/CSS_layout/Responsive_Design#%E5%93%8D%E5%BA%94%E5%BC%8F%E5%9B%BE%E5%83%8F)
+响应式图像
 
 最简单的处理响应式图像的方式是在 Marcotte 的早年的关于响应式设计的文章上所描述的那样。基本来说，你可以用一张有着所需最大尺寸的图像。然后缩放它。这仍然是今日所使用的一种方式，而且在大多数样式表里面，你在某些地方可以找到下面的 CSS：
 
@@ -1557,7 +1557,7 @@ img {
 }
 ```
 
-[响应式排板例子](https://developer.mozilla.org/zh-CN/docs/Learn_web_development/Core/CSS_layout/Responsive_Design#%E5%93%8D%E5%BA%94%E5%BC%8F%E6%8E%92%E7%89%88)
+响应式排板例子
 
 在早期的工作没有考虑的一个响应式设计的元素是响应式排版的理念。本质上讲，这描述了根据屏幕真实使用范围的多少，在媒体查询的同时改变字体大小。
 
@@ -1591,9 +1591,9 @@ h1 {
 
 当做上面的事情的时候，因为文本总是随着视口的大小改变大小，用户失去了放缩任何使用`vw`单位的文本的能力。
 
-### [**视口元标签**](https://developer.mozilla.org/zh-CN/docs/Learn_web_development/Core/CSS_layout/Responsive_Design#%E8%A7%86%E5%8F%A3%E5%85%83%E6%A0%87%E7%AD%BE)
+### **视口元标签**
 
-你通常将会在文档的`<head>`看到下面的[`<meta>`](https://developer.mozilla.org/zh-CN/docs/Web/HTML/Reference/Elements/meta)标签。
+你通常将会在文档的`<head>`看到下面的`<meta>`标签。
 
 ```html
 <meta name="viewport" content="width=device-width,initial-scale=1" />
@@ -1619,7 +1619,7 @@ h1 {
 
 ### **媒体查询**
 
-[**媒体查询基础**](https://developer.mozilla.org/zh-CN/docs/Learn_web_development/Core/CSS_layout/Media_queries#%E5%AA%92%E4%BD%93%E6%9F%A5%E8%AF%A2%E5%9F%BA%E7%A1%80)
+**媒体查询基础**
 
 基本语法
 
@@ -1639,7 +1639,7 @@ h1 {
 
 反之其内容会被后面的CSS内容所覆盖
 
-[媒体类型](https://developer.mozilla.org/zh-CN/docs/Learn_web_development/Core/CSS_layout/Media_queries#%E5%AA%92%E4%BD%93%E7%B1%BB%E5%9E%8B)
+媒体类型
 
 你可以指定的媒体类型为：
 
@@ -1650,7 +1650,7 @@ h1 {
 
 在第三级媒体查询规范中，定义了其他一些媒体类型，它们已经不被建议使用，而且应该被避免使用。
 
-[**媒体特征规则**](https://developer.mozilla.org/zh-CN/docs/Learn_web_development/Core/CSS_layout/Media_queries#%E5%AA%92%E4%BD%93%E7%89%B9%E5%BE%81%E8%A7%84%E5%88%99)
+**媒体特征规则**
 
 **viewport宽和高**
 
@@ -1698,9 +1698,9 @@ h1 {
 }
 ```
 
-[**更复杂的媒体查询**](https://developer.mozilla.org/zh-CN/docs/Learn_web_development/Core/CSS_layout/Media_queries#%E6%9B%B4%E5%A4%8D%E6%9D%82%E7%9A%84%E5%AA%92%E4%BD%93%E6%9F%A5%E8%AF%A2)
+**更复杂的媒体查询**
 
-[媒体查询中的“与”逻辑](https://developer.mozilla.org/zh-CN/docs/Learn_web_development/Core/CSS_layout/Media_queries#%E5%AA%92%E4%BD%93%E6%9F%A5%E8%AF%A2%E4%B8%AD%E7%9A%84%E2%80%9C%E4%B8%8E%E2%80%9D%E9%80%BB%E8%BE%91)
+媒体查询中的“与”逻辑
 
 为了混合媒体特征，你可以以与在上面使用`and`很相同的方式，用`and`来混合媒体类型和特征。例如，我们可能会想要测得`min-width`和`orientation`，而 body 的文字只会在视口至少为 400 像素宽，且设备横放时变为蓝色。
 
@@ -1712,9 +1712,9 @@ h1 {
 }
 ```
 
-在浏览器中[打开此示例](https://mdn.github.io/css-examples/learn/media-queries/and.html)，或者[查看源代码](https://github.com/mdn/css-examples/blob/master/learn/media-queries/and.html)。
+在浏览器中打开此示例，或者查看源代码。
 
-[媒体查询中的“或”逻辑](https://developer.mozilla.org/zh-CN/docs/Learn_web_development/Core/CSS_layout/Media_queries#%E5%AA%92%E4%BD%93%E6%9F%A5%E8%AF%A2%E4%B8%AD%E7%9A%84%E2%80%9C%E6%88%96%E2%80%9D%E9%80%BB%E8%BE%91)
+媒体查询中的“或”逻辑
 
 如果你有一组查询，且要其中的任何一个都可以匹配的话，那么你可以使用逗号分开这些查询。在下面的示例中，文本会在视口至少为 400 像素宽的时候**或者**设备处于横放状态的时候变为蓝色。如果其中的任何一项成立，那么查询就匹配上了。
 
@@ -1727,9 +1727,9 @@ h1 {
 
 ```
 
-在浏览器中[打开此示例](https://mdn.github.io/css-examples/learn/media-queries/or.html)，或者[查看源代码](https://github.com/mdn/css-examples/blob/master/learn/media-queries/or.html)。
+在浏览器中打开此示例，或者查看源代码。
 
-[媒体查询中的“非”逻辑](https://developer.mozilla.org/zh-CN/docs/Learn_web_development/Core/CSS_layout/Media_queries#%E5%AA%92%E4%BD%93%E6%9F%A5%E8%AF%A2%E4%B8%AD%E7%9A%84%E2%80%9C%E9%9D%9E%E2%80%9D%E9%80%BB%E8%BE%91)
+媒体查询中的“非”逻辑
 
 你可以用`not`操作符让整个媒体查询失效。这就直接反转了**整个媒体查询的含义**。
 
@@ -1745,20 +1745,20 @@ h1 {
 }
 ```
 
-[**怎么选择断点**](https://developer.mozilla.org/zh-CN/docs/Learn_web_development/Core/CSS_layout/Media_queries#%E6%80%8E%E4%B9%88%E9%80%89%E6%8B%A9%E6%96%AD%E7%82%B9)
+**怎么选择断点**
 
 在内容某种程度上开始变得混乱的时候，改变尺寸的设计。也许线太长了，或者盒子状的外侧栏开始挤在一起而难以阅读。那就是你想要使用媒体查询，将设计变得对剩余可用空间更加友好的时候。这种方式意味着，它无关使用的设备的确切大小，每个范围都被照顾到了。引入媒体查询的点就叫做**断点**。
 
-### [**移动优先的响应式设计**](https://developer.mozilla.org/zh-CN/docs/Learn_web_development/Core/CSS_layout/Media_queries#%E4%B8%BB%E5%8A%A8%E5%AD%A6%E4%B9%A0%EF%BC%9A%E7%A7%BB%E5%8A%A8%E4%BC%98%E5%85%88%E7%9A%84%E5%93%8D%E5%BA%94%E5%BC%8F%E8%AE%BE%E8%AE%A1)
+### **移动优先的响应式设计**
 
 泛泛地说，你可以采用两种方式实现响应式设计。你可以从桌面或者最宽的视图开始，然后随着视口变得越来越小，加上断点，把物件挪开；**你也可以从最小的视图开始，随着视口变得越来越大，增添布局内容。第二种方式被叫做移动优先的响应式设计，很多时候是最值得仿效的做法。**
 
 用在最小的那个设备上的视图很多时候都是一个简单的单列内容，很像正常文本流显示的那样。这意味着，你很可能不需要为小设备做多少布局设计，合适地安排下你的源代码，默认情况下你就可以得到可读的布局
 
-移动式布局：在浏览器里[打开步骤一](https://mdn.github.io/css-examples/learn/media-queries/step1.html)，或者[查看源代码](https://github.com/mdn/css-examples/blob/master/learn/media-queries/step1.html)。
+移动式布局：在浏览器里打开步骤一，或者查看源代码。
 简单的单列正常文档流
 
-响应式的布局：在浏览器中[打开步骤二](https://mdn.github.io/css-examples/learn/media-queries/step2.html)，或者[查看源代码](https://github.com/mdn/css-examples/blob/master/learn/media-queries/step2.html)。
+响应式的布局：在浏览器中打开步骤二，或者查看源代码。
 
 ```css
 @media screen and (min-width: 40em) {
