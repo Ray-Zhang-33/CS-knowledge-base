@@ -400,6 +400,10 @@ async function getData() {
 }
 ```
 
+需要注意的是， await 语法并非一定要配合`try catch`使用。
+
+当被 await 的 promise reject 时，它同原生promise一样会在 async 函数里同步地 throw error。如果需要在此代码层级（如service层）处理这个错误，就加上catch；如果不在这一层处理则不要加try catch，错误会自动沿着调用链往上冒，由更上层的调用者处理。
 
 
-Last updated: 28/07/2026
+
+Last updated: 04/08/2026
