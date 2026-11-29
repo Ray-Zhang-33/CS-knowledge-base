@@ -1,5 +1,19 @@
 # CS笔记仓库
 
+## 人工智能
+
+- 智能体技能（Skills）：[**`Computer-network.md`**](./AI/Skills.md)
+
+## 💻 计算机科学 (Computer science)
+
+- 计算机网络：[**`Computer-network.md`**](./Computer-network.md)
+- 数据结构与算法：[**`Data-structure-and-Algorithms.md`**](./Data-structure-and-Algorithms.md)
+- Git 版本控制系统：[**`Git.md`**](./Git.md)
+- Python基础与进阶使用：[**`Python.md`**](./Python.md)
+- 命令行界面操作：[**`CLI.md`**](./CLI.md)
+- Vim编辑器：[**`Vim.md`**](./Vim.md)
+- Docker：[**`Docker.md`**](./Docker.md)
+
 ## 🖥️ 前端开发 (Frontend development)
 
 - **语言基础**：
@@ -22,13 +36,3 @@
 
 - **管理工具**：
   - NPM 包管理工具：[**`NPM.md`**](./Frontend%20development/NPM.md)
-
-## 💻 计算机科学 (Computer science)
-
-- 计算机网络：[**`Computer-network.md`**](./Computer-network.md)
-- 数据结构与算法：[**`Data-structure-and-Algorithm.md`**](./Data-structure-and-Algorithm.md)
-- Git 版本控制系统：[**`Git.md`**](./Git.md)
-- Python基础与进阶使用：[**`Python.md`**](./Python.md)
-- 命令行界面操作：[**`CLI.md`**](./CLI.md)
-- Vim编辑器：[**`Vim-editor.md`**](./Vim-editor.md)
-- Docker：[**`Docker.md`**](./Docker.md)
